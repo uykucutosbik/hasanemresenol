@@ -1,0 +1,28 @@
+# hasanemresenol.com — Apache ayarları (FTP ile kök klasöre yüklenir)
+
+# Varsayılan sayfa
+DirectoryIndex index.html
+
+# WebP ve SVG doğru türde sunulsun
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Metin dosyalarını sıkıştır
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/xml image/svg+xml
+</IfModule>
+
+# Önbellek: görseller 1 yıl, HTML her seferinde taze
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# SSL sertifikası kuruluysa aşağıdaki üç satırın başındaki # işaretini kaldırın:
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
