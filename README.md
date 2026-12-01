@@ -29,4 +29,4 @@ python3 -m http.server 8080
 
 Depodaki dosyaları `README.md`, `.gitignore` ve `.git/` hariç sunucunun kök klasörüne yükleyin. Sunucu IIS olduğu için ayarlar `web.config` dosyasında; şu an yalnızca `work/` görsellerine 1 yıllık önbellek ekliyor. Site 500 hatası verirse bu dosyayı silin.
 
-Yayına almadan önce `cv.pdf` dosyasını da köke ekleyin; sayfadaki "CV'yi indir" butonları bu dosyayı açar.
+`cv.pdf` (Türkçe) ve `cv-en.pdf` (İngilizce) sayfanın diline göre açılır. İkisi de `cv-src/build.py` ile tek şablondan üretilir (Python + Playwright); `cv-src/` klasörünü sunucuya yüklemeye gerek yok.
