@@ -6,7 +6,7 @@ Hasan Emre Şenol'un kişisel portfolyo sitesi. Tek sayfa, derleme adımı gerek
 
 - `index.html` — sayfanın tamamı (HTML, CSS ve JavaScript tek dosyada)
 - `work/` — portfolyodaki 25 sitenin ekran görüntüleri (880×550 WebP)
-- `favicon.svg`, `robots.txt`, `sitemap.xml`, `.htaccess`
+- `favicon.svg`, `robots.txt`, `sitemap.xml`, `web.config` (sunucu IIS)
 
 ## Özellikler
 
@@ -27,6 +27,6 @@ python3 -m http.server 8080
 
 ## Yayına alma (FTP)
 
-Depodaki dosyaları `README.md`, `.gitignore` ve `.git/` hariç sunucunun kök klasörüne (genellikle `public_html/`) yükleyin. `.htaccess` gizli bir dosyadır; FTP programınızda gizli dosyaları göster ayarını açın.
+Depodaki dosyaları `README.md`, `.gitignore` ve `.git/` hariç sunucunun kök klasörüne yükleyin. Sunucu IIS olduğu için ayarlar `web.config` dosyasında; şu an yalnızca `work/` görsellerine 1 yıllık önbellek ekliyor. Site 500 hatası verirse bu dosyayı silin.
 
 Yayına almadan önce `cv.pdf` dosyasını da köke ekleyin; sayfadaki "CV'yi indir" butonları bu dosyayı açar.
