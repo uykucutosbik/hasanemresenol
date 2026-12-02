@@ -167,6 +167,18 @@ footer a:hover{color:var(--acc)}
 footer .low{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:48px;color:var(--muted);font-size:14px}
 footer .low a{font-size:14px;font-weight:500}
 
+.consent{position:fixed;left:max(16px,2vw);bottom:88px;z-index:30;width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28);font-size:14.5px;line-height:1.5}
+.consent[hidden]{display:none}
+.consent b{display:block;font-size:15px;margin-bottom:4px}
+.consent details{margin-top:8px;color:var(--muted);font-size:13.5px}
+.consent summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.consent details p{margin-top:6px}
+.c-acts{display:flex;gap:8px;margin-top:12px}
+.c-acts button{flex:1;min-height:44px;border-radius:10px;font:700 14px/1 "Archivo",sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.c-acts .yes{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
+footer .low .cookie{background:none;border:0;padding:0;color:var(--muted);font:500 14px "Archivo",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer .low .cookie:hover{color:var(--ink)}
+@media (max-width:600px){.consent{left:16px;bottom:84px}}
 @media (prefers-reduced-motion:reduce){.cue i{animation:none}.card img{transition:none}.state .lead .w{opacity:1}}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .cols{grid-template-columns:minmax(0,1fr)}.hero-low{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cue{display:none}}
 @media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .shot{order:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.drift{grid-template-columns:repeat(2,minmax(0,1fr))}.drift img:nth-child(n+3){display:none}footer .cols{grid-template-columns:minmax(0,1fr)}}
@@ -348,8 +360,21 @@ footer .low a{font-size:14px;font-weight:500}
       <li><a href="https://uykucutosbaga.com">Uykucu Tosbağa</a></li>
     </ul></div>
   </div>
-  <div class="low"><span>© 2026 Hasan Emre Şenol · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></span><a href="#top"><span lang="tr">Başa dön</span><span lang="en">Back to top</span></a></div>
+  <div class="low"><span>© 2026 Hasan Emre Şenol · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></span><span><button type="button" class="cookie" id="cookie-prefs"><span lang="tr">Çerez tercihleri</span><span lang="en">Cookie preferences</span></button> · <a href="#top"><span lang="tr">Başa dön</span><span lang="en">Back to top</span></a></span></div>
 </div></footer>
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-t" hidden>
+  <b id="consent-t"><span lang="tr">Çerez tercihi</span><span lang="en">Cookie preference</span></b>
+  <p><span lang="tr">Siteyi nasıl kullandığınızı anlamak için Google Analytics çerezlerini kullanmak istiyorum. Reddederseniz hiçbir takip yapılmaz.</span><span lang="en">I'd like to use Google Analytics cookies to understand how the site is used. If you decline, nothing is tracked.</span></p>
+  <details><summary><span lang="tr">Ayrıntılar</span><span lang="en">Details</span></summary>
+    <p><span lang="tr">Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (CV indirme, e-posta, proje linkleri), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır. Tercihinizi sayfanın altındaki "Çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz. Sorularınız için: emre@hasanemresenol.com</span><span lang="en">With your consent, the sections you visit, the links you click (CV download, email, project links), device type and approximate location are measured with Google Analytics. Data is processed by Google LLC on servers outside Türkiye and used only to improve this site. You can change your choice at any time with the "Cookie preferences" link at the bottom of the page. Questions: emre@hasanemresenol.com</span></p>
+  </details>
+  <div class="c-acts">
+    <button type="button" id="c-no"><span lang="tr">Reddet</span><span lang="en">Decline</span></button>
+    <button type="button" id="c-yes" class="yes"><span lang="tr">Kabul et</span><span lang="en">Accept</span></button>
+  </div>
+</div>
+
 
 <script>
 window.WORK = [
@@ -467,6 +492,66 @@ window.WORK = [
     if (t === 0) scrollTo({ top: 0, behavior });
     else t.scrollIntoView({ behavior });
   });
+}
+</script>
+<script>
+/* Google Analytics 4: loads only after consent (KVKK). Replace GA_ID with your Measurement ID. */
+{
+  const GA_ID = 'G-XXXXXXXXXX';
+  const valid = /^G-[A-Z0-9]{4,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
+  const KEY = 'hes-consent';
+  const box = document.getElementById('consent');
+  const openBtn = document.getElementById('cookie-prefs');
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  let loaded = false;
+  function load() {
+    if (loaded || !valid) return;
+    loaded = true;
+    window['ga-disable-' + GA_ID] = false;
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function clearGaCookies() {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => {
+      ['', '; domain=' + host, '; domain=.' + host].forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+    });
+  }
+  window.track = (name, params) => { if (loaded) gtag('event', name, params || {}); };
+
+  if (!valid) { if (openBtn) openBtn.hidden = true; }
+  else {
+    const c = get();
+    if (c === 'yes') load(); else if (c !== 'no') box.hidden = false;
+  }
+  document.getElementById('c-yes').addEventListener('click', () => { set('yes'); box.hidden = true; load(); });
+  document.getElementById('c-no').addEventListener('click', () => {
+    set('no'); box.hidden = true;
+    window['ga-disable-' + GA_ID] = true;
+    clearGaCookies();
+  });
+  if (openBtn) openBtn.addEventListener('click', () => { box.hidden = false; document.getElementById('c-yes').focus(); });
+
+  // custom events
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/cv(-en)?\.pdf$/.test(href)) track('cv_download', { language: /-en\.pdf$/.test(href) ? 'en' : 'tr' });
+    else if (href.startsWith('mailto:')) track('contact_click', { method: 'email', placement: a.closest('footer') ? 'footer' : a.closest('.bar') ? 'header' : 'cta' });
+    else if (/linkedin\.com/.test(href)) track('contact_click', { method: 'linkedin', placement: 'footer' });
+    else if (a.classList.contains('card')) track('project_click', { project: (a.querySelector('b') || a).textContent.trim(), placement: 'all_work' });
+    else if (a.classList.contains('visit')) track('project_click', { project: (a.closest('.case').querySelector('h3 span[lang="' + document.documentElement.dataset.lang + '"]') || a.closest('.case').querySelector('h3')).textContent.trim(), placement: 'featured' });
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => track('language_switch', { language: b.dataset.l })));
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => track('work_filter', { filter: b.dataset.f })));
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="window.__initLenis && window.__initLenis()"></script>
