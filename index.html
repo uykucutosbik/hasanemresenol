@@ -17,14 +17,14 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ec3f2b5f-f790-46d5-92e6-e15edecc0af5" data-domains="hasanemresenol.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a personal site that should feel like walking into a studio's archive
-   IDEA   a reel of the real sites he built, wrapped around the visitor; the words sit in front of the work
-   PICTURE WebGL ring of 25 site screenshots that turns with time, scroll and pointer
-   COLOUR Visual Studio 2019 Dark / Light: environment grounds, VS blue #007ACC for actions, VS purple on the ampersand, editor syntax hues on the case numbers
-   TYPE   Archivo expanded 800 for the big words, Archivo regular for text
-   LAYOUT staggered mega words over the ring; statement with scroll-lit words; 3 numbered cases; filterable archive; process; about; closing call with floating shots; bottom pill nav */
+/* VOICE  premium and quiet; one memorable gesture, then calm
+   IDEA   derleme + dikiş: design compiles into a working site, and one hand-stitched thread sews the page together
+   PICTURE a browser frame that renders real projects from wireframe, with a VS-purple stitch running from the headline to the closing line
+   COLOUR Visual Studio 2019 Light/Dark, #007ACC actions, VS purple thread, syntax hues on numbers and code
+   TYPE   Archivo (expanded for display), JetBrains Mono only for code and status
+   LAYOUT headline across the top; intro left, render frame right; featured cases render on arrival; archive, process, about stay calm; thread knots under the closing line */
 :root{color-scheme:light dark;--bg:light-dark(#eeeef2,#1e1e1e);--ink:light-dark(#1e1e1e,#f1f1f1);--muted:light-dark(#5f6068,#a0a0a0);--line:light-dark(#ccceDB,#3f3f46);--card:light-dark(#ffffff,#252526);--soft:light-dark(#f5f5f5,#2d2d30);--acc:light-dark(#0e70c0,#3399ff);--acc-bg:#007acc;--kw:light-dark(#0000ff,#569cd6);--ty:light-dark(#2b91af,#4ec9b0);--fn:light-dark(#74531f,#dcdcaa);--st:light-dark(#a31515,#d69d85);--ct:light-dark(#68217a,#b180d7)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -61,35 +61,41 @@ img{max-width:100%;height:auto;display:block}
 .pill a.go{background:var(--acc-bg);color:#fff}
 .pill a.go:hover{background:var(--acc-bg);filter:brightness(1.1)}
 
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding:110px max(5vw,16px) clamp(96px,8vw,120px)}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fallback{position:absolute;inset:0;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;padding:12vh 4vw;align-content:center;opacity:.55}
-.fallback img{border-radius:10px;aspect-ratio:16/10;object-fit:cover}
-.fallback img:nth-child(2){transform:translateY(8vh)}
-html.no-gl .fallback{display:grid}
-.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent) 0%,transparent 30%,transparent 45%,var(--bg) 96%),radial-gradient(ellipse 70% 60% at 50% 45%,transparent 35%,color-mix(in srgb,var(--bg) 70%,transparent) 100%)}
-.hero-in{position:relative;width:100%;max-width:1400px;margin:0 auto}
-.mega{font-weight:800;font-stretch:125%;font-size:clamp(40px,8.6vw,150px);line-height:.9;letter-spacing:-.03em;display:grid;gap:.04em}
-.mega .row{display:block;white-space:nowrap}
-.mega .r2{padding-left:12%}
-.mega .r3{padding-left:3%}
-.mega .r3 .amp{color:var(--ct)}
-.hero-low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(24px,4vw,48px)}
-.hero-low p{color:var(--muted);max-width:44ch;font-size:16px}
-.hero-low p b{color:var(--ink);font-weight:600}
-.stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:100px max(5vw,16px) 104px}
+.hero-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px) clamp(32px,5vw,72px);align-items:end}
+.code{font:400 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin:0 0 10px}
+.code .k{color:var(--kw)}.code .t{color:var(--ty)}.code .s{color:var(--st)}
+.title{grid-column:1/-1;font-size:clamp(38px,5.4vw,80px);font-weight:800;font-stretch:115%;line-height:1;letter-spacing:-.03em;max-width:22ch}
+.cmp .x{color:var(--acc)}
+.intro{color:var(--muted);max-width:44ch;font-size:17px}
+.intro b{color:var(--ink);font-weight:600}
+.hero-copy{align-self:end;display:grid;gap:28px;padding-bottom:6px}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
 .stat b{display:block;font-size:clamp(30px,3.2vw,44px);font-weight:800;font-stretch:120%;line-height:1}
 .stat span{font-size:14px;color:var(--muted)}
-.cue{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;text-decoration:none}
-.cue i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.frame{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent),0 24px 60px -30px rgba(0,0,0,.45)}
+.f-bar{display:flex;align-items:stretch;justify-content:space-between;background:var(--soft);border-bottom:1px solid var(--line);min-height:40px}
+.f-tab{display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--card);border-right:1px solid var(--line);border-top:2px solid var(--acc-bg);font:500 12.5px/1 "JetBrains Mono",monospace;color:var(--ink)}
+.f-status{display:flex;align-items:center;gap:8px;padding:0 14px;font:500 12px/1 "JetBrains Mono",monospace;color:var(--muted)}
+.f-status i{width:7px;height:7px;border-radius:50%;background:var(--fn);transition:background .3s}
+.frame.live .f-status i{background:var(--ty)}
+.f-view{position:relative;aspect-ratio:16/10;background:var(--card);overflow:hidden}
+.wire{position:absolute;inset:0;padding:5.5%;display:grid;grid-template-rows:7% 46% 1fr;gap:5%;transition:opacity .5s ease-out}
+.wire i{display:block;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:6px}
+.wire .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%}
+.f-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path 1.05s cubic-bezier(.65,0,.35,1),opacity .45s ease-out}
+.f-img.on{clip-path:inset(0 0 0 0)}
+.f-img.gone{opacity:0}
+.scan{position:absolute;top:0;bottom:0;left:-2px;width:2px;background:var(--acc-bg);box-shadow:0 0 18px 2px color-mix(in srgb,var(--acc-bg) 70%,transparent);opacity:0;pointer-events:none}
+.scan.run{animation:scan 1.05s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes scan{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(var(--w,600px))}}
+.frame figcaption{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.frame figcaption b{color:var(--ink);font-weight:600}
+.f-count{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .state .lead{font-size:clamp(30px,4.6vw,66px);font-weight:700;line-height:1.08;letter-spacing:-.025em;max-width:22ch}
 .state .lead .w{opacity:.16;transition:opacity .25s linear}
 .state .sub{margin-top:28px;color:var(--muted);max-width:56ch}
-.drift{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(48px,7vw,96px)}
-.drift img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);will-change:transform}
-.drift img:nth-child(odd){margin-top:60px}
 
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(36px,5vw,64px)}
 .sec-head h2{font-size:clamp(40px,7vw,104px);font-stretch:125%;letter-spacing:-.03em;line-height:.92}
@@ -100,6 +106,14 @@ html.no-gl .fallback{display:grid}
 .case:nth-of-type(even) .shot{order:2}
 .shot{position:relative}
 .shot img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;border:1px solid var(--line)}
+.shot .base{position:relative;border-radius:14px;overflow:hidden;background:var(--card)}
+.shot .base img{border:0;border-radius:0}
+.shot .base{border:1px solid var(--line)}
+.shot.pre .base img{clip-path:inset(0 100% 0 0)}
+.shot.pre .mini{opacity:0;transform:translateY(14px)}
+.shot.built .base img{clip-path:inset(0 0 0 0);transition:clip-path 1.05s cubic-bezier(.65,0,.35,1)}
+.shot.built .mini{opacity:1;transform:none;transition:opacity .5s ease-out .95s,transform .6s cubic-bezier(.2,.7,.2,1) .95s}
+.shot.built .wire{opacity:0;transition-delay:.7s}
 .shot .mini{position:absolute;width:42%;bottom:-8%;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .shot .m1{right:-4%}
 .shot .m2{right:30%;bottom:-14%}
@@ -152,11 +166,13 @@ html.no-gl .fallback{display:grid}
 .tools b{font-size:15px}
 .tools span{color:var(--muted);font-size:15.5px}
 
-.cta{position:relative;overflow:hidden;text-align:center;padding-block:clamp(120px,16vw,240px)}
-.float{position:absolute;inset:0;pointer-events:none;perspective:900px}
-.float img{position:absolute;width:clamp(140px,17vw,260px);border-radius:10px;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);opacity:.8;will-change:transform}
+.cta{position:relative;text-align:center;padding-block:clamp(110px,14vw,200px)}
+main{position:relative}
+.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+.thread .knot{opacity:0;transition:opacity .4s ease-out}
+.thread.done .knot{opacity:1}
 .cta h2{position:relative;font-size:clamp(44px,8vw,128px);font-stretch:125%;letter-spacing:-.03em;line-height:.92;max-width:12ch;margin:0 auto}
-.cta .acts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.cta .acts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:72px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent)}
 .btn.pri{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
 
@@ -181,10 +197,10 @@ footer .low a{font-size:14px;font-weight:500}
 footer .low .cookie{background:none;border:0;padding:0;color:var(--muted);font:500 14px "Archivo",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 footer .low .cookie:hover{color:var(--ink)}
 @media (max-width:600px){.consent{left:16px;bottom:84px}}
-@media (prefers-reduced-motion:reduce){.cue i{animation:none}.card img{transition:none}.state .lead .w{opacity:1}}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .cols{grid-template-columns:minmax(0,1fr)}.hero-low{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cue{display:none}}
-@media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .shot{order:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.drift{grid-template-columns:repeat(2,minmax(0,1fr))}.drift img:nth-child(n+3){display:none}footer .cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.mail{display:none}.mega{font-stretch:100%;font-size:11.4vw}.mega .r2{padding-left:6%}.hero-low{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.tl li,.tools div{grid-template-columns:minmax(0,1fr);gap:2px}.pill a{padding:10px 10px;font-size:13px}.float img:nth-child(n+5){display:none}.sec-head h2{font-stretch:110%}}
+@media (prefers-reduced-motion:reduce){.card img,.f-img,.shot.built .base img,.shot.built .mini{transition:none}.state .lead .w{opacity:1}.scan{display:none}}
+@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .cols{grid-template-columns:minmax(0,1fr)}.hero-in{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+@media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .shot{order:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.mail{display:none}.title{font-stretch:100%;font-size:10.4vw}.hero{padding-top:104px}.f-status{display:none}.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.tl li,.tools div{grid-template-columns:minmax(0,1fr);gap:2px}.pill a{padding:10px 10px;font-size:13px}.sec-head h2{font-stretch:110%}}
 </style>
 </head>
 <body>
@@ -206,36 +222,34 @@ footer .low .cookie:hover{color:var(--ink)}
 </nav>
 
 <main>
+<svg class="thread" id="thread" aria-hidden="true"></svg>
 <section class="hero" id="top">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="fallback" aria-hidden="true"><img src="work/1915canakkale.webp" alt=""><img src="work/kinkin.webp" alt=""><img src="work/sbarro.webp" alt=""></div>
-  <div class="veil"></div>
   <div class="hero-in">
-    <h1 class="mega"><span class="sr">Hasan Emre Şenol — </span>
-      <span class="row r1">FRONTEND</span>
-      <span class="row r2"><span lang="tr">GELİŞTİRİCİ</span><span lang="en">DEVELOPER</span></span>
-      <span class="row r3"><span class="amp">&amp;</span> <span lang="tr">EKİP LİDERİ</span><span lang="en">TEAM LEAD</span></span>
-    </h1>
-    <div class="hero-low">
-      <p><span lang="tr"><b>Merhaba, ben Emre.</b> 16 yılı aşkın süredir markalar için web arayüzleri geliştiriyorum. Arkada dönen siteler, frontend'ini kodladığım işlerden.</span><span lang="en"><b>Hi, I'm Emre.</b> For more than 16 years I've built web interfaces for brands. The sites turning behind this text are ones whose front end I coded.</span></p>
+    <div class="title-wrap" style="grid-column:1/-1">
+      <p class="code" aria-hidden="true"><span class="k">&lt;h1</span> <span class="t">class</span>=<span class="s">"hero"</span><span class="k">&gt;</span></p>
+      <h1 class="title" data-compile><span class="sr">Hasan Emre Şenol — </span><span lang="tr">Tasarımı, çalışan arayüze dönüştürüyorum.</span><span lang="en">I turn design into interfaces that work.</span></h1>
+    </div>
+    <div class="hero-copy">
+      <p class="intro"><span lang="tr"><b>Merhaba, ben Emre.</b> Frontend geliştirici ve ekip lideriyim. 16 yılı aşkın süredir markalar için sade, hızlı ve uzun ömürlü web arayüzleri geliştiriyorum.</span><span lang="en"><b>Hi, I'm Emre,</b> a frontend developer and team lead. For more than 16 years I've built simple, fast and long-lasting web interfaces for brands.</span></p>
       <div class="stats">
         <div class="stat"><b>16+</b><span lang="tr">yıl deneyim</span><span lang="en">years of experience</span></div>
         <div class="stat"><b>50+</b><span lang="tr">marka sitesi</span><span lang="en">brand websites</span></div>
       </div>
-      <a class="cue" href="#ne"><i></i><span lang="tr">Kaydır</span><span lang="en">Scroll</span></a>
     </div>
+    <figure class="frame" id="frame">
+      <div class="f-bar"><span class="f-tab" id="f-tab">kinkin.ist</span><span class="f-status"><i></i><span id="f-status"><span lang="tr">yayında</span><span lang="en">live</span></span></span></div>
+      <div class="f-view" id="f-view">
+        <div class="wire" aria-hidden="true"><i></i><i></i><div class="row"><i></i><i></i><i></i></div></div>
+        <div class="scan" id="f-scan" aria-hidden="true"></div>
+      </div>
+      <figcaption><span id="f-cap"><b>Kinkin Film</b></span><span class="f-count" id="f-count">1 / 4</span></figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="band state" id="ne"><div class="wrap">
   <h2 class="lead" data-reveal><span lang="tr">Büyük markalardan yeni girişimlere, tasarımı hızlı, temiz ve sürdürülebilir arayüzlere dönüştürüyorum.</span><span lang="en">From national brands to new ventures, I turn design into interfaces that are fast, clean and easy to maintain.</span></h2>
   <p class="sub"><span lang="tr">Bugün işin tasarım ve prototip kısmını Figma, Figma Make, Codex ve Claude Code ile hızlandırıyorum; kararları, kod kalitesini ve son kontrolü ise ben veriyorum.</span><span lang="en">Today I speed up design and prototyping with Figma, Figma Make, Codex and Claude Code, while I make the calls, own the code quality and do the final checks.</span></p>
-  <div class="drift" aria-hidden="true">
-    <img src="work/tiktak.webp" alt="" data-speed=".12" loading="lazy" width="880" height="550">
-    <img src="work/publicfilm.webp" alt="" data-speed="-.08" loading="lazy" width="880" height="550">
-    <img src="work/firatpen.webp" alt="" data-speed=".16" loading="lazy" width="880" height="550">
-    <img src="work/dgrtasarim.webp" alt="" data-speed="-.1" loading="lazy" width="880" height="550">
-  </div>
 </div></section>
 
 <section class="band" id="isler"><div class="wrap">
@@ -245,7 +259,7 @@ footer .low .cookie:hover{color:var(--ink)}
   </div>
 
   <article class="case">
-    <div class="shot"><img src="work/kinkin.webp" alt="Kinkin Film web sitesi" loading="lazy" width="880" height="550"></div>
+    <div class="shot"><div class="base"><img src="work/kinkin.webp" alt="Kinkin Film web sitesi" loading="lazy" width="880" height="550"><div class="wire" aria-hidden="true"><i></i><i></i><div class="row"><i></i><i></i><i></i></div></div><div class="scan" aria-hidden="true"></div></div></div>
     <div>
       <div class="num">1</div>
       <h3>Kinkin Film</h3>
@@ -256,7 +270,7 @@ footer .low .cookie:hover{color:var(--ink)}
   </article>
 
   <article class="case">
-    <div class="shot"><img src="work/kalafilm.webp" alt="Kala web sitesi" loading="lazy" width="880" height="550"></div>
+    <div class="shot"><div class="base"><img src="work/kalafilm.webp" alt="Kala web sitesi" loading="lazy" width="880" height="550"><div class="wire" aria-hidden="true"><i></i><i></i><div class="row"><i></i><i></i><i></i></div></div><div class="scan" aria-hidden="true"></div></div></div>
     <div>
       <div class="num">2</div>
       <h3>Kala</h3>
@@ -267,7 +281,7 @@ footer .low .cookie:hover{color:var(--ink)}
   </article>
 
   <article class="case">
-    <div class="shot"><img src="work/sbarro.webp" alt="Sbarro Türkiye web sitesi" loading="lazy" width="880" height="550"><img class="mini m1" src="work/arbys.webp" alt="Arby's Türkiye web sitesi" loading="lazy" width="880" height="550"><img class="mini m2" src="work/ustadonerci.webp" alt="Usta Dönerci web sitesi" loading="lazy" width="880" height="550"></div>
+    <div class="shot"><div class="base"><img src="work/sbarro.webp" alt="Sbarro Türkiye web sitesi" loading="lazy" width="880" height="550"><div class="wire" aria-hidden="true"><i></i><i></i><div class="row"><i></i><i></i><i></i></div></div><div class="scan" aria-hidden="true"></div></div><img class="mini m1" src="work/arbys.webp" alt="Arby's Türkiye web sitesi" loading="lazy" width="880" height="550"><img class="mini m2" src="work/ustadonerci.webp" alt="Usta Dönerci web sitesi" loading="lazy" width="880" height="550"></div>
     <div>
       <div class="num">3</div>
       <h3><span lang="tr">Dört restoran markası</span><span lang="en">Four restaurant brands</span></h3>
@@ -278,7 +292,7 @@ footer .low .cookie:hover{color:var(--ink)}
   </article>
 
   <article class="case">
-    <div class="shot"><img src="work/tiktak.webp" alt="TikTak araç kiralama web sitesi" loading="lazy" width="880" height="550"></div>
+    <div class="shot"><div class="base"><img src="work/tiktak.webp" alt="TikTak araç kiralama web sitesi" loading="lazy" width="880" height="550"><div class="wire" aria-hidden="true"><i></i><i></i><div class="row"><i></i><i></i><i></i></div></div><div class="scan" aria-hidden="true"></div></div></div>
     <div>
       <div class="num">4</div>
       <h3>TikTak</h3>
@@ -288,7 +302,7 @@ footer .low .cookie:hover{color:var(--ink)}
     </div>
   </article>
 
-  <hr class="stitch" style="margin-top:clamp(48px,7vw,96px)">
+  <div style="height:clamp(48px,7vw,96px)"></div>
   <div class="sec-head">
     <h2><span lang="tr">Tüm işler</span><span lang="en">All work</span></h2>
     <div class="filters" role="group" aria-label="Filtre">
@@ -338,8 +352,7 @@ footer .low .cookie:hover{color:var(--ink)}
 </div></section>
 
 <section class="cta" id="iletisim">
-  <div class="float" aria-hidden="true" id="float"></div>
-  <h2><span lang="tr">Birlikte bir şey yapalım.</span><span lang="en">Let's build something together.</span></h2>
+  <h2 id="cta-title" data-compile><span lang="tr">Birlikte bir şey yapalım.</span><span lang="en">Let's build something together.</span></h2>
   <div class="acts">
     <a class="btn pri" href="mailto:emre@hasanemresenol.com"><span lang="tr">E-posta gönder</span><span lang="en">Send an email</span></a>
     <a class="btn" href="cv.pdf" lang="tr" target="_blank" rel="noopener">CV'yi indir</a><a class="btn" href="cv-en.pdf" lang="en" target="_blank" rel="noopener">Download CV</a>
@@ -424,13 +437,8 @@ window.WORK = [
     const f = b.dataset.f;
     fbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     grid.querySelectorAll('.card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.g === f); });
+    if (window.__v3) window.__v3.rebuild();
   }));
-
-  // floating shots in the closing section
-  const fl = document.getElementById('float');
-  const spots = [[4,12,-8],[78,8,10],[14,62,6],[70,66,-6],[40,-6,4],[88,40,-12],[-2,38,12],[52,82,-4]];
-  const pick = ['nobel','yorjinal','o3medya','siltab','nuh','filminn','airays','firat'];
-  fl.innerHTML = spots.map(([x,y,r],i) => `<img src="work/${pick[i]}.webp" alt="" loading="lazy" data-r="${r}" data-s="${(i%3+1)*0.06}" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">`).join('');
 
   // language
   const lbtns = document.querySelectorAll('.lang button');
@@ -439,6 +447,7 @@ window.WORK = [
     lbtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('hes-lang', l); } catch (e) {}
     splitReveal();
+    if (window.__v3) window.__v3.onLang();
   };
   lbtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 
@@ -455,8 +464,6 @@ window.WORK = [
   setLang(saved === 'en' || saved === 'tr' ? saved : ((navigator.language || '').slice(0,2) === 'tr' || !navigator.language ? 'tr' : 'en'));
 
   const lead = document.querySelector('[data-reveal]');
-  const drift = document.querySelectorAll('.drift img');
-  const floats = fl.querySelectorAll('img');
   function onScroll() {
     const vh = innerHeight;
     if (!reduce) {
@@ -465,8 +472,6 @@ window.WORK = [
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
       const lit = p * words.length;
       words.forEach((w, i) => { w.style.opacity = i < lit ? 1 : 0.16; });
-      if (innerWidth > 760) drift.forEach(img => { const b = img.getBoundingClientRect(); img.style.transform = `translateY(${((b.top + b.height / 2) - vh / 2) * parseFloat(img.dataset.speed)}px)`; });
-      if (innerWidth > 760) floats.forEach(img => { const b = img.getBoundingClientRect(); img.style.transform = `translateY(${((b.top + b.height / 2) - vh / 2) * parseFloat(img.dataset.s)}px) rotate(${img.dataset.r}deg)`; });
     }
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -478,7 +483,7 @@ window.WORK = [
     if (reduce || !window.Lenis) return;
     const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
     window.__lenis = lenis;
-    lenis.on('scroll', onScroll);
+    lenis.on('scroll', () => { onScroll(); if (window.__v3) window.__v3.onScroll(); });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   };
@@ -559,86 +564,207 @@ window.WORK = [
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => track('work_filter', { filter: b.dataset.f })));
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="window.__initLenis && window.__initLenis()"></script>
-<script type="module">
-let THREE;
-try {
-  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-} catch (e) {
-  document.documentElement.classList.add('no-gl');
-}
-if (THREE) {
-  const canvas = document.getElementById('gl');
-  const hero = document.querySelector('.hero');
+<script>
+/* v3: derleme (compile) + dikiş (stitch) */
+{
+  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) { document.documentElement.classList.add('no-gl'); }
-  if (renderer) {
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(58, 1, 0.1, 60);
-    const ring = new THREE.Group();
-    scene.add(ring);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const lang = () => root.dataset.lang === 'en' ? 'en' : 'tr';
 
-    const small = innerWidth < 700;
-    const list = window.WORK.map(w => w[0]).slice(0, small ? 14 : 25);
-    const rows = 2, perRow = Math.ceil(list.length / rows);
-    const R = small ? 6.2 : 7.4, W = small ? 2.9 : 2.75, H = W / 1.6;
-    const geo = new THREE.PlaneGeometry(W, H);
-    const dark = () => matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
-    const loader = new THREE.TextureLoader();
-    const meshes = [];
-    list.forEach((slug, i) => {
-      const row = i % rows, k = Math.floor(i / rows);
-      const a = ((k + (row ? 0.5 : 0)) / perRow) * Math.PI * 2;
-      const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, side: THREE.DoubleSide });
-      loader.load(`work/${slug}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; mat.map = t; mat.needsUpdate = true; mat.userData.ready = true; });
-      const m = new THREE.Mesh(geo, mat);
-      const y = (row ? -0.58 : 0.58) * H * 1.08;
-      m.position.set(Math.sin(a) * R, y, -Math.cos(a) * R);
-      m.lookAt(0, y, 0);
-      ring.add(m); meshes.push(m);
-    });
-
-    const size = () => {
-      const w = hero.clientWidth, h = hero.clientHeight;
-      renderer.setSize(w, h, false);
-      cam.aspect = w / h; cam.fov = w < 700 ? 70 : 58; cam.updateProjectionMatrix();
+  /* --- compile: scrambled characters settle into the real text --- */
+  const POOL = '<>/{}[]=;:#*01ABCDEFGHİJKLMNOPRSŞTUVYZ';
+  document.querySelectorAll('[data-compile] > span[lang]').forEach(sp => {
+    const t = sp.textContent;
+    sp.innerHTML = `<span class="sr">${esc(t)}</span><span class="cmp" aria-hidden="true">${esc(t)}</span>`;
+    sp.querySelector('.cmp').dataset.text = t;
+  });
+  function compile(el) {
+    const c = el.querySelector(`span[lang="${lang()}"] .cmp`);
+    if (!c) return;
+    const t = c.dataset.text;
+    if (reduce) { c.textContent = t; return; }
+    cancelAnimationFrame(c._raf);
+    const t0 = performance.now(), dur = Math.min(1500, 500 + t.length * 22);
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), shown = Math.floor(p * p * (3 - 2 * p) * t.length);
+      let out = '';
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        out += (i < shown || ch === ' ') ? esc(ch) : `<span class="x">${esc(POOL[(Math.random() * POOL.length) | 0])}</span>`;
+      }
+      c.innerHTML = out;
+      if (p < 1) c._raf = requestAnimationFrame(step); else c.textContent = t;
     };
-    const ro = new ResizeObserver(size); ro.observe(hero); size();
-
-    let mx = 0, my = 0, rot = 0, tilt = 0, visible = true, last = performance.now();
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
-    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(frame); });
-    io.observe(hero);
-
-    function frame(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      const p = Math.min(1, Math.max(0, scrollY / hero.clientHeight));
-      if (!reduce) rot += dt * 0.045;
-      const target = rot + p * 1.4 + mx * 0.25;
-      ring.rotation.y += (target - ring.rotation.y) * 0.06;
-      tilt += ((-my * 0.08) - tilt) * 0.06;
-      ring.rotation.x = tilt;
-      cam.position.z = p * 3.2;
-      const tint = dark() ? 0.62 : 0.95;
-      meshes.forEach(m => {
-        const mat = m.material;
-        if (!mat.userData.ready) return;
-        mat.color.setScalar(tint);
-        const goal = (dark() ? 0.9 : 0.75) * (1 - p * 0.7);
-        mat.opacity += (goal - mat.opacity) * (reduce ? 1 : 0.05);
-      });
-      renderer.render(scene, cam);
-      if (visible) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-    document.documentElement.classList.add('gl');
+    c._raf = requestAnimationFrame(step);
   }
+  const heroTitle = document.querySelector('.title[data-compile]');
+  const ctaTitle = document.getElementById('cta-title');
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => compile(heroTitle));
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { compile(ctaTitle); o.disconnect(); } }), { threshold: .6 }).observe(ctaTitle);
+
+  /* --- hero frame: wireframe renders into real projects --- */
+  const FEAT = [
+    ['kinkin', 'kinkin.ist', 'Kinkin Film', 'Film prodüksiyon', 'Film production'],
+    ['kalafilm', 'kalafilm.com', 'Kala', 'Film ve reklam', 'Film and commercials'],
+    ['sbarro', 'sbarro.com.tr', 'Sbarro Türkiye', 'Restoran', 'Restaurant'],
+    ['tiktak', 'tiktakkirala.com', 'TikTak', 'Araç kiralama', 'Car rental']
+  ];
+  const frame = document.getElementById('frame'), view = document.getElementById('f-view'), scan = document.getElementById('f-scan');
+  view.insertAdjacentHTML('beforeend', FEAT.map((f, i) => `<img class="f-img" src="work/${f[0]}.webp" alt="${esc(f[2])} web sitesi" width="880" height="550" ${i ? 'loading="lazy"' : ''}>`).join(''));
+  const imgs = [...view.querySelectorAll('.f-img')];
+  const wire = view.querySelector('.wire');
+  const setW = () => { const w = view.clientWidth + 4; view.style.setProperty('--w', w + 'px'); document.querySelectorAll('.shot .base').forEach(b => b.style.setProperty('--w', b.clientWidth + 4 + 'px')); };
+  new ResizeObserver(setW).observe(view); setW();
+  const status = (live) => {
+    frame.classList.toggle('live', live);
+    document.getElementById('f-status').innerHTML = live ? '<span lang="tr">yayında</span><span lang="en">live</span>' : '<span lang="tr">derleniyor…</span><span lang="en">compiling…</span>';
+  };
+  let cur = -1, timer = null, paused = false, inView = true;
+  function show(i) {
+    const prev = cur; cur = i;
+    const f = FEAT[i];
+    document.getElementById('f-tab').textContent = f[1];
+    document.getElementById('f-cap').innerHTML = `<b>${esc(f[2])}</b> <span lang="tr">· ${esc(f[3])}</span><span lang="en">· ${esc(f[4])}</span>`;
+    document.getElementById('f-count').textContent = `${i + 1} / ${FEAT.length}`;
+    if (reduce) { imgs.forEach((im, j) => { im.classList.toggle('on', j === i); }); wire.style.opacity = 0; status(true); return; }
+    status(false);
+    wire.style.opacity = 1;
+    if (prev >= 0) imgs[prev].classList.add('gone');
+    setTimeout(() => {
+      imgs.forEach((im, j) => { if (j !== i) { im.classList.remove('on'); } });
+      imgs[i].classList.remove('gone');
+      void imgs[i].offsetWidth;
+      imgs[i].classList.add('on');
+      scan.classList.remove('run'); void scan.offsetWidth; scan.classList.add('run');
+      setTimeout(() => { status(true); wire.style.opacity = 0; if (prev >= 0) imgs[prev].classList.remove('gone'); }, 1100);
+    }, prev >= 0 ? 420 : 250);
+  }
+  const loop = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused && inView && !document.hidden) show((cur + 1) % FEAT.length); loop(); }, 4600); };
+  show(0); if (!reduce) loop();
+  frame.addEventListener('mouseenter', () => paused = true);
+  frame.addEventListener('mouseleave', () => paused = false);
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(frame);
+
+  /* --- featured cases render on arrival --- */
+  const shots = [...document.querySelectorAll('.case .shot')];
+  if (!reduce) {
+    shots.forEach(sh => sh.classList.add('pre'));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const sh = e.target; io.unobserve(sh);
+      sh.classList.remove('pre'); sh.classList.add('built');
+      const sc = sh.querySelector('.scan'); if (sc) sc.classList.add('run');
+    }), { threshold: .45 });
+    shots.forEach(sh => io.observe(sh));
+  } else shots.forEach(sh => sh.classList.add('built'));
+
+  /* --- the thread: one stitch sewn down the page as you scroll --- */
+  const main = document.querySelector('main');
+  const svg = document.getElementById('thread');
+  let len = 0, samples = [], mask = null, needle = null, drawn = 0, target = 0, raf = 0;
+  const rel = el => { const a = el.getBoundingClientRect(), m = main.getBoundingClientRect(); return { l: a.left - m.left, t: a.top - m.top, r: a.right - m.left, b: a.bottom - m.top, w: a.width, h: a.height }; };
+  function path(pts) {
+    // Catmull-Rom through the points, as cubic Béziers
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const lo = [Math.min(p1[0], p2[0]) - 18, Math.min(p1[1], p2[1]) - 18], hi = [Math.max(p1[0], p2[0]) + 18, Math.max(p1[1], p2[1]) + 18];
+      const cl = (v, k) => Math.min(hi[k], Math.max(lo[k], v));
+      const c1 = [cl(p1[0] + (p2[0] - p0[0]) / 6, 0), cl(p1[1] + (p2[1] - p0[1]) / 6, 1)];
+      const c2 = [cl(p2[0] - (p3[0] - p1[0]) / 6, 0), cl(p2[1] - (p3[1] - p1[1]) / 6, 1)];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+  function build() {
+    const W = main.clientWidth, H = main.scrollHeight;
+    const narrow = W < 760;
+    const wrapL = rel(document.querySelector('#isler .wrap')).l;
+    const gx = narrow ? 7 : Math.max(10, wrapL - 30);
+    const tl = rel(document.querySelector(`.title span[lang="${lang()}"] .cmp`) || heroTitle);
+    const fr = rel(frame);
+    const pts = [];
+    if (!narrow) {
+      pts.push([tl.l, tl.b + 18]);
+      pts.push([tl.l + Math.min(tl.w * .55, 360), tl.b + 18]);
+      pts.push([fr.l - 26, fr.t + fr.h * .18]);
+      pts.push([fr.l - 26, fr.b + 26]);
+      pts.push([fr.l + fr.w * .45, fr.b + 26]);
+      pts.push([gx, fr.b + 96]);
+    } else {
+      pts.push([gx, tl.t + 4]);
+    }
+    let lastY = null;
+    shots.forEach((sh, i) => {
+      const b = rel(sh.querySelector('.base') || sh);
+      const left = narrow ? true : (b.l < W / 2);
+      const ox = narrow ? gx : (left ? b.l - 26 : b.r + 26);
+      if (lastY !== null) pts.push([ox, lastY]);
+      pts.push([ox, b.t - 22]);
+      pts.push([ox, b.b + 6]);
+      lastY = b.b + 30;
+      if (!narrow) pts.push([left ? b.l + b.w * .45 : b.r - b.w * .45, lastY]);
+    });
+    pts.push([gx, lastY]);
+    const ct = rel(document.querySelector(`#cta-title span[lang="${lang()}"] .cmp`) || ctaTitle);
+    pts.push([gx, ct.t - 70]);
+    const ux = Math.max(ct.l, 16), uw = Math.min(ct.w, W - 32);
+    pts.push([ux + uw * .06, ct.b + 26]);
+    pts.push([ux + uw * .94, ct.b + 26]);
+    const d = path(pts);
+    const end = pts[pts.length - 1];
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = H + 'px';
+    svg.innerHTML = `<defs><mask id="th-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path id="th-p" d="${d}" fill="none" stroke="#fff" stroke-width="10"/></mask></defs>
+      <path d="${d}" fill="none" stroke="var(--ct)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="10 7" mask="url(#th-m)"/>
+      <circle id="th-n" r="3.5" fill="var(--ct)"/>
+      <g class="knot" stroke="var(--ct)" stroke-width="1.8" stroke-linecap="round"><line x1="${end[0] - 6}" y1="${end[1] - 6}" x2="${end[0] + 6}" y2="${end[1] + 6}"/><line x1="${end[0] + 6}" y1="${end[1] - 6}" x2="${end[0] - 6}" y2="${end[1] + 6}"/></g>`;
+    mask = svg.querySelector('#th-p'); needle = svg.querySelector('#th-n');
+    len = mask.getTotalLength();
+    mask.style.strokeDasharray = `${len} ${len}`;
+    samples = [];
+    const N = 600;
+    for (let i = 0; i <= N; i++) { const L = len * i / N; samples.push([L, mask.getPointAtLength(L).y]); }
+    if (reduce) drawn = len;
+    onScroll(true);
+  }
+  function targetLen() {
+    const y = (window.scrollY - (main.getBoundingClientRect().top + window.scrollY)) + innerHeight * 0.72;
+    let L = 0;
+    for (const [l, sy] of samples) { if (sy <= y) L = l; }
+    return L;
+  }
+  function paint() {
+    if (!mask) return;
+    mask.style.strokeDashoffset = len - drawn;
+    const pt = mask.getPointAtLength(Math.max(0, drawn));
+    needle.setAttribute('cx', pt.x); needle.setAttribute('cy', pt.y);
+    needle.style.opacity = drawn >= len - 1 ? 0 : 1;
+    svg.classList.toggle('done', drawn >= len - 1);
+  }
+  function tick() {
+    drawn += (target - drawn) * 0.14;
+    if (Math.abs(target - drawn) < 0.5) drawn = target;
+    paint();
+    raf = drawn !== target ? requestAnimationFrame(tick) : 0;
+  }
+  function onScroll(instant) {
+    if (!samples.length) return;
+    target = reduce ? len : Math.max(target, targetLen());
+    if (instant === true && reduce) { drawn = len; paint(); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  let rb = 0;
+  const rebuild = () => { clearTimeout(rb); rb = setTimeout(() => { const keep = len ? drawn / len : 0; build(); drawn = Math.min(len, keep * len); target = Math.max(drawn, targetLen()); paint(); }, 120); };
+  addEventListener('scroll', () => onScroll(), { passive: true });
+  new ResizeObserver(rebuild).observe(main);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(rebuild);
+  document.querySelectorAll('main img').forEach(im => { if (!im.complete) im.addEventListener('load', rebuild, { once: true }); });
+  window.__v3 = { onScroll: () => onScroll(), rebuild, onLang: () => { compile(heroTitle); rebuild(); } };
+  build();
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="window.__initLenis && window.__initLenis()"></script>
 </body>
 </html>
