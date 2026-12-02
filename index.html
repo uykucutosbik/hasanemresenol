@@ -13,6 +13,8 @@
 <meta property="og:description" content="16+ yıllık frontend geliştirici ve ekip lideri. 50+ marka sitesi, AI destekli arayüz geliştirme.">
 <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#eeeef2" media="(prefers-color-scheme: light)">
+<!-- Umami: çerezsiz ziyaret sayımı, onay gerektirmez -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ec3f2b5f-f790-46d5-92e6-e15edecc0af5" data-domains="hasanemresenol.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -365,9 +367,9 @@ footer .low .cookie:hover{color:var(--ink)}
 
 <div class="consent" id="consent" role="dialog" aria-labelledby="consent-t" hidden>
   <b id="consent-t"><span lang="tr">Çerez tercihi</span><span lang="en">Cookie preference</span></b>
-  <p><span lang="tr">Siteyi nasıl kullandığınızı anlamak için Google Analytics çerezlerini kullanmak istiyorum. Reddederseniz hiçbir takip yapılmaz.</span><span lang="en">I'd like to use Google Analytics cookies to understand how the site is used. If you decline, nothing is tracked.</span></p>
+  <p><span lang="tr">Siteyi nasıl kullandığınızı anlamak için Google Analytics çerezlerini kullanmak istiyorum. Reddederseniz hiçbir çerez kaydedilmez.</span><span lang="en">I'd like to use Google Analytics cookies to understand how the site is used. If you decline, no cookies are set.</span></p>
   <details><summary><span lang="tr">Ayrıntılar</span><span lang="en">Details</span></summary>
-    <p><span lang="tr">Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (CV indirme, e-posta, proje linkleri), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır. Tercihinizi sayfanın altındaki "Çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz. Sorularınız için: emre@hasanemresenol.com</span><span lang="en">With your consent, the sections you visit, the links you click (CV download, email, project links), device type and approximate location are measured with Google Analytics. Data is processed by Google LLC on servers outside Türkiye and used only to improve this site. You can change your choice at any time with the "Cookie preferences" link at the bottom of the page. Questions: emre@hasanemresenol.com</span></p>
+    <p><span lang="tr">Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (CV indirme, e-posta, proje linkleri), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır. Bunun dışında, çerez kullanmayan ve kişisel veri saklamayan Umami ile anonim ziyaret ve tıklama sayıları tutulur. Tercihinizi sayfanın altındaki "Çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz. Sorularınız için: emre@hasanemresenol.com</span><span lang="en">With your consent, the sections you visit, the links you click (CV download, email, project links), device type and approximate location are measured with Google Analytics. Data is processed by Google LLC on servers outside Türkiye and used only to improve this site. Separately, anonymous visit and click counts are kept with Umami, which sets no cookies and stores no personal data. You can change your choice at any time with the "Cookie preferences" link at the bottom of the page. Questions: emre@hasanemresenol.com</span></p>
   </details>
   <div class="c-acts">
     <button type="button" id="c-no"><span lang="tr">Reddet</span><span lang="en">Decline</span></button>
@@ -524,7 +526,10 @@ window.WORK = [
       ['', '; domain=' + host, '; domain=.' + host].forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
     });
   }
-  window.track = (name, params) => { if (loaded) gtag('event', name, params || {}); };
+  window.track = (name, params) => {
+    if (loaded) gtag('event', name, params || {});
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, params || {});
+  };
 
   if (!valid) { if (openBtn) openBtn.hidden = true; }
   else {
