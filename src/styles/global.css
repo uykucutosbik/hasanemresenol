@@ -39,8 +39,17 @@
   --screen: min(100svh, 1080px);
 }
 
+/* Tema: varsayılan sistem tercihi. Ziyaretçi header'daki düğmeyle seçerse
+   <html data-theme="light|dark"> sistemi ezer (src/scripts/theme.ts). Koyu tokenlar iki yerde aynı tutulur. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #101312;
     --ink: #ece8e1;
     --mut: #a3a69f;
@@ -60,6 +69,34 @@
     --base-2: #232625;
     --notch: #1a1c1b;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #101312;
+  --ink: #ece8e1;
+  --mut: #a3a69f;
+  --faint: #5e6360;
+  --rule: #2a302d;
+  --acc: #f3c98b;
+  --btn: #f3c98b;
+  --btn-ink: #1a1510;
+  --pv-bg: #1b201e;
+  --shadow: 0 40px 90px -40px rgba(243, 201, 139, 0.28);
+  --chrome: #232826;
+  --field: #1a1e1c;
+  --chrome-ink: #a3a69f;
+  --dot: #3c423f;
+  --lid: #070808;
+  --base-1: #3a3e3c;
+  --base-2: #232625;
+  --notch: #1a1c1b;
+}
+
+/* Tema değişimi: yeni tema düğmeden büyüyen bir daireyle yayılır (View Transitions). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ---------- Temel ---------- */

@@ -9,6 +9,7 @@ import { initWorks } from './works';
 declare global {
   interface Window {
     __motionReady?: boolean;
+    __lenis?: Lenis | null; // mobil menü açıkken kaydırmayı durdurmak için (menu.ts)
   }
 }
 
@@ -242,6 +243,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
   lenis.on('scroll', ScrollTrigger.update);
+  window.__lenis = lenis;
   const tick = (time: number) => lenis?.raf(time * 1000);
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
@@ -256,6 +258,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.ticker.remove(tick);
     lenis?.destroy();
     lenis = null;
+    window.__lenis = null;
     html.classList.remove('motion');
   };
 });

@@ -2,29 +2,86 @@
 import { url } from '../lib/url';
 ---
 
-<header class="site-header wrap">
-  <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE<br />ŞENOL</a>
-  <nav aria-label="Ana menü">
-    <ul>
-      <li class="nav-item"><a href={`${url()}#isler`}>İşler</a></li>
-      <li class="nav-item"><a href={url('hakkimda')}>Hakkımda</a></li>
-      <li class="nav-item"><a href={`${url()}#iletisim`}>İletişim</a></li>
-      <li class="lang">
-        <span aria-current="true">TR</span>
-        <span class="slash" aria-hidden="true">/</span>
-        <a href={url('en/')} hreflang="en" lang="en" data-event="language_switch" data-event-to="en">EN</a>
-      </li>
-    </ul>
-  </nav>
+<header class="site-header" data-header>
+  <div class="bar">
+    <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE<br />ŞENOL</a>
+    <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="ana-menu" hidden>
+      Menü
+    </button>
+    <div class="sheet" data-menu>
+      <nav id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li class="nav-item" style="--i: 0"><a href={`${url()}#isler`}>İşler</a></li>
+          <li class="nav-item" style="--i: 1"><a href={url('hakkimda')}>Hakkımda</a></li>
+          <li class="nav-item" style="--i: 2"><a href={`${url()}#iletisim`}>İletişim</a></li>
+          <li class="sep" role="presentation" aria-hidden="true"></li>
+          <li class="lang">
+            <span aria-current="true">TR</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <a href={url('en/')} hreflang="en" lang="en" data-event="language_switch" data-event-to="en">EN</a>
+          </li>
+          <li class="theme">
+            <button type="button" class="theme-btn" data-theme-toggle hidden aria-label="Temayı değiştir">
+              <span class="moon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
 </header>
 
 <style>
+  /* Header akışta yer tutar; çubuk JS ile sabitlenir (html.hdr-fixed).
+     --p: 0 = sayfanın tepesi, tam genişlik; 1 = ortalanmış tab bar. Değeri src/scripts/header.ts yazar.
+     Mobilde tab bar "Menü" ile karta dönüşür (.is-open, src/scripts/menu.ts). */
   .site-header {
+    --p: 0;
+    --pad-y: 28px;
+    --pill: min(100% - 32px, 640px);
+    --pill-top: 14px;
+    --pill-x: 26px;
+    --pill-y: 10px;
+    --open: 0.55s;
+    position: relative;
+    z-index: 50;
+    /* çubuğun tam genişlikteki yüksekliği: iki satır logo + dikey boşluk */
+    min-height: calc(2 * var(--pad-y) + 2 * 1.25 * 13px);
+  }
+  /* Menü açıkken çubuk her konumda kart biçimini alır (header.ts'in yazdığı değeri ezer) */
+  .site-header.is-open {
+    --p: 1 !important;
+  }
+  .bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding-block: 28px;
+    column-gap: 24px;
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: var(--pad-y) var(--gx);
   }
+
+  :global(html.hdr-fixed) .bar {
+    --q: calc(1 - var(--p));
+    position: fixed;
+    top: calc(var(--pill-top) * var(--p));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: none;
+    width: calc(min(100%, var(--max)) * var(--q) + var(--pill) * var(--p));
+    padding: calc(var(--pad-y) * var(--q) + var(--pill-y) * var(--p))
+      calc(var(--gx) * var(--q) + var(--pill-x) * var(--p));
+    border-radius: calc(32px * var(--p));
+    /* Buzlu cam: yarı saydam zemin + güçlü bulanıklık, kenar çizgisi yok, yalnızca yumuşak gölge */
+    background-color: color-mix(in srgb, var(--bg) calc(var(--p) * 52%), transparent);
+    box-shadow: 0 16px 40px -20px color-mix(in srgb, #000 calc(var(--p) * 50%), transparent);
+    -webkit-backdrop-filter: blur(calc(var(--p) * 22px)) saturate(calc(1 + var(--p) * 0.8));
+    backdrop-filter: blur(calc(var(--p) * 22px)) saturate(calc(1 + var(--p) * 0.8));
+  }
+
   .logo {
     text-decoration: none;
     font-family: var(--f-display);
@@ -32,6 +89,10 @@ import { url } from '../lib/url';
     font-size: 13px;
     letter-spacing: 0.24em;
     line-height: 1.25;
+    white-space: nowrap;
+  }
+  .sheet {
+    display: contents;
   }
   ul {
     list-style: none;
@@ -44,6 +105,10 @@ import { url } from '../lib/url';
   }
   a {
     text-decoration: none;
+  }
+  .sep,
+  .menu-btn {
+    display: none;
   }
   .lang {
     color: var(--mut);
@@ -59,9 +124,182 @@ import { url } from '../lib/url';
   .slash {
     color: var(--faint);
   }
+
+  /* Tema düğmesi: yarım ay. Dolu yarı her tıklamada 180° döner (--turn, theme.ts yazar). */
+  .theme {
+    display: flex;
+    align-items: center;
+    margin-left: -10px;
+  }
+  .theme::before {
+    content: '';
+    width: 1px;
+    height: 14px;
+    margin-right: 12px;
+    background: var(--rule);
+  }
+  .theme:has(.theme-btn[hidden]) {
+    display: none;
+  }
+  .theme-btn {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -8px -9px -8px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .theme-btn:hover {
+    color: var(--acc);
+  }
+  .moon {
+    width: 14px;
+    height: 14px;
+    border: 1.25px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transform: rotate(var(--turn, 0deg));
+    transition: color 0.3s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .moon {
+      transition:
+        transform 0.7s var(--ease-out),
+        color 0.3s;
+    }
+  }
+
+  /* ---------- Mobil ---------- */
   @media (max-width: 760px) {
-    .nav-item {
+    .site-header {
+      --pill: min(100% - 24px, 420px);
+      --pill-top: 12px;
+      --pill-x: 20px;
+    }
+
+    /* JS yoksa: bağlantılar header'ın altında ikinci satırda, düz */
+    .sheet {
+      display: block;
+      flex-basis: 100%;
+    }
+    ul {
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 16px;
+    }
+
+    /* JS varsa: "Menü" düğmesi; liste kartın içinde */
+    :global(html.menu-js) .menu-btn {
+      display: block;
+      margin: -10px -10px -10px 0;
+      padding: 10px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    :global(html.menu-js) .sheet {
+      display: grid;
+      grid-template-rows: 0fr;
+      /* kapalıyken bağlantılar klavye odağına ve ekran okuyucuya kapalı */
+      visibility: hidden;
+    }
+    :global(html.menu-js) .is-open .sheet {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    :global(html.menu-js) nav {
+      min-height: 0;
+      overflow: hidden;
+    }
+    :global(html.menu-js) ul {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0;
+      margin: 0;
+      padding: 22px 0 4px;
+    }
+    :global(html.menu-js) .nav-item,
+    :global(html.menu-js) .sep {
+      grid-column: 1 / -1;
+    }
+    :global(html.menu-js) .nav-item {
+      font-family: var(--f-display);
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    :global(html.menu-js) .nav-item a {
+      display: block;
+      padding: 6px 0;
+    }
+    :global(html.menu-js) .is-open .nav-item {
+      opacity: 1;
+      transform: none;
+    }
+    :global(html.menu-js) .sep {
+      display: block;
+      height: 1px;
+      margin: 20px 0 14px;
+      background: var(--rule);
+    }
+    :global(html.menu-js) .theme {
+      margin: 0;
+    }
+    :global(html.menu-js) .theme::before {
       display: none;
+    }
+    :global(html.menu-js) .theme-btn {
+      margin: -6px -8px -6px 0;
+    }
+    /* Kart: okunaklılık için zemin daha yoğun, köşeler biraz daha sıkı */
+    :global(html.hdr-fixed) .is-open .bar {
+      border-radius: 26px;
+      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    }
+  }
+
+  /* Açılış/kapanış hareketi: kart uzar, bağlantılar sırayla yükselir */
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    :global(html.menu-js) .sheet {
+      transition:
+        grid-template-rows var(--open) var(--ease-out),
+        visibility 0s var(--open);
+    }
+    :global(html.menu-js) .is-open .sheet {
+      transition:
+        grid-template-rows var(--open) var(--ease-out),
+        visibility 0s;
+    }
+    :global(html.menu-js) .nav-item {
+      transition:
+        opacity 0.25s,
+        transform 0.25s;
+    }
+    :global(html.menu-js) .is-open .nav-item {
+      transition:
+        opacity 0.5s calc(0.12s + var(--i) * 0.06s),
+        transform 0.7s var(--ease-out) calc(0.12s + var(--i) * 0.06s);
+    }
+    /* Çubuk şekli yalnızca açılıp kapanırken yumuşak geçer; kaydırmada header.ts sürer */
+    :global(html.hdr-fixed) .is-animating .bar {
+      transition:
+        width var(--open) var(--ease-out),
+        padding var(--open) var(--ease-out),
+        top var(--open) var(--ease-out),
+        border-radius var(--open) var(--ease-out),
+        background-color var(--open),
+        box-shadow var(--open);
     }
   }
 </style>
