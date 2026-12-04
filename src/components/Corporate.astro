@@ -1,6 +1,5 @@
 ---
 import { corporate } from '../data/home';
-import { url } from '../lib/url';
 ---
 
 <section class="corp" aria-labelledby="kurumsal">
@@ -33,7 +32,7 @@ import { url } from '../lib/url';
       {
         corporate.items.map((c) => (
           <li>
-            <a class="item hover-row" href={url(`isler/${c.slug}`)} data-cascade-row>
+            <div class="item" data-cascade-row>
               <span class="rule" data-line aria-hidden="true" />
               <span class="col">
                 <span class="nm org">
@@ -54,7 +53,7 @@ import { url } from '../lib/url';
               <span class="line" data-cascade-item>
                 {c.line}
               </span>
-            </a>
+            </div>
           </li>
         ))
       }

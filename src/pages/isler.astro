@@ -15,9 +15,23 @@ const shot = (name: string) => shots[`../assets/work/${name}.webp`]?.default;
 const items = w.items.map((it) => ({ ...it, image: shot(it.img ?? it.slug) }));
 const count = (id: string) => (id === 'all' ? items.length : items.filter((it) => it.who === id).length);
 const filters = w.filters.filter((f) => count(f.id) > 0);
+
+// Yapısal veri: arşivdeki işlerin listesi (vaka sayfası olan vakaya, olmayan canlı siteye)
+const site = (Astro.site?.toString() ?? 'https://hasanemresenol.com/').replace(/\/?$/, '/');
+const list = {
+  '@type': 'ItemList',
+  name: w.title,
+  numberOfItems: items.length,
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    ...(it.case ? { url: `${site}${it.case}/` } : it.href ? { url: it.href } : {}),
+  })),
+};
 ---
 
-<Base title={w.seo.title} description={w.seo.description} path="isler">
+<Base title={w.seo.title} description={w.seo.description} path="isler" type="CollectionPage" crumbs={[{ name: w.title, path: 'isler' }]} graph={[list]}>
   <Header current="isler" />
   <main id="icerik" tabindex="-1">
     <PageHead eyebrow={w.eyebrow} title={w.title} lead={w.lead} id="isler-baslik" />

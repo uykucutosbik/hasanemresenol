@@ -4,22 +4,75 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/taviraj/300.css';
 import '@fontsource/taviraj/400.css';
 import '../styles/global.css';
-import { url } from '../lib/url';
+import { getImage } from 'astro:assets';
+import { url, page } from '../lib/url';
 import Consent from '../components/Consent.astro';
+import { seo, langs, contact, aboutPage } from '../data/home';
 
+type PageType = 'WebPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPage';
 interface Props {
   title: string;
   description: string;
   lang?: 'tr' | 'en';
-  path?: string; // kök hariç sayfa yolu, ör. '' veya 'isler'
-  noindex?: boolean; // arama motorlarına kapalı sayfalar (ör. /yedek)
+  path?: string; // kök hariç sayfa yolu, ör. '' veya 'isler' (sondaki "/" eklenir)
+  noindex?: boolean; // arama motorlarına kapalı sayfalar (ör. /yedek, 404)
+  type?: PageType; // schema.org sayfa türü
+  crumbs?: { name: string; path: string }[]; // ana sayfadan sonraki kırıntılar (BreadcrumbList)
+  graph?: Record<string, unknown>[]; // sayfaya özel ek yapısal veri düğümleri (ör. vaka: CreativeWork)
 }
 
-const { title, description, lang = 'tr', path = '', noindex = false } = Astro.props;
+const { title, description, lang = 'tr', path = '', noindex = false, type = 'WebPage', crumbs = [], graph = [] } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hasanemresenol.com';
-const canonical = `${site}/${path}`;
+const abs = (p = '') => `${site}/${page(p)}`;
+const canonical = abs(path);
 // Test yayını (v4.hasanemresenol.com, npm run build:v4) ya da alt klasöre derleme: arama motorlarına kapalı
 const isTest = import.meta.env.PUBLIC_TEST === '1' || import.meta.env.BASE_URL !== '/';
+const ogImage = `${site}/${seo.ogImage}`;
+
+// Yapısal veri (JSON-LD): site, kişi, sayfa ve kırıntılar tek @graph içinde
+const portrait = await getImage({ src: aboutPage.image, width: 600, format: 'webp' });
+const ids = { site: `${site}/#website`, person: `${site}/#person`, page: `${canonical}#webpage` };
+const person = {
+  '@type': 'Person',
+  '@id': ids.person,
+  name: seo.siteName,
+  url: abs(),
+  image: `${site}${portrait.src}`,
+  jobTitle: seo.jobTitle,
+  email: `mailto:${contact.email}`,
+  sameAs: [contact.linkedin],
+  knowsAbout: seo.knowsAbout,
+};
+const trail = path ? [{ name: seo.breadcrumbHome, path: '' }, ...crumbs] : [];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': ids.site, url: abs(), name: seo.siteName, inLanguage: lang, publisher: { '@id': ids.person } },
+    person,
+    {
+      '@type': type,
+      '@id': ids.page,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': ids.site },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+      ...(type === 'ProfilePage' ? { mainEntity: { '@id': ids.person } } : { about: { '@id': ids.person } }),
+      ...(trail.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+    },
+    ...(trail.length
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonical}#breadcrumb`,
+            itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+          },
+        ]
+      : []),
+    ...graph,
+  ],
+};
 ---
 
 <!doctype html>
@@ -29,19 +82,34 @@ const isTest = import.meta.env.PUBLIC_TEST === '1' || import.meta.env.BASE_URL !
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="author" content={seo.siteName} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {(isTest || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" type="application/xml" href={url('sitemap.xml')} />
     <meta name="theme-color" content="#ECEDE8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101312" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type === 'ProfilePage' ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={seo.siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
-    <link rel="alternate" hreflang="tr" href={`${site}/`} />
-    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {
+      langs.en && (
+        <>
+          <link rel="alternate" hreflang="tr" href={`${site}/`} />
+          <link rel="alternate" hreflang="en" href={`${site}/en/`} />
+          <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+        </>
+      )
+    }
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)} />}
     <!-- Umami: çerezsiz ziyaret sayımı, onay gerektirmez; yalnızca canlı alan adında sayar -->
     <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="ec3f2b5f-f790-46d5-92e6-e15edecc0af5" data-domains="hasanemresenol.com"></script>
     <script is:inline>

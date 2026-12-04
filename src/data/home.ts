@@ -37,10 +37,21 @@ export const contact = {
   cvEn: 'cv-en.pdf',
 };
 
+// EN sayfalar Emre onaylayana kadar yok: false iken dil düğmesi ve hreflang bağlantıları basılmaz.
+export const langs = { en: false };
+
 export const seo = {
   title: 'Hasan Emre Şenol — Design Engineer, Frontend ve Ekip Lideri',
   description:
-    '16 yıldır markalar ve ajanslar için web arayüzleri tasarlıyor ve kodluyorum. Frontend, .NET, yönetim paneli ve teknik danışmanlık.',
+      '16 yıldır markalar ve ajanslar için web arayüzleri tasarlıyor ve kodluyorum. Frontend, .NET, yönetim paneli ve teknik danışmanlık.',
+  siteName: 'Hasan Emre Şenol',
+  // Paylaşım görseli: public/og.png (1200×630). Kaynağı og/og.html; yeniden üretmek için og/README.md
+  ogImage: 'og.png',
+  ogImageAlt: 'Hasan Emre Şenol: 16 yıldır markalar ve ajanslar için web arayüzleri tasarlıyor ve kodluyorum.',
+  // Yapısal veri (schema.org Person): yalnızca sitede de yazan doğru bilgiler
+  jobTitle: 'Design Engineer & Frontend Developer',
+  knowsAbout: ['Arayüz tasarımı', 'Frontend geliştirme', 'Angular', 'TypeScript', '.NET', 'Yönetim paneli', 'Ekip liderliği'],
+  breadcrumbHome: 'Ana sayfa',
 };
 
 export const hero = {
@@ -63,19 +74,20 @@ export interface Project {
 }
 
 // Sıra Emre'nin belirlediği gibi. href'i olmayan satırlar bağlantı olmaz.
+// href 'isler/<slug>' olanların vaka sayfası var (caseStudies); canlı siteye vaka sayfasındaki "Siteyi aç" götürür.
 export const projects: Project[] = [
   { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', url: 'atlasedu.com', href: 'isler/atlasedu', role: 'UI/UX tasarım, Front-End', tag: 'Serbest · Devam ediyor', image: atlasedu, mobileImage: atlaseduMobil },
   { slug: 'kinkin-film', name: 'KIN KIN Film', url: 'kinkin.ist', href: 'isler/kinkin-film', role: 'Front-End, Yönetim Paneli', tag: 'Serbest', image: kinkin, mobileImage: kinkinMobil },
   { slug: 'kala-film', name: 'Kala Film', url: 'kalafilm.com', href: 'isler/kala-film', role: 'Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: kalafilm, mobileImage: kalafilmMobil },
-  { slug: 'o3-medya', name: 'O3 Medya', url: 'o3medya.com', href: 'https://o3medya.com/', external: true, role: 'Tasarım, Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: o3medya, mobileImage: o3medyaMobil },
+  { slug: 'o3-medya', name: 'O3 Medya', url: 'o3medya.com', href: 'isler/o3-medya', role: 'Tasarım, Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: o3medya, mobileImage: o3medyaMobil },
   // Woohoo Digital dönemi. Canlı sitelerin hâlâ Emre'nin sürümü olup olmadığı kontrol edilecek.
-  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'https://tiktakkirala.com', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: tiktak, mobileImage: tiktakMobil },
-  { slug: 'nuhun-ankara-makarnasi', name: "Nuh'un Ankara Makarnası", url: 'nuh.com.tr', href: 'https://www.nuh.com.tr/', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: nuh, mobileImage: nuhMobil },
-  { slug: 'nobel', name: 'Nobel', url: 'nobel.com.tr', href: 'https://www.nobel.com.tr/', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: nobel, mobileImage: nobelMobil },
-  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'https://www.popeyes.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
-  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'https://sbarro.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
-  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'https://arbys.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
-  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'https://rightpage.com.tr/', external: true, role: 'Front-End', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
+  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'isler/tiktak', role: 'Front-End', tag: 'Woohoo Digital ile', image: tiktak, mobileImage: tiktakMobil },
+  { slug: 'nuhun-ankara-makarnasi', name: "Nuh'un Ankara Makarnası", url: 'nuh.com.tr', href: 'isler/nuhun-ankara-makarnasi', role: 'Front-End', tag: 'Woohoo Digital ile', image: nuh, mobileImage: nuhMobil },
+  { slug: 'nobel', name: 'Nobel İlaç', url: 'nobel.com.tr', href: 'isler/nobel', role: 'Front-End', tag: 'Woohoo Digital ile', image: nobel, mobileImage: nobelMobil },
+  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'isler/popeyes', role: 'Front-End', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
+  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'isler/sbarro', role: 'Front-End', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
+  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'isler/arbys', role: 'Front-End', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
+  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'isler/rightpage', role: 'Front-End', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
 ];
 
 // Diğer işler: her marka ayrı; href yalnızca adresi doğrulanmış olanlarda (yoksa düz metin)
@@ -348,14 +360,14 @@ export const workPage = {
     { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', sector: 'Yurt dışı eğitim', who: 'serbest', href: 'https://atlasedu.com/', case: 'isler/atlasedu' },
     { slug: 'kinkin', name: 'KIN KIN Film', sector: 'Film prodüksiyon', who: 'serbest', href: 'https://kinkin.ist/', case: 'isler/kinkin-film' },
     { slug: 'kalafilm', name: 'Kala Film', sector: 'Film prodüksiyon', who: 'domainhizmetleri', href: 'https://kalafilm.com/', case: 'isler/kala-film' },
-    { slug: 'o3medya', name: 'O3 Medya', sector: 'Dizi ve film', who: 'domainhizmetleri', href: 'https://o3medya.com/' },
-    { slug: 'tiktak', name: 'Tiktak', sector: 'Araç kiralama', who: 'woohoo', href: 'https://tiktakkirala.com/' },
-    { slug: 'nuh', name: "Nuh'un Ankara Makarnası", sector: 'Gıda', who: 'woohoo', href: 'https://www.nuh.com.tr/' },
-    { slug: 'nobel', name: 'Nobel İlaç', sector: 'İlaç', who: 'woohoo', href: 'https://www.nobel.com.tr/' },
-    { slug: 'popeyes', name: 'Popeyes Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://www.popeyes.com.tr/', img: 'popeyes-uzun' },
-    { slug: 'sbarro', name: 'Sbarro Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://sbarro.com.tr/' },
-    { slug: 'arbys', name: "Arby's Türkiye", sector: 'Restoran', who: 'woohoo', href: 'https://arbys.com.tr/' },
-    { slug: 'rightpage', name: 'Rightpage', sector: 'Kreatif ajans', who: 'rightpage', href: 'https://rightpage.com.tr/' },
+    { slug: 'o3medya', name: 'O3 Medya', sector: 'Dizi ve film', who: 'domainhizmetleri', href: 'https://o3medya.com/', case: 'isler/o3-medya' },
+    { slug: 'tiktak', name: 'Tiktak', sector: 'Araç kiralama', who: 'woohoo', href: 'https://tiktakkirala.com/', case: 'isler/tiktak' },
+    { slug: 'nuh', name: "Nuh'un Ankara Makarnası", sector: 'Gıda', who: 'woohoo', href: 'https://www.nuh.com.tr/', case: 'isler/nuhun-ankara-makarnasi' },
+    { slug: 'nobel', name: 'Nobel İlaç', sector: 'İlaç', who: 'woohoo', href: 'https://www.nobel.com.tr/', case: 'isler/nobel' },
+    { slug: 'popeyes', name: 'Popeyes Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://www.popeyes.com.tr/', img: 'popeyes-uzun', case: 'isler/popeyes' },
+    { slug: 'sbarro', name: 'Sbarro Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://sbarro.com.tr/', case: 'isler/sbarro' },
+    { slug: 'arbys', name: "Arby's Türkiye", sector: 'Restoran', who: 'woohoo', href: 'https://arbys.com.tr/', case: 'isler/arbys' },
+    { slug: 'rightpage', name: 'Rightpage', sector: 'Kreatif ajans', who: 'rightpage', href: 'https://rightpage.com.tr/', case: 'isler/rightpage' },
     { slug: '1915canakkale', name: '1915 Çanakkale Köprüsü', sector: 'Ulaşım ve altyapı', who: 'woohoo', href: 'https://www.1915canakkale.com/' },
     { slug: 'tiklagelsin', name: 'TıklaGelsin.com', sector: 'Yemek siparişi', who: 'woohoo' },
     { slug: 'ustadonerci', name: 'Usta Dönerci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustadonerci.com/' },
@@ -380,9 +392,11 @@ export const workPage = {
 
 // ---------- İletişim (/iletisim) ----------
 export const contactPage = {
+  crumb: 'İletişim',
   seo: {
     title: 'İletişim — Hasan Emre Şenol',
-    description: 'Projeniz için e-posta ya da LinkedIn üzerinden yazın.',
+    description:
+      'Sitenizin tasarımı, frontend’i, yönetim paneli ya da teknik danışmanlık için e-posta veya LinkedIn üzerinden yazın.',
   },
   briefTitle: 'Yazarken şunları eklerseniz daha hızlı ilerleriz',
   brief: [
@@ -474,6 +488,7 @@ export const privacyPage = {
 // slug, projects listesindeki slug ile aynıdır; ad, adres, rol ve görseller oradan gelir.
 // Metinler yalnızca doğrulanmış bilgiden: Hakkımda (CV) ve canlı sitedeki öne çıkan işler metinleri.
 // Bilinmeyen değerler (ör. Kala ve KIN KIN yılları) eklenmez; Emre verince facts'e girer.
+// Woohoo vakalarındaki görüntüler canlı sitelerden (4 Aralık 2026); sitenin hâlâ Emre'nin sürümü olup olmadığı Emre'ye sorulacak.
 export interface CaseStudy {
   slug: string;
   summary: string;
@@ -482,6 +497,7 @@ export interface CaseStudy {
 }
 export const casePage = {
   back: 'Bütün işler',
+  titleSuffix: 'web sitesi', // <title>: "<Proje> web sitesi — Hasan Emre Şenol"
   visit: 'Siteyi aç',
   next: 'Sıradaki iş',
   factsLabel: 'Proje bilgileri',
@@ -517,7 +533,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'kinkin-film',
-    summary: 'İstanbul merkezli film prodüksiyon şirketinin iki dilli sitesi.',
+    summary: "İstanbul merkezli film prodüksiyon şirketi KIN KIN Film'in iki dilli sitesi. Frontend'ini kodladım, yönetim panelini kurdum.",
     facts: [
       { k: 'Rol', v: 'Front-End, Yönetim Paneli' },
       { k: 'Çalışma', v: 'Serbest' },
@@ -545,6 +561,144 @@ export const caseStudies: CaseStudy[] = [
       {
         t: 'Ne yaptım',
         p: ["Sitenin frontend'ini kodladım ve içeriklerin yönetildiği paneli kurdum."],
+      },
+    ],
+  },
+  {
+    slug: 'o3-medya',
+    summary: "Dizi ve film alanında çalışan O3 Medya'nın sitesi. Domainhizmetleri ile birlikte tasarladım ve kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Tasarım, Front-End, Yönetim Paneli' },
+      { k: 'Çalışma', v: 'Domainhizmetleri ile' },
+      { k: 'Sektör', v: 'Dizi ve film' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: ["Sitenin arayüzünü tasarladım, frontend'ini kodladım ve içeriklerin yönetildiği paneli kurdum."],
+      },
+    ],
+  },
+  {
+    slug: 'tiktak',
+    summary: "Araç kiralama markası Tiktak'ın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'Araç kiralama' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'nuhun-ankara-makarnasi',
+    summary: "Nuh'un Ankara Makarnası'nın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'Gıda' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'nobel',
+    summary: "Nobel İlaç'ın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'İlaç' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'popeyes',
+    summary: "Popeyes Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'Restoran' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sbarro',
+    summary: "Sbarro Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'Restoran' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'arbys',
+    summary: "Arby's Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Woohoo Digital ile' },
+      { k: 'Sektör', v: 'Restoran' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
+          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rightpage',
+    summary: "Kreatif ajans Rightpage'in kendi sitesi. Rightpage ile birlikte çalışarak frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Front-End' },
+      { k: 'Çalışma', v: 'Rightpage ile' },
+      { k: 'Sektör', v: 'Kreatif ajans' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: ["Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm ve sitenin frontend'ini kodladım."],
       },
     ],
   },

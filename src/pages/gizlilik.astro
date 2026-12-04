@@ -6,7 +6,7 @@ import Contact from '../components/Contact.astro';
 import { privacyPage as p, consent } from '../data/home';
 ---
 
-<Base title={p.seo.title} description={p.seo.description} path="gizlilik">
+<Base title={p.seo.title} description={p.seo.description} path="gizlilik" crumbs={[{ name: p.title, path: 'gizlilik' }]}>
   <Header />
   <main id="icerik" tabindex="-1">
     <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="gizlilik-baslik">

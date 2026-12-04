@@ -5,7 +5,7 @@ import Contact from '../components/Contact.astro';
 import { contactPage as c } from '../data/home';
 ---
 
-<Base title={c.seo.title} description={c.seo.description} path="iletisim">
+<Base title={c.seo.title} description={c.seo.description} path="iletisim" type="ContactPage" crumbs={[{ name: c.crumb, path: 'iletisim' }]}>
   <Header current="iletisim" overlay />
   <main id="icerik" tabindex="-1" class="contact-page">
     <!-- Sayfanın kendisi tam ekran iletişim bölümü; altına yazarken eklenebilecekler listesi girer -->

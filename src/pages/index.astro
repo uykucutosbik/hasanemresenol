@@ -7,9 +7,18 @@ import Process from '../components/Process.astro';
 import Services from '../components/Services.astro';
 import Contact from '../components/Contact.astro';
 import { seo } from '../data/home';
+import { url } from '../lib/url';
+
+// Eski tek sayfalık sitenin çapaları: #isler ve #iletisim bu sayfada hâlâ var; diğerleri yeni yerlerine
+const legacy = { '#hakkimda': url('hakkimda'), '#ne': '#neler-yapiyorum', '#surec': '#nasil-calisirim' };
 ---
 
 <Base title={seo.title} description={seo.description}>
+  <script is:inline define:vars={{ legacy }}>
+    // Eski bağlantı (ör. hasanemresenol.com/#hakkimda) gelirse yeni adrese geçer; geçmişte iz bırakmaz
+    var to = legacy[location.hash];
+    if (to) location.replace(to);
+  </script>
   <Hero>
     <Header />
   </Hero>

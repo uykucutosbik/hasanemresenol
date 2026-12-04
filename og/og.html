@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Paylaşım görseli (public/og.png, 1200×630). Yeniden üretmek için og/README.md -->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @import url('../node_modules/@fontsource-variable/bricolage-grotesque/opsz.css');
+      @import url('../node_modules/@fontsource-variable/instrument-sans/index.css');
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #ecede8;
+        color: #17191a;
+        font-family: 'Instrument Sans Variable', sans-serif;
+      }
+      .text {
+        position: absolute;
+        left: 80px;
+        top: 72px;
+        bottom: 72px;
+        width: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .name {
+        font-family: 'Bricolage Grotesque Variable', sans-serif;
+        font-size: 22px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.25;
+      }
+      h1 {
+        margin: 0;
+        font-family: 'Bricolage Grotesque Variable', sans-serif;
+        font-weight: 400;
+        font-size: 64px;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+      h1 em {
+        font-style: normal;
+        color: #2e4b3c;
+      }
+      .foot {
+        display: flex;
+        gap: 28px;
+        font-size: 22px;
+        color: #5b5f5c;
+      }
+      .foot b {
+        font-weight: 500;
+        color: #17191a;
+      }
+      .rule {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 128px;
+        border-top: 1.5px dashed rgb(23 25 26 / 0.28);
+        width: 680px;
+      }
+      .portrait {
+        position: absolute;
+        right: 40px;
+        bottom: 0;
+        height: 560px;
+      }
+      .disc {
+        position: absolute;
+        right: 70px;
+        bottom: -150px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: #dbdcd4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="disc"></div>
+    <img class="portrait" src="../src/assets/portre/emre-takim.png" alt="" />
+    <div class="text">
+      <div class="name">H. Emre<br />Şenol</div>
+      <h1>16 yıldır markalar ve ajanslar için web arayüzleri <em>tasarlıyor ve kodluyorum.</em></h1>
+      <div class="foot"><b>hasanemresenol.com</b><span>Design Engineer · Frontend</span></div>
+    </div>
+    <span class="rule"></span>
+  </body>
+</html>

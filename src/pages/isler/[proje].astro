@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import PageHead from '../../components/PageHead.astro';
 import Contact from '../../components/Contact.astro';
-import { projects, caseStudies, casePage as c } from '../../data/home';
+import { projects, caseStudies, casePage as c, workPage } from '../../data/home';
 import { url } from '../../lib/url';
 
 // Vaka sayfası yalnızca hem projects'te (görsel, adres, rol) hem caseStudies'te (metin) olan işler için üretilir
@@ -20,9 +20,29 @@ export function getStaticPaths() {
 
 const { cs, p, next } = Astro.props;
 const site = `https://${p.url}/`;
+// Yapısal veri: bu iş, Emre'nin katkıda bulunduğu bir web sitesi
+const root = (Astro.site?.toString() ?? 'https://hasanemresenol.com/').replace(/\/?$/, '/');
+const work = {
+  '@type': 'CreativeWork',
+  '@id': `${root}isler/${cs.slug}/#work`,
+  name: `${p.name} ${c.titleSuffix}`,
+  url: site,
+  description: cs.summary,
+  contributor: { '@id': `${root}#person` },
+  inLanguage: 'tr',
+};
 ---
 
-<Base title={`${p.name} — Hasan Emre Şenol`} description={cs.summary} path={`isler/${cs.slug}`}>
+<Base
+  title={`${p.name} ${c.titleSuffix} — Hasan Emre Şenol`}
+  description={cs.summary}
+  path={`isler/${cs.slug}`}
+  crumbs={[
+    { name: workPage.title, path: 'isler' },
+    { name: p.name, path: `isler/${cs.slug}` },
+  ]}
+  graph={[work]}
+>
   <Header current="isler" />
   <main id="icerik" tabindex="-1">
     <PageHead title={p.name} lead={cs.summary} id="vaka-baslik">

@@ -7,7 +7,7 @@ import { aboutPage as a, contact } from '../data/home';
 import { url } from '../lib/url';
 ---
 
-<Base title={a.seo.title} description={a.seo.description} path="hakkimda">
+<Base title={a.seo.title} description={a.seo.description} path="hakkimda" type="ProfilePage" crumbs={[{ name: a.eyebrow, path: 'hakkimda' }]}>
   <Header current="hakkimda" />
   <main id="icerik" tabindex="-1" class="about-page">
     <!-- Giriş: başlık kelime kelime maskenin altından yükselir (initCascades); portre alttan perde gibi açılır -->

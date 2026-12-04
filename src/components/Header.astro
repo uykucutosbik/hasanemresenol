@@ -1,5 +1,6 @@
 ---
 import { url } from '../lib/url';
+import { langs } from '../data/home';
 
 interface Props {
   current?: 'isler' | 'hakkimda' | 'iletisim';
@@ -23,11 +24,18 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
           <li class="nav-item" style="--i: 1"><a href={url('hakkimda')} {...here('hakkimda')}>Hakkımda</a></li>
           <li class="nav-item" style="--i: 2"><a href={url('iletisim')} {...here('iletisim')}>İletişim</a></li>
           <li class="sep" role="presentation" aria-hidden="true"></li>
-          <li class="lang">
-            <span aria-current="true">TR</span>
-            <span class="slash" aria-hidden="true">/</span>
-            <a href={url('en/')} hreflang="en" lang="en" data-event="language_switch" data-event-to="en">EN</a>
-          </li>
+          {
+            /* EN sayfalar onaylanana kadar dil düğmesi yok (home.ts langs.en) */
+            langs.en && (
+              <li class="lang">
+                <span aria-current="true">TR</span>
+                <span class="slash" aria-hidden="true">/</span>
+                <a href={url('en/')} hreflang="en" lang="en" data-event="language_switch" data-event-to="en">
+                  EN
+                </a>
+              </li>
+            )
+          }
           <li class="theme">
             <button type="button" class="theme-btn" data-theme-toggle hidden aria-label="Temayı değiştir">
               <span class="moon" aria-hidden="true"></span>

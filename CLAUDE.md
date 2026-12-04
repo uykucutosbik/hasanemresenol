@@ -30,7 +30,8 @@ npm run preview
 - `src/scripts/motion.ts` — Lenis + GSAP ScrollTrigger
 - `src/scripts/works.ts` — işler bölümünde etkin proje (hareket kapalıyken de çalışır)
 - `src/scripts/track.ts` — `data-event` olayları
-- `src/lib/url.ts` — iç bağlantılar her zaman `url()` ile yazılır (site `/v4` altında da çalışmalı)
+- `src/lib/url.ts` — iç bağlantılar her zaman `url()` ile yazılır; sayfa adreslerine sondaki "/" eklenir
+- `src/pages/sitemap.xml.ts` — site haritası derlemede üretilir; `og/` — paylaşım görselinin kaynağı
 - `src/assets/` — görseller `astro:assets` `<Image>` ile kullanılır
 
 ## Tasarım (yön A, "Editoryal sakinlik")
@@ -81,11 +82,11 @@ Eski tek sayfalık sitenin bağlantıları (#isler gibi) yeni adreslere yönlend
 
 Bitti: Astro kurulumu, ana sayfa 8 bölüm, hareket katmanı, 404.
 
+Bitti (ek): Hakkımda, İşler (filtreli arşiv), İletişim, Gizlilik, 11 vaka sayfası, çerez bandı + GA4 + Umami,
+SEO (sondaki "/" ile tek adres, JSON-LD, og.png, otomatik sitemap), eski #çapa bağlantılarının yönlendirmesi.
+
 Sıradaki işler:
-- Alt sayfaların ortak düzeni: Hakkımda, İşler (arşiv), vaka şablonu, Gizlilik
-- Çerez bandı + GA4 + Umami (canlı siteden taşınacak)
-- EN sayfalar
-- Paylaşım görseli (og:image), sitemap güncellemesi
+- EN sayfalar (Emre onaylayınca; `home.ts` → `langs.en = true` dil düğmesini ve hreflang'i açar)
 
 Emre'den beklenenler:
 - Mobil ekran görüntüleri (telefon mockup'ı), TıklaGelsin ve Popeyes masaüstü görüntüleri
