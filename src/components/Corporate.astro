@@ -1,0 +1,100 @@
+---
+import { corporate } from '../data/home';
+import { url } from '../lib/url';
+---
+
+<section class="corp" aria-labelledby="kurumsal">
+  <div class="wrap inner">
+    <span class="rule" data-line aria-hidden="true"></span>
+    <div class="head" data-reveal>
+      <h2 id="kurumsal" class="section-title">{corporate.title}</h2>
+      <p class="intro">{corporate.intro}</p>
+    </div>
+    <ul class="items">
+      {
+        corporate.items.map((c) => (
+          <li>
+            <a class="item hover-row" href={url(`isler/${c.slug}`)} data-reveal>
+              <span class="rule" data-line aria-hidden="true" />
+              <span class="col">
+                <span class="nm org">{c.org}</span>
+                <span class="sub">{c.platform}</span>
+              </span>
+              <span class="col small">
+                <span>{c.role}</span>
+                <span class="sub">{c.years}</span>
+              </span>
+              <span class="line">{c.line}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .inner {
+    position: relative;
+    padding-block: 96px 128px;
+  }
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 56px;
+  }
+  .intro {
+    color: var(--mut);
+    max-width: 58ch;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+    gap: 32px;
+    padding: 32px 0;
+    text-decoration: none;
+    color: var(--ink);
+    align-items: start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .org {
+    font-family: var(--f-display);
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .small {
+    font-size: 15px;
+    padding-top: 6px;
+  }
+  .sub {
+    font-size: 15px;
+    color: var(--mut);
+  }
+  .line {
+    padding-top: 6px;
+    max-width: 52ch;
+  }
+  @media (max-width: 760px) {
+    .head,
+    .item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .head {
+      gap: 20px;
+    }
+  }
+</style>

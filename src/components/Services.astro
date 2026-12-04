@@ -1,0 +1,68 @@
+---
+import { services } from '../data/home';
+---
+
+<section class="services" aria-labelledby="neler-yapiyorum">
+  <div class="wrap inner">
+    <span class="rule" data-line aria-hidden="true"></span>
+    <h2 id="neler-yapiyorum" class="section-title title" data-reveal>{services.title}</h2>
+    <ul class="items">
+      {
+        services.items.map((s) => (
+          <li class="item hover-row" data-reveal>
+            <span class="rule" data-line aria-hidden="true" />
+            <h3 class="nm name">{s.t}</h3>
+            <p class="d">{s.d}</p>
+            <p class="k">
+              <span class="sr-only">Kime uygun: </span>
+              {s.k}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .inner {
+    position: relative;
+    padding-block: 96px 140px;
+  }
+  .title {
+    margin-bottom: 48px;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    gap: 32px;
+    padding: 28px 0;
+    align-items: baseline;
+  }
+  .name {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .d {
+    max-width: 50ch;
+  }
+  .k {
+    font-size: 15px;
+    color: var(--mut);
+  }
+  @media (max-width: 760px) {
+    .item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+</style>

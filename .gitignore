@@ -3,3 +3,4 @@ Thumbs.db
 dist/
 *.zip
 node_modules/
+.astro/

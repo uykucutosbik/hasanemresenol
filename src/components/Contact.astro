@@ -1,0 +1,103 @@
+---
+import { contact, contactSection } from '../data/home';
+import { url } from '../lib/url';
+---
+
+<section id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
+  <div class="wrap inner">
+    <span class="rule" data-line aria-hidden="true"></span>
+    <h2 id="iletisim-baslik" class="title" data-reveal>{contactSection.title}</h2>
+    <p class="text" data-reveal>{contactSection.text}</p>
+    <a class="mail text-link" href={`mailto:${contact.email}`} data-event="contact_click" data-event-channel="email" data-reveal>
+      {contact.email}
+    </a>
+    <ul class="links" data-reveal>
+      <li>
+        <a class="text-link" href={contact.linkedin} target="_blank" rel="noopener" data-event="contact_click" data-event-channel="linkedin">
+          LinkedIn<span class="sr-only"> (yeni sekmede açılır)</span>
+        </a>
+      </li>
+      <li>
+        <a class="text-link" href={url(contact.cvTr)} download data-event="cv_download" data-event-lang="tr">CV indir (TR)</a>
+      </li>
+      <li>
+        <a class="text-link" href={url(contact.cvEn)} download data-event="cv_download" data-event-lang="en" hreflang="en">CV indir (EN)</a>
+      </li>
+    </ul>
+    <footer class="footer">
+      <span class="rule" data-line aria-hidden="true"></span>
+      <span>© 2026 Hasan Emre Şenol</span>
+      <span class="footer-links">
+        <button type="button" class="cookie" data-cookie-prefs>Çerez tercihleri</button>
+        <a href={url('gizlilik')}>Gizlilik</a>
+      </span>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .inner {
+    position: relative;
+    padding-block: 128px 48px;
+  }
+  .title {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 148px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .text {
+    margin: 28px 0 56px;
+    color: var(--mut);
+    font-size: 20px;
+  }
+  .mail {
+    display: inline-block;
+    font-family: var(--f-display);
+    font-size: clamp(26px, 3.3vw, 64px);
+    letter-spacing: -0.02em;
+    text-underline-offset: 10px;
+    overflow-wrap: anywhere;
+  }
+  .links {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    font-size: 16px;
+  }
+  .footer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: 128px;
+    padding-top: 24px;
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a,
+  .cookie {
+    color: var(--mut);
+    text-decoration: none;
+  }
+  .cookie {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .footer-links a:hover,
+  .cookie:hover {
+    color: var(--acc);
+  }
+</style>

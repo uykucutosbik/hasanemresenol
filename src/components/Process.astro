@@ -1,0 +1,117 @@
+---
+import { process } from '../data/home';
+---
+
+<section class="process" aria-labelledby="nasil-calisirim">
+  <div class="wrap inner">
+    <span class="rule" data-line aria-hidden="true"></span>
+    <p class="motto" data-reveal>{process.motto}</p>
+    <h2 id="nasil-calisirim" class="eyebrow title" data-reveal>{process.title}</h2>
+    <ol class="steps">
+      {
+        process.steps.map((s, i) => (
+          <li class="step" data-reveal>
+            <span class="rule rule-ink" data-line aria-hidden="true" />
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <b>{s.t}</b>
+            <span class="d">{s.d}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="principles">
+      {
+        process.principles.map((p) => (
+          <div class="principle" data-reveal>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    position: relative;
+    padding-block: 128px;
+  }
+  .motto {
+    margin-bottom: 96px;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 92px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 17ch;
+  }
+  .title {
+    margin-bottom: 32px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .step {
+    position: relative;
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rule-ink {
+    background: var(--ink);
+  }
+  .num {
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .step b {
+    font-weight: 600;
+  }
+  .d {
+    font-size: 15px;
+    color: var(--mut);
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 96px;
+  }
+  .principle {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .principle h3 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .principle p {
+    color: var(--mut);
+  }
+  @media (max-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 48px;
+    }
+  }
+  @media (max-width: 760px) {
+    .steps,
+    .principles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .principles {
+      margin-top: 72px;
+    }
+  }
+</style>

@@ -1,0 +1,631 @@
+---
+import { Image } from 'astro:assets';
+import { projects, otherBrands } from '../data/home';
+import { url } from '../lib/url';
+
+const first = projects[0];
+const imgSizes = '(min-width: 761px) 40vw, 92vw';
+---
+
+<section id="isler" class="works" data-works aria-labelledby="isler-baslik" style={`--n:${projects.length}`}>
+  <h2 id="isler-baslik" class="sr-only">Çalıştığım işler</h2>
+  <div class="works-grid wrap">
+    <div class="list-wrap">
+      <ol class="list" data-list>
+        {
+          projects.map((p, i) => (
+            <li class:list={['row', { 'is-active': i === 0, 'is-near': i === 1 }]} data-row={i} data-url={p.url}>
+              <a
+                class="row-link hover-row"
+                href={url(p.href)}
+                {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}
+                data-event="project_click"
+                data-event-project={p.slug}
+              >
+                <span class="year">{p.year}</span>
+                <span class="info">
+                  <span class="nm name">{p.name}</span>
+                  <span class="meta">
+                    {p.role} · {p.tag}
+                  </span>
+                  {p.line && <span class="desc">{p.line}</span>}
+                  <span class="thumb" aria-hidden="true">
+                    <span class="thumb-bar">
+                      <span class="dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span>{p.url}</span>
+                    </span>
+                    {p.image ? (
+                      <Image src={p.image} widths={[440, 880]} sizes={imgSizes} alt="" loading="lazy" class="thumb-img" />
+                    ) : (
+                      <span class="thumb-empty">[Ekran görüntüsü eklenecek]</span>
+                    )}
+                  </span>
+                </span>
+                {p.external && <span class="sr-only">(yeni sekmede açılır)</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <figure class="preview" aria-hidden="true" data-preview>
+      <div class="devices">
+        <div class="laptop">
+          <div class="lid">
+            <span class="cam"></span>
+            <div class="screen">
+              <div class="browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="address">
+                  <svg viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.2"
+                    ><rect x="1" y="5" width="8" height="6" rx="1"></rect><path d="M3 5V3.5a2 2 0 0 1 4 0V5"></path></svg
+                  >
+                  <span class="address-text" data-address>{first.url}</span>
+                </span>
+                <span class="bar-spacer"></span>
+              </div>
+              <div class="strip">
+                {
+                  projects.map((p, i) => (
+                    <span class:list={['strip-item', { 'is-on': i === 0, 'is-after': i > 0 }]} data-layer={i}>
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1">
+                        <circle cx="6" cy="6" r="5" />
+                        <path d="M6 5.2v3.3M6 3.4v.2" />
+                      </svg>
+                      <span class="strip-text">
+                        <b>{p.tag}</b> · {p.role}
+                      </span>
+                    </span>
+                  ))
+                }
+              </div>
+              <div class="shot">
+                {
+                  projects.map((p, i) =>
+                    p.image ? (
+                      <Image
+                        src={p.image}
+                        widths={[440, 880]}
+                        sizes="(min-width: 761px) 40vw, 1px"
+                        alt=""
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        class:list={['shot-layer', { 'is-on': i === 0 }]}
+                        data-layer={i}
+                      />
+                    ) : (
+                      <span class:list={['shot-layer shot-empty', { 'is-on': i === 0 }]} data-layer={i}>
+                        [Ekran görüntüsü eklenecek]
+                      </span>
+                    )
+                  )
+                }
+              </div>
+            </div>
+          </div>
+          <div class="base"><span class="notch"></span></div>
+        </div>
+
+        <div class="phone">
+          <div class="phone-body">
+            <span class="btn-l"></span>
+            <span class="btn-r"></span>
+            <div class="phone-screen">
+              <span class="island"></span>
+              {
+                projects.map((p, i) =>
+                  p.mobileImage ? (
+                    <Image
+                      src={p.mobileImage}
+                      widths={[220, 440]}
+                      sizes="(min-width: 761px) 10vw, 1px"
+                      alt=""
+                      loading="lazy"
+                      class:list={['phone-layer pan', { 'is-on': i === 0 }]}
+                      data-layer={i}
+                    />
+                  ) : (
+                    <span class:list={['phone-layer phone-empty', { 'is-on': i === 0 }]} data-layer={i}>
+                      [Mobil ekran görüntüsü eklenecek]
+                    </span>
+                  )
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="counter"><span data-pos>1</span> / {projects.length}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="others wrap" aria-labelledby="diger-markalar">
+  <div data-reveal>
+    <h3 id="diger-markalar" class="eyebrow others-title">Diğer markalar</h3>
+    <dl>
+      {
+        otherBrands.map((o) => (
+          <div class="other-row">
+            <span class="rule" data-line aria-hidden="true" />
+            <dt>{o.group}</dt>
+            <dd>{o.names}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <p class="all-link" data-reveal><a class="text-link" href={url('isler')}>Tüm işler</a></p>
+</section>
+
+<style>
+  /* ---------- Temel düzen: hareket yokken (ve hareketi azalt açıkken) ---------- */
+  .works {
+    position: relative;
+    padding-block: 64px 24px;
+  }
+  .works-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row-link {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding-block: 24px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .row.is-active .nm {
+    color: var(--acc);
+  }
+  .year {
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .name {
+    font-family: var(--f-display);
+    font-size: clamp(32px, 3.2vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--mut);
+  }
+  .desc {
+    max-width: 52ch;
+  }
+  .thumb {
+    display: none;
+  }
+  .preview {
+    position: sticky;
+    top: max(24px, calc(50svh - 280px));
+    margin: 0;
+    padding: 0 3%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ---------- Sabitlenen mod: masaüstü + hareket açık (JS "is-pinned" ekler) ---------- */
+  .works.is-pinned {
+    height: var(--screen);
+    padding: 0;
+    overflow: clip;
+  }
+  .is-pinned .works-grid {
+    height: 100%;
+    align-items: center;
+  }
+  .is-pinned .list-wrap {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+    mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  }
+  .is-pinned .list {
+    --row-h: 168px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(calc((var(--idx, 0) + 0.5) * var(--row-h) * -1));
+    transition: transform 0.9s var(--ease-out);
+  }
+  .is-pinned .row {
+    height: var(--row-h);
+    display: flex;
+    align-items: center;
+    opacity: 0.16;
+    transition: opacity 0.6s;
+  }
+  .is-pinned .row.is-near {
+    opacity: 0.32;
+  }
+  .is-pinned .row.is-active {
+    opacity: 1;
+  }
+  .is-pinned .row-link {
+    width: 100%;
+    padding: 0;
+  }
+  .is-pinned .row.is-active .nm {
+    color: inherit;
+  }
+  .is-pinned .row.is-active .hover-row:hover .nm {
+    color: var(--acc);
+  }
+  .is-pinned .preview {
+    position: static;
+  }
+
+  /* ---------- Cihazlar ---------- */
+  .devices {
+    position: relative;
+    padding-right: 12%;
+  }
+  .laptop {
+    container: lap / inline-size;
+    width: 100%;
+  }
+  .lid {
+    position: relative;
+    background: var(--lid);
+    border-radius: 3cqi 3cqi 1cqi 1cqi;
+    padding: 2.4cqi 2.4cqi 2.8cqi;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .cam {
+    position: absolute;
+    top: 0.9cqi;
+    left: 50%;
+    width: 0.7cqi;
+    height: 0.7cqi;
+    margin-left: -0.35cqi;
+    border-radius: 50%;
+    background: #3a3c3d;
+  }
+  .screen {
+    border-radius: 0.8cqi;
+    overflow: hidden;
+    background: var(--pv-bg);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 2cqi;
+    height: 5.6cqi;
+    padding: 0 2cqi;
+    background: var(--chrome);
+  }
+  .dots {
+    display: flex;
+    gap: 0.9cqi;
+  }
+  .dots i {
+    width: 1.2cqi;
+    height: 1.2cqi;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .address {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1cqi;
+    height: 3.4cqi;
+    border-radius: 1.7cqi;
+    background: var(--field);
+    font-size: 1.7cqi;
+    color: var(--chrome-ink);
+  }
+  .address svg {
+    width: 1.3cqi;
+    height: 1.5cqi;
+  }
+  .address-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-spacer {
+    width: 4.5cqi;
+  }
+  .strip {
+    position: relative;
+    height: 4.6cqi;
+    background: var(--field);
+    border-top: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .strip-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+    padding: 0 2cqi;
+    font-size: 1.65cqi;
+    color: var(--chrome-ink);
+    opacity: 0;
+    transform: translateY(-100%);
+    transition:
+      opacity 0.5s,
+      transform 0.6s var(--ease-out);
+  }
+  .strip-item.is-after {
+    transform: translateY(100%);
+  }
+  .strip-item.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  .strip-item svg {
+    width: 1.6cqi;
+    height: 1.6cqi;
+    flex: none;
+  }
+  .strip-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .strip-text b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .shot {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .shot :global(.shot-layer) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 0.7s ease,
+      transform 1.4s var(--ease-out);
+  }
+  .shot :global(.shot-layer.is-on) {
+    opacity: 1;
+    transform: none;
+  }
+  .shot-empty,
+  .phone-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--mut);
+  }
+  .shot-empty {
+    font-size: 1.8cqi;
+  }
+  .base {
+    position: relative;
+    height: 1.9cqi;
+    margin: 0 -7%;
+    background: linear-gradient(var(--base-1), var(--base-2));
+    border-radius: 0.3cqi 0.3cqi 2.6cqi 2.6cqi;
+    box-shadow: var(--shadow);
+  }
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 14%;
+    height: 45%;
+    transform: translateX(-50%);
+    background: var(--notch);
+    border-radius: 0 0 1cqi 1cqi;
+  }
+  .phone {
+    position: absolute;
+    right: 0;
+    bottom: -5%;
+    width: 23%;
+    container: ph / inline-size;
+    z-index: 2;
+  }
+  .phone-body {
+    position: relative;
+    aspect-ratio: 9 / 19.5;
+    background: var(--lid);
+    border-radius: 15cqi;
+    padding: 3.6cqi;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 30px 60px -20px rgba(0, 0, 0, 0.45);
+  }
+  .btn-l,
+  .btn-r {
+    position: absolute;
+    width: 1.6cqi;
+    background: var(--lid);
+  }
+  .btn-l {
+    left: -1.6cqi;
+    top: 22%;
+    height: 9%;
+    border-radius: 1cqi 0 0 1cqi;
+  }
+  .btn-r {
+    right: -1.6cqi;
+    top: 28%;
+    height: 14%;
+    border-radius: 0 1cqi 1cqi 0;
+  }
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 11.5cqi;
+    overflow: hidden;
+    background: var(--pv-bg);
+  }
+  .island {
+    position: absolute;
+    z-index: 2;
+    top: 3cqi;
+    left: 50%;
+    width: 30cqi;
+    height: 8.5cqi;
+    transform: translateX(-50%);
+    border-radius: 5cqi;
+    background: #050505;
+  }
+  .phone-screen :global(.phone-layer) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .phone-screen :global(.phone-layer.is-on) {
+    opacity: 1;
+  }
+  .phone-empty {
+    padding: 0 12cqi;
+    font-size: 6cqi;
+    line-height: 1.35;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-screen :global(.pan.is-on) {
+      animation: pan 18s 1s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes pan {
+    from {
+      object-position: 50% 0;
+    }
+    to {
+      object-position: 50% 100%;
+    }
+  }
+  .counter {
+    text-align: right;
+    margin-top: 4%;
+    font-size: 14px;
+    color: var(--mut);
+  }
+
+  /* ---------- Diğer markalar ---------- */
+  .others {
+    padding-block: 24px 140px;
+  }
+  .others-title {
+    margin: 0 0 20px;
+  }
+  dl {
+    margin: 0;
+  }
+  .other-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 24px;
+    padding: 16px 0;
+  }
+  dt {
+    color: var(--mut);
+    font-size: 15px;
+  }
+  dd {
+    margin: 0;
+    max-width: 80ch;
+  }
+  .all-link {
+    margin-top: 48px;
+  }
+
+  /* ---------- Telefon ---------- */
+  @media (max-width: 760px) {
+    .works-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .preview {
+      display: none;
+    }
+    .row-link {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .row.is-active .nm {
+      color: inherit;
+    }
+    .thumb {
+      display: block;
+      margin-top: 12px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .thumb-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 30px;
+      padding: 0 12px;
+      background: var(--chrome);
+      font-size: 12px;
+      color: var(--chrome-ink);
+    }
+    .thumb-bar .dots i {
+      width: 7px;
+      height: 7px;
+    }
+    .thumb-bar .dots {
+      gap: 6px;
+    }
+    .thumb :global(.thumb-img) {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+    }
+    .thumb-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+      background: var(--pv-bg);
+      color: var(--mut);
+      font-size: 14px;
+    }
+    .other-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+</style>

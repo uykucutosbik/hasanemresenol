@@ -1,32 +1,36 @@
-# hasanemresenol.com
+# hasanemresenol.com — v4 (Astro)
 
-Hasan Emre Şenol'un kişisel portfolyo sitesi. Tek sayfa, derleme adımı gerektirmeyen statik bir site.
+Hasan Emre Şenol'un portfolyo sitesinin yeni sürümü. Canlı site `main` dalında kalır; bu dal (`v4`) Astro ile baştan yazılan sürümdür.
 
-## İçerik
-
-- `index.html` — sayfanın tamamı (HTML, CSS ve JavaScript tek dosyada)
-- `work/` — portfolyodaki 25 sitenin ekran görüntüleri (880×550 WebP)
-- `favicon.svg`, `robots.txt`, `sitemap.xml`, `web.config` (sunucu IIS)
-
-## Özellikler
-
-- TR / EN dil geçişi (tarayıcı diline göre açılır, seçim hatırlanır)
-- Sistem ayarına göre açık / koyu tema (Visual Studio 2019 Light / Dark paleti)
-- Three.js ile 3D proje halkası, Lenis ile yumuşak kaydırma (ikisi de CDN'den yüklenir; yüklenemezse sayfa yine eksiksiz çalışır)
-- "Hareketi azalt" ayarına uyum
-
-## Yerelde çalıştırma
-
-Herhangi bir statik sunucu yeterli:
+## Kurulum
 
 ```bash
-npx serve .
-# veya
-python3 -m http.server 8080
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # dist/ → sunucunun köküne yüklenecek sürüm
+npm run build:v4   # dist/ → /v4 test klasörüne yüklenecek sürüm (noindex)
+npm run preview    # derlenmiş sürümü yerelde gösterir
 ```
 
-## Yayına alma (FTP)
+Node 20 veya üstü gerekir.
 
-Depodaki dosyaları `README.md`, `.gitignore` ve `.git/` hariç sunucunun kök klasörüne yükleyin. Sunucu IIS olduğu için ayarlar `web.config` dosyasında; şu an yalnızca `work/` görsellerine 1 yıllık önbellek ekliyor. Site 500 hatası verirse bu dosyayı silin.
+## Yapı
 
-`cv.pdf` (Türkçe) ve `cv-en.pdf` (İngilizce) sayfanın diline göre açılır. İkisi de `cv-src/build.py` ile tek şablondan üretilir (Python + Playwright); `cv-src/` klasörünü sunucuya yüklemeye gerek yok.
+- `src/pages/index.astro` — ana sayfa (bölümleri sırayla dizer)
+- `src/components/` — Header, Hero, Works (sabitlenen işler + diğer markalar), Corporate, Process, Services, Atelier, AboutShort, Contact
+- `src/data/home.ts` — ana sayfanın bütün metinleri ve proje listesi; metin değişikliği yalnızca burada yapılır
+- `src/styles/global.css` — renk, yazı ve boşluk tokenları (açık/koyu mod sistem ayarından)
+- `src/scripts/motion.ts` — Lenis + GSAP ScrollTrigger: kod çözme açılışı, sabitlenen işler, çizgi/perde/kelime efektleri
+- `src/scripts/works.ts` — işler bölümünde etkin projeyi yönetir (hareket kapalıyken de çalışır)
+- `src/scripts/track.ts` — `data-event` olayları (GA4 ve Umami bağlanınca gönderilir)
+- `src/assets/` — proje ekran görüntüleri ve atölye fotoğrafları (derlemede WebP'ye çevrilir)
+- `public/` — CV'ler, favicon, robots, sitemap, web.config (olduğu gibi kopyalanır)
+- `cv-src/` — CV üretim betiği (sunucuya yüklenmez)
+
+## Hareket ve erişilebilirlik
+
+"Hareketi azalt" açıksa Lenis, ScrollTrigger ve bütün efektler kapalıdır; işler bölümü sabit bir liste ve yapışkan önizleme olarak çalışır. Kod çözme efekti `aria-hidden` bir kopyada çalışır, ekran okuyucular metni düz okur. JavaScript yüklenmezse sayfa eksiksiz görünür.
+
+## Yayına alma (FTP, IIS)
+
+`dist/` klasörünün içeriğini yükleyin. Test için `npm run build:v4` çıktısını sunucuda `/v4` klasörüne koyun.

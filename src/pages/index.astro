@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Works from '../components/Works.astro';
+import Corporate from '../components/Corporate.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import Atelier from '../components/Atelier.astro';
+import AboutShort from '../components/AboutShort.astro';
+import Contact from '../components/Contact.astro';
+import { seo } from '../data/home';
+---
+
+<Base title={seo.title} description={seo.description}>
+  <Hero>
+    <Header />
+  </Hero>
+  <main id="icerik" tabindex="-1">
+    <Works />
+    <Corporate />
+    <Process />
+    <Services />
+    <Atelier />
+    <AboutShort />
+    <Contact />
+  </main>
+</Base>

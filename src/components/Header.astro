@@ -1,0 +1,67 @@
+---
+import { url } from '../lib/url';
+---
+
+<header class="site-header wrap">
+  <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE<br />ŞENOL</a>
+  <nav aria-label="Ana menü">
+    <ul>
+      <li class="nav-item"><a href={`${url()}#isler`}>İşler</a></li>
+      <li class="nav-item"><a href={url('hakkimda')}>Hakkımda</a></li>
+      <li class="nav-item"><a href={`${url()}#iletisim`}>İletişim</a></li>
+      <li class="lang">
+        <span aria-current="true">TR</span>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href={url('en/')} hreflang="en" lang="en" data-event="language_switch" data-event-to="en">EN</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 28px;
+  }
+  .logo {
+    text-decoration: none;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    line-height: 1.25;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    font-size: 15px;
+  }
+  a {
+    text-decoration: none;
+  }
+  .lang {
+    color: var(--mut);
+    display: flex;
+    gap: 0.35em;
+  }
+  .lang a {
+    color: var(--mut);
+  }
+  .lang a:hover {
+    color: var(--acc);
+  }
+  .slash {
+    color: var(--faint);
+  }
+  @media (max-width: 760px) {
+    .nav-item {
+      display: none;
+    }
+  }
+</style>
