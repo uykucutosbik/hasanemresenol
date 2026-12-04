@@ -62,7 +62,11 @@ function toggle(btn: HTMLButtonElement): void {
   const y = r.top + r.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-  const transition = vt.call(document, () => apply(next));
+  // "vt-theme": daire efekti için sayfa geçişinin kök animasyonları ve header katmanı devre dışı (global.css)
+  root.classList.add('vt-theme');
+  const transition = vt.call(document, () => apply(next)) as { ready: Promise<void>; finished?: Promise<void> };
+  const done = () => root.classList.remove('vt-theme');
+  (transition.finished ?? transition.ready).then(done, done);
   transition.ready.then(() => {
     root.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },

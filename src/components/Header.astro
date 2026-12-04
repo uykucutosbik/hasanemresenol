@@ -72,6 +72,10 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
     padding: var(--pad-y) var(--gx);
   }
 
+  /* Sayfa geçişinde header ayrı katman: içerik solarken çubuk yerinde kalır (global.css) */
+  .bar {
+    view-transition-name: site-bar;
+  }
   :global(html.hdr-fixed) .bar {
     --q: calc(1 - var(--p));
     position: fixed;

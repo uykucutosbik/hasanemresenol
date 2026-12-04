@@ -115,11 +115,47 @@
   initial-value: transparent;
 }
 
-/* Tema değişimi: yeni tema düğmeden büyüyen bir daireyle yayılır (View Transitions). */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Tema değişimi: yeni tema düğmeden büyüyen bir daireyle yayılır (View Transitions, theme.ts).
+   Geçiş süresince html'de "vt-theme" vardır; sayfa geçişinin kurallarından ayrılır. */
+:root.vt-theme::view-transition-old(root),
+:root.vt-theme::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+:root.vt-theme .site-header .bar {
+  view-transition-name: none;
+}
+
+/* Sayfa geçişi: sayfalar arasında tarayıcının kendi geçişi (cross-document View Transitions).
+   Hiçbir şey beklemez; yeni sayfa hazır olunca eski içerik hafifçe yukarı süzülüp solar, yenisi alttan gelir.
+   Header (Header.astro'da view-transition-name: site-bar) yerinde kalır, yalnızca biçimi değişiyorsa ona akar.
+   Desteklemeyen tarayıcıda sayfa normal açılır; hareket azaltma açıkken kapalıdır. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.5s cubic-bezier(0.2, 0.7, 0.1, 1) 0.06s both;
+  }
+  ::view-transition-group(site-bar) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 
 /* ---------- Temel ---------- */
