@@ -1,5 +1,5 @@
 // Çerez onayı ve Google Analytics 4. Canlı sitedeki kurulumun (main dalı, index.html) taşınmış hâli.
-// - GA4 yalnızca "Kabul et" ile ve yalnızca hasanemresenol.com'da yüklenir (yerelde ölçüm kirlenmesin).
+// - GA4 yalnızca "Kabul et" ile ve yalnızca hasanemresenol.com / www'de yüklenir (test ve yerel ölçülmez).
 // - Tercih localStorage'da "hes-consent" anahtarıyla ("yes" | "no") saklanır; canlı siteyle aynı anahtar.
 // - Reddedilince GA kapatılır ve _ga çerezleri silinir.
 // - Umami çerezsizdir, onaydan bağımsız çalışır (Base.astro'da yüklenir).
@@ -7,7 +7,8 @@
 
 const GA_ID = 'G-16VFXBHTTN';
 const KEY = 'hes-consent';
-const PROD = /(^|\.)hasanemresenol\.com$/.test(location.hostname);
+// Yalnızca canlı alan adı; test alt alan adı (v4.) ve yerel ölçülmez
+const PROD = /^(www\.)?hasanemresenol\.com$/.test(location.hostname);
 
 type Choice = 'yes' | 'no' | null;
 

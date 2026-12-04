@@ -8,7 +8,7 @@ Emre'yle **Türkçe** konuş; commit mesajları da Türkçe.
 - `main` = canlı site (eski tek sayfalık HTML). **main'e dokunma, push etme.**
 - `v4` = Astro ile baştan yazılan yeni sürüm. Bütün iş bu dalda.
 - Barındırma IIS + FTP. Emre `dist/` içeriğini elle yükler.
-  - Test: `npm run build:v4` → sunucuda `/v4` klasörü (noindex).
+  - Test: `npm run build:v4` → v4.hasanemresenol.com kökü (noindex, GA4 ölçmez).
   - Yayın: `npm run build` → kök.
 - `dist/`, `node_modules/`, `.astro/` commit edilmez.
 

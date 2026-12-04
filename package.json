@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:v4": "SITE_BASE=/v4 astro build",
+    "build:v4": "PUBLIC_TEST=1 astro build",
     "preview": "astro preview",
     "check": "astro check"
   },
