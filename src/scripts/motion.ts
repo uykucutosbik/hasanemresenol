@@ -48,6 +48,9 @@ function initHero(): () => void {
   const cue = hero.querySelector<HTMLElement>('[data-cue]');
 
   const INTRO = 2600;
+  // Kaydırmanın ilk 12 px'i efekti başlatmaz: trackpad/dokunmatik kaydırma tepeye dönerken çoğu zaman
+  // 0'a değil 0,3–1 px'e oturur; o durumda ilk harf ve ilk yetenek kodda kalıyordu.
+  const DEAD = 12;
   let elapsed = 0; // açılıştan bu yana geçen süre (ms)
   let sp = 0; // karşılamadan aşağı kaydırma ilerlemesi (0–1)
   let act = -1; // döngüde koyulaşan yetenek
@@ -126,7 +129,10 @@ function initHero(): () => void {
     end: () => `+=${hero.offsetHeight * 0.8}`,
     invalidateOnRefresh: true,
     onUpdate: (self) => {
-      sp = self.progress;
+      // İlerleme ölü bölgeden sonra 0'dan başlar; böylece efekt sıçramadan devreye girer
+      const px = self.scroll() - self.start;
+      const range = self.end - self.start - DEAD;
+      sp = px <= DEAD || range <= 0 ? 0 : Math.min(1, (px - DEAD) / range);
       render();
     },
   });
@@ -141,6 +147,63 @@ function initHero(): () => void {
   };
 }
 
+/* ---------------- Kaydırmaya bağlı kod çözme (Nasıl çalışırım mottosu) ---------------- */
+// Karşılamadaki efektin kaydırmaya bağlı hâli: metin ekrana girerken harfler soldan sağa, önlerinde
+// 6 harflik bir kod penceresiyle açılır. Geri kaydırınca yeniden koda döner (scrub, iki yönlü).
+function initDecodeScroll(): void {
+  const WIN = 6;
+  gsap.utils.toArray<HTMLElement>('[data-decode-scroll]').forEach((el) => {
+    const chars = Array.from(el.querySelectorAll<HTMLElement>('.decode .ch'));
+    const total = chars.length;
+    const render = (p: number) => {
+      const pos = p * (total + WIN);
+      const tick = Math.floor(pos * 2);
+      chars.forEach((c, k) => {
+        if (k < pos - WIN) return paint(c, 'on');
+        if (k < pos) return paint(c, glyph(k * 7 + tick));
+        paint(c, 'off');
+      });
+    };
+    render(0);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      end: 'bottom 45%',
+      onUpdate: (self) => render(self.progress),
+      onRefresh: (self) => render(self.progress),
+    });
+  });
+}
+
+/* ---------------- Dikiş çizgileri: dik ve sök ---------------- */
+const STITCH = 12; // bir dikiş + boşluk (px), global.css'teki .rule ile aynı
+const stitchesOf = (el: HTMLElement) => Math.max(1, Math.ceil(el.offsetWidth / STITCH));
+
+function sew(els: HTMLElement[], base = 0): void {
+  els.forEach((el, i) => {
+    const n = stitchesOf(el);
+    gsap.to(el, {
+      clipPath: 'inset(0% 0% 0% 0%)',
+      duration: gsap.utils.clamp(0.5, 1.6, n * 0.016),
+      ease: `steps(${n})`,
+      delay: base + i * 0.08,
+      overwrite: true,
+    });
+  });
+}
+
+function unpick(els: HTMLElement[]): void {
+  els.forEach((el) => {
+    const n = stitchesOf(el);
+    gsap.to(el, {
+      clipPath: 'inset(0% 100% 0% 0%)',
+      duration: gsap.utils.clamp(0.3, 0.9, n * 0.009),
+      ease: `steps(${n})`,
+      overwrite: true,
+    });
+  });
+}
+
 /* ---------------- Bölümler: yükselme, çizgi, perde, kelime ---------------- */
 function initReveals(): void {
   // Alttan yumuşak yükselme. Yalnızca opaklık: öğeler klavyeyle odaklanabilir kalır.
@@ -153,15 +216,38 @@ function initReveals(): void {
       gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
   });
 
-  // Ayırıcı çizgiler ekrana girerken soldan sağa çizilir
-  // (kaydırmaya bağlı değil: sayfa sonundaki çizgiler de tamamlanır)
+  // Ayraçlar ekrana girerken soldan sağa dikilir: kesik çizgi, iğne geçer gibi dikiş dikiş açılır
+  // (12 px = bir dikiş + boşluk; kaydırmaya bağlı değil: sayfa sonundaki çizgiler de tamamlanır)
+  // Bölüm ekrana girince çizgileri dikilir; bölüm ekrandan çıkınca dikişler sağdan sola sökülür.
+  // Geri dönüldüğünde (aşağıdan ya da yukarıdan) yeniden dikilir.
+  // İşler'in seçim çizgileri (.sel-line) pinle birlikte pinWorks'te yönetilir.
   const lines = gsap.utils.toArray<HTMLElement>('[data-line]');
-  gsap.set(lines, { scaleX: 0 });
-  ScrollTrigger.batch(lines, {
-    start: 'top 95%',
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', stagger: 0.06 }),
+  gsap.set(lines, { clipPath: 'inset(0% 100% 0% 0%)' });
+
+  const groups = new Map<HTMLElement, HTMLElement[]>();
+  lines.forEach((el) => {
+    if (el.classList.contains('sel-line') || el.closest('[data-cascade]')) return;
+    const section = el.closest<HTMLElement>('section') ?? el;
+    groups.set(section, [...(groups.get(section) ?? []), el]);
   });
+
+  groups.forEach((els, section) => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 90%',
+      end: 'bottom 10%',
+      onEnter: () => sew(els),
+      onEnterBack: () => sew(els),
+      onLeave: () => unpick(els),
+      onLeaveBack: () => unpick(els),
+    });
+  });
+
+  initCascades();
+  initContact();
+  initRibbon();
+  initMeasure();
+  initDecodeScroll();
 
   // Görseller alttan perde gibi açılır, içte %108'den yerine oturur
   gsap.utils.toArray<HTMLElement>('[data-curtain]').forEach((box) => {
@@ -183,34 +269,263 @@ function initReveals(): void {
   });
 }
 
+/* ---------------- Ardışık satırlar (Diğer işler) ---------------- */
+// Liste ekrana girince satırlar sırayla gelir: önce satırın dikiş çizgisi dikilir, sonra öğeleri tek tek
+// hafifçe yükselerek belirir. [data-cascade-rise] öğeleri ise bir maskenin (.mask) altından tam boyla yükselir.
+// Liste ekrandan çıkınca dikişler sökülür ve öğeler söner; geri dönüldüğünde sıra baştan oynar.
+// Yalnızca opaklık + transform (odak bozulmaz). Kullanım: Diğer işler, Kurumsal platformlar.
+const RISE = '[data-cascade-rise]';
+function initCascades(): void {
+  gsap.utils.toArray<HTMLElement>('[data-cascade]').forEach((list) => {
+    const rows = list.matches('[data-cascade-row]')
+      ? [list]
+      : Array.from(list.querySelectorAll<HTMLElement>('[data-cascade-row]'));
+    const items = rows.flatMap((r) => Array.from(r.querySelectorAll<HTMLElement>('[data-cascade-item]')));
+    const lines = rows.flatMap((r) => Array.from(r.querySelectorAll<HTMLElement>('[data-line]')));
+    const rises = items.filter((el) => el.matches(RISE));
+    const fades = items.filter((el) => !el.matches(RISE));
+    const hidden = { fade: { opacity: 0, y: 14 }, rise: { yPercent: 110 } };
+    gsap.set(fades, hidden.fade);
+    gsap.set(rises, hidden.rise);
+
+    const play = () =>
+      rows.forEach((row, i) => {
+        const at = i * 0.12;
+        sew(Array.from(row.querySelectorAll<HTMLElement>('[data-line]')), at);
+        const own = Array.from(row.querySelectorAll<HTMLElement>('[data-cascade-item]'));
+        own.forEach((el, k) =>
+          gsap.to(el, {
+            ...(el.matches(RISE) ? { yPercent: 0, duration: 1 } : { opacity: 1, y: 0, duration: 0.8 }),
+            ease: 'expo.out',
+            delay: at + 0.18 + k * 0.06,
+            overwrite: true,
+          }),
+        );
+      });
+    const hide = () => {
+      unpick(lines);
+      gsap.to(fades, { ...hidden.fade, duration: 0.3, ease: 'power2.in', overwrite: true });
+      gsap.to(rises, { ...hidden.rise, duration: 0.3, ease: 'power2.in', overwrite: true });
+    };
+
+    ScrollTrigger.create({
+      trigger: list,
+      start: 'top 85%',
+      end: 'bottom 10%',
+      onEnter: play,
+      onEnterBack: play,
+      onLeave: hide,
+      onLeaveBack: hide,
+    });
+  });
+}
+
+/* ---------------- Diğer işler: eğik şerit ---------------- */
+// Şerit kaydırmaya bağlı akar: markalar ekranın sağ kenarından girer, sol kenarından çıkar.
+// Başlangıçta ilk marka tam sağ kenarda bekler (bölüm ekrana girer girmez şerit doludur); sonda son marka
+// sol kenardan çıkar. Hareket şeridin kendi ekseninde (eğik) ilerler.
+function initRibbon(): void {
+  const stage = document.querySelector<HTMLElement>('[data-ribbon-stage]');
+  const ribbon = stage?.querySelector<HTMLElement>('[data-ribbon]');
+  const track = stage?.querySelector<HTMLElement>('[data-ribbon-track]');
+  if (!stage || !ribbon || !track) return;
+  // Eğik şeridin ekranda görünen bölümünün, şerit içindeki sol ve sağ sınırları
+  const margin = () => (ribbon.offsetWidth - window.innerWidth) / 2;
+  gsap.fromTo(
+    track,
+    { x: () => ribbon.offsetWidth - margin() },
+    {
+      x: () => margin() - track.scrollWidth,
+      ease: 'none',
+      scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+    },
+  );
+}
+
+/* ---------------- Neler yapıyorum: kapsam cetveli ---------------- */
+// Liste ekrana girince her hizmetin ölçü çizgisi soldan sağa, satır satır ölçülerek çizilir (CSS geçişi, "is-measured").
+// Listenin üstüne geri çıkılınca sıfırlanır; tekrar inildiğinde yeniden ölçülür.
+function initMeasure(): void {
+  const list = document.querySelector<HTMLElement>('[data-measure]');
+  const section = list?.closest<HTMLElement>('[data-services]');
+  if (!list || !section) return;
+  ScrollTrigger.create({
+    trigger: list,
+    start: 'top 78%',
+    onEnter: () => section.classList.add('is-measured'),
+    onLeaveBack: () => section.classList.remove('is-measured'),
+  });
+}
+
+/* ---------------- İletişim: sıralı giriş ---------------- */
+// Bölüm ekrana yerleşirken: başlık kelimeleri maskenin altından yükselir; başlık tamamlanınca açıklama gelir;
+// ardından e-posta ve bağlantılar tek akışta sırayla belirir. Bölümün üstüne geri çıkılınca baştan oynamak üzere sıfırlanır.
+// Yalnızca opaklık + transform (odak bozulmaz).
+function initContact(): void {
+  const root = document.querySelector<HTMLElement>('[data-contact-seq]');
+  if (!root) return;
+  const words = root.querySelectorAll<HTMLElement>('[data-seq-word]');
+  const text = root.querySelectorAll<HTMLElement>('[data-seq-text]');
+  const info = root.querySelectorAll<HTMLElement>('[data-seq-info]');
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1 })
+    .fromTo(text, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=0.35')
+    .fromTo(info, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09 }, '-=0.5');
+  ScrollTrigger.create({
+    trigger: root,
+    start: 'top 45%',
+    onEnter: () => tl.play(),
+    onLeaveBack: () => tl.pause(0),
+  });
+}
+
 /* ---------------- İşler: sabitlenen alan, adım adım proje ---------------- */
 function pinWorks(): () => void {
   if (!works) return () => {};
   const { root, count } = works;
   root.classList.add('is-pinned');
+  const devices = root.querySelector<HTMLElement>('.devices');
 
+  // Her işin eşit bir kaydırma payı var. Pay boyunca seçili işin tasarımı mockup içinde yukarıdan aşağı kayar;
+  // payın başında ve sonunda kısa bir duraklama olur (HOLD), sonra sıradaki işe geçilir.
+  const STEP = 0.6; // iş başına kaydırma (ekran yüksekliği oranı)
+  const HOLD = 0.12;
+  const HEAD = 0.5; // pin başladıktan sonraki giriş payı: zemin, cihazlar ve seçili satır bu sırada belirir
+  const TAIL = 0.5; // son işten sonra pinin devam ettiği pay: cihazlar bu sırada sağa çıkar
+  const stepPx = () => Math.round(window.innerHeight * STEP);
+  const headPx = () => Math.round(window.innerHeight * HEAD);
+  const tailPx = () => Math.round(window.innerHeight * TAIL);
+  // Bölüm ekranı tam kapladığı sürece işler arası geçişler CSS süreleriyle akar; girişte ve çıkışta
+  // seçili satırın hareketi doğrudan kaydırmaya bağlıdır (--eng, Works.astro .is-engaged)
+  // --eng (0–1): seçili satırın sağa kayma ve netleşme oranı. Giriş ve çıkış zaman çizelgelerinin ikisi birden
+  // aynı değişkeni yazınca geri kaydırmada değer takılı kalıyordu; bu yüzden doğrudan kaydırma konumundan
+  // hesaplanır. Dizüstünün eğrisini izler (girişte payın ilk %75'i, çıkışta son %75'i) ve aynı 0.6 sn'lik
+  // gecikmeyle yumuşatılır.
+  gsap.set(root, { '--eng': 0 });
+  const engTo = gsap.quickTo(root, '--eng', { duration: 0.6, ease: 'power3.out' });
+  const easeIn = gsap.parseEase('power3.in');
+  const easeOut = gsap.parseEase('power3.out');
+  const engage = (self: ScrollTrigger) => {
+    const y = self.scroll();
+    root.classList.toggle('is-engaged', self.isActive && y >= self.start + headPx() && y < self.end - tailPx());
+    const inP = gsap.utils.clamp(0, 1, (y - self.start) / headPx() / 0.75);
+    const outP = gsap.utils.clamp(0, 1, ((y - (self.end - tailPx())) / tailPx() - 0.25) / 0.75);
+    engTo(Math.min(easeOut(inP), 1 - easeIn(outP)));
+  };
   const st = ScrollTrigger.create({
     trigger: root,
     start: 'top top',
-    end: () => `+=${(count - 1) * Math.round(window.innerHeight * 0.45)}`,
+    end: () => `+=${headPx() + count * stepPx() + tailPx()}`,
     pin: true,
     anticipatePin: 1,
     refreshPriority: 1,
     invalidateOnRefresh: true,
-    onUpdate: (self) => works.set(Math.round(self.progress * (count - 1))),
+    onToggle: engage,
+    onUpdate: (self) => {
+      engage(self);
+      const f = gsap.utils.clamp(0, count, (self.scroll() - self.start - headPx()) / stepPx());
+      const i = Math.min(count - 1, Math.floor(f));
+      const t = gsap.utils.clamp(0, 1, (f - i - HOLD) / (1 - 2 * HOLD));
+      works.set(i);
+      works.pan(i, t);
+      // Kaydırma paralaksı: pin boyunca telefon dizüstünden biraz daha fazla yükselir (Works.astro, --sp)
+      devices?.style.setProperty('--sp', self.progress.toFixed(4));
+    },
   });
 
   works.setScroller((i) => {
-    const y = st.start + ((st.end - st.start) * i) / (count - 1);
+    // Seçilen işin payının başına git (tasarım en üstten başlasın)
+    const y = st.start + headPx() + stepPx() * (i + 0.02);
     if (lenis) lenis.scrollTo(y, { duration: 1.1 });
     else window.scrollTo(0, y);
+  });
+
+  // Giriş çıkışın aynası: bölüm ekrana tam oturup sabitlendikten sonra (HEAD payında) zemin derinleşir,
+  // önce dizüstü ve seçili satır, ardından telefon ekranın sağından gelir. Kaydırmaya bağlı; yukarı çıkınca
+  // geri çekilirler. Taşma, sabitlenen alanın overflow: clip'iyle kesilir.
+  const laptop = root.querySelector<HTMLElement>('.laptop');
+  const phone = root.querySelector<HTMLElement>('.phone');
+  const away = () => window.innerWidth * 0.65;
+  const enter = gsap.timeline({
+    scrollTrigger: {
+      trigger: root,
+      start: () => st.start,
+      end: () => st.start + headPx(),
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+    },
+  });
+  if (laptop) enter.fromTo(laptop, { x: away, opacity: 0 }, { x: 0, opacity: 1, ease: 'power3.out', duration: 0.75 }, 0);
+  if (phone) enter.fromTo(phone, { x: away, opacity: 0 }, { x: 0, opacity: 1, ease: 'power3.out', duration: 0.75 }, 0.25);
+  // Zemin tonu ve ortam ışığı girişle birlikte belirir (Works.astro, --tone)
+  enter.fromTo(root, { '--tone': 0 }, { '--tone': 1, ease: 'none', duration: 1 }, 0);
+
+  // Fare paralaksı: imleç bölümde dolaşırken cihazlar hafifçe izler (yalnızca hassas işaretçide)
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const onPointer = (e: PointerEvent) =>
+    gsap.to(devices, {
+      '--px': (e.clientX / window.innerWidth - 0.5) * 2,
+      '--py': (e.clientY / window.innerHeight - 0.5) * 2,
+      duration: 1,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  const onPointerLeave = () => gsap.to(devices, { '--px': 0, '--py': 0, duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+  if (devices && finePointer) {
+    root.addEventListener('pointermove', onPointer);
+    root.addEventListener('pointerleave', onPointerLeave);
+  }
+
+  // Çıkış girişin aynası: son işten sonra, pin bitmeden (TAIL payında) önce telefon, sonra dizüstü sağa geri döner;
+  // liste yerinde kalır, bölüm ancak ondan sonra yukarı kayar. immediateRender kapalı, böylece giriş hareketinin
+  // bıraktığı konumu ezmez.
+  const exit = gsap.timeline({
+    scrollTrigger: {
+      trigger: root,
+      start: () => st.end - tailPx(),
+      end: () => st.end,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+    },
+  });
+  const out = { x: away, opacity: 0, ease: 'power3.in', duration: 0.75, immediateRender: false };
+  if (phone) exit.fromTo(phone, { x: 0, opacity: 1 }, { ...out }, 0);
+  if (laptop) exit.fromTo(laptop, { x: 0, opacity: 1 }, { ...out }, 0.25);
+  exit.fromTo(root, { '--tone': 1 }, { '--tone': 0, ease: 'none', duration: 1, immediateRender: false }, 0);
+
+  // Seçim çizgileri: bölüm girerken dikilir, pin bitip bölüm ekrandan çıkınca sökülür.
+  // Bitiş, pinin süresini içersin diye pinin sonuna göre hesaplanır.
+  const selLines = Array.from(root.querySelectorAll<HTMLElement>('.sel-line'));
+  gsap.set(selLines, { clipPath: 'inset(0% 100% 0% 0%)' });
+  const selST = ScrollTrigger.create({
+    trigger: root,
+    start: 'top 90%',
+    end: () => st.end + window.innerHeight * 0.9,
+    invalidateOnRefresh: true,
+    onEnter: () => sew(selLines),
+    onEnterBack: () => sew(selLines),
+    onLeave: () => unpick(selLines),
+    onLeaveBack: () => unpick(selLines),
   });
 
   ScrollTrigger.refresh();
 
   return () => {
+    selST.kill();
+    gsap.set(selLines, { clearProps: 'clipPath' });
+    root.removeEventListener('pointermove', onPointer);
+    root.removeEventListener('pointerleave', onPointerLeave);
+    if (devices) ['--px', '--py', '--sp'].forEach((v) => devices.style.removeProperty(v));
+    root.style.removeProperty('--tone');
+    gsap.killTweensOf(root, '--eng');
+    root.style.removeProperty('--eng');
+    exit.scrollTrigger?.kill();
+    exit.kill();
+    enter.scrollTrigger?.kill();
+    enter.kill();
+    gsap.set([laptop, phone].filter(Boolean), { clearProps: 'transform,opacity' });
     st.kill(true);
-    root.classList.remove('is-pinned');
+    root.classList.remove('is-pinned', 'is-engaged');
     works.setScroller(null);
     ScrollTrigger.refresh();
   };

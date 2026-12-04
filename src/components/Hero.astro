@@ -78,10 +78,11 @@ const fullTitle = hero.lines.join(' ');
   .skill + .skill::before {
     content: '';
     display: inline-block;
-    width: 28px;
-    height: 1px;
-    margin: 0 16px;
-    background: var(--rule);
+    /* üç tam dikiş: 7 + 5 + 7 + 5 + 7 */
+    width: 31px;
+    height: 1.5px;
+    margin: 0 15px;
+    background: repeating-linear-gradient(90deg, var(--rule) 0 7px, transparent 7px 12px);
   }
   .skill.is-active {
     color: var(--ink);
@@ -117,21 +118,7 @@ const fullTitle = hero.lines.join(' ');
       opacity 0.8s;
   }
 
-  /* Kod çözme: harf görünmeden önce yerinde vurgu renginde bir kod karakteri durur */
-  .decode :global(.ch) {
-    position: relative;
-  }
-  .decode :global(.ch[data-g])::after {
-    content: attr(data-g);
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--acc);
-    opacity: 0.75;
-  }
-  :global(.motion) .decode :global(.ch:not(.is-on)) {
-    color: transparent;
-  }
+  /* Kod çözme harf stilleri global.css'te (.decode .ch); Nasıl çalışırım mottosu da kullanır */
   :global(.motion) .cue:not(.is-shown) {
     opacity: 0;
   }

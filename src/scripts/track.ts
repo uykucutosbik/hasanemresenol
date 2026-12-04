@@ -1,5 +1,5 @@
 // Olay ölçümü: data-event="..." taşıyan bağlantılar tıklanınca olay gönderilir.
-// GA4 (onaylıysa) ve Umami (çerezsiz) sonraki adımda eklenecek; bu yardımcı ikisi varsa da çalışır.
+// GA4 (yalnızca onaylıysa, consent.ts) ve Umami (çerezsiz, Base.astro) hangisi yüklüyse ona gider.
 // Olay adları canlı siteyle aynı: cv_download, contact_click, project_click, language_switch, work_filter
 
 type Params = Record<string, string>;

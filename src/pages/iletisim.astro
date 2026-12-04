@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import { contactPage as c } from '../data/home';
+---
+
+<Base title={c.seo.title} description={c.seo.description} path="iletisim">
+  <Header current="iletisim" overlay />
+  <main id="icerik" tabindex="-1" class="contact-page">
+    <!-- Sayfanın kendisi tam ekran iletişim bölümü; altına yazarken eklenebilecekler listesi girer -->
+    <Contact heading="h1">
+      <div class="brief" data-seq-info>
+        <h2 class="brief-t">{c.briefTitle}</h2>
+        <ol class="brief-list">
+          {c.brief.map((b, i) => (
+            <li>
+              <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {b}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Contact>
+  </main>
+</Base>
+
+<style>
+  /* Sabit tab bar iletişim zemininin üstünde durur; sayfa doğrudan vurgu zeminiyle başlar */
+  .contact-page {
+    background: var(--acc);
+  }
+  .brief {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1.5px dashed color-mix(in srgb, var(--btn-ink) 32%, transparent);
+    max-width: 880px;
+  }
+  .brief-t {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .brief-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 40px;
+  }
+  .brief-list li {
+    display: flex;
+    gap: 14px;
+  }
+  .n {
+    font-size: 13px;
+    opacity: 0.7;
+    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 760px) {
+    .brief {
+      margin-top: 48px;
+    }
+    .brief-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

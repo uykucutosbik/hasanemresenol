@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PageHead from '../components/PageHead.astro';
+import Contact from '../components/Contact.astro';
+import { privacyPage as p, consent } from '../data/home';
+---
+
+<Base title={p.seo.title} description={p.seo.description} path="gizlilik">
+  <Header />
+  <main id="icerik" tabindex="-1">
+    <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="gizlilik-baslik">
+      <p class="updated" data-cascade-item>{p.updated}</p>
+    </PageHead>
+
+    <div class="doc wrap">
+      <!-- Solda yapışkan içindekiler, sağda metin -->
+      <nav class="toc" aria-label="Bu sayfada">
+        <ol>
+          {p.sections.map((s) => <li><a href={`#${s.id}`}>{s.t}</a></li>)}
+          <li><a href="#saklananlar">{p.storageTitle}</a></li>
+          <li><a href="#cerez-tercihleri">{p.prefsTitle}</a></li>
+        </ol>
+      </nav>
+
+      <div class="body">
+        {
+          p.sections.map((s) => (
+            <section class="block" id={s.id} aria-labelledby={`${s.id}-t`}>
+              <span class="rule" data-line aria-hidden="true" />
+              <h2 id={`${s.id}-t`} class="block-t" data-reveal>
+                {s.t}
+              </h2>
+              <div class="block-p">
+                {s.p.map((t) => (
+                  <p data-reveal>{t}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <section class="block" id="saklananlar" aria-labelledby="saklananlar-t">
+          <span class="rule" data-line aria-hidden="true"></span>
+          <h2 id="saklananlar-t" class="block-t" data-reveal>{p.storageTitle}</h2>
+          <div class="table-wrap" data-reveal>
+            <table>
+              <thead>
+                <tr>{p.storageHead.map((h) => <th scope="col">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  p.storage.map((row) => (
+                    <tr>
+                      {row.map((cell, i) =>
+                        i === 0 ? (
+                          <th scope="row">
+                            <code>{cell}</code>
+                          </th>
+                        ) : (
+                          <td>{cell}</td>
+                        ),
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Çerez tercihleri: durum ve iki eşit ağırlıklı düğme (consent.ts) -->
+        <section class="block prefs" id="cerez-tercihleri" aria-labelledby="cerez-tercihleri-t">
+          <span class="rule" data-line aria-hidden="true"></span>
+          <h2 id="cerez-tercihleri-t" class="block-t" data-reveal>{p.prefsTitle}</h2>
+          <div class="block-p" data-reveal>
+            <p>{p.prefsText}</p>
+            <p
+              class="status"
+              data-consent-status
+              data-yes={p.status.yes}
+              data-no={p.status.no}
+              data-none={p.status.none}
+              aria-live="polite"
+            >
+              {p.noScript}
+            </p>
+            <div class="acts" data-consent-actions hidden>
+              <button type="button" class="btn ghost" data-consent-set="no">{consent.decline}</button>
+              <button type="button" class="btn yes" data-consent-set="yes">{consent.accept}</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <Contact />
+  </main>
+</Base>
+
+<style>
+  .updated {
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .doc {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 64px;
+    padding-bottom: 140px;
+  }
+  .toc {
+    align-self: start;
+    position: sticky;
+    top: 110px;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .toc a {
+    color: var(--mut);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--acc);
+  }
+  .block {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr);
+    gap: 16px 40px;
+    padding-block: 32px 40px;
+    scroll-margin-top: 100px;
+  }
+  .rule {
+    position: absolute;
+  }
+  .block-t {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .block-p {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 62ch;
+  }
+
+  /* ---------- Tablo ---------- */
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  thead th {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--mut);
+  }
+  tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  code {
+    font-size: 14px;
+  }
+
+  /* ---------- Tercihler ---------- */
+  .status {
+    font-weight: 600;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .acts[hidden] {
+    display: none;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--btn);
+    background: var(--btn);
+    color: var(--btn-ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn.yes {
+    background: var(--acc);
+    border-color: var(--acc);
+  }
+  .btn.ghost {
+    background: none;
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+  .btn[aria-pressed='true'] {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1100px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 96px;
+    }
+    .toc {
+      position: static;
+    }
+  }
+</style>

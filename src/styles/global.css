@@ -20,6 +20,12 @@
   --base-1: #dadbd7;
   --base-2: #b5b6b2;
   --notch: #a6a7a3;
+  /* İşler: bölüme girerken zeminin derinleştiği ton, ortam ışığı ve zemin gölgesi yoğunluğu */
+  --bg-deep: #dbdcd4;
+  --bg-lift: #f3f3ef;
+  --bg-tint: 12%;
+  --amb-k: 30%;
+  --shadow-k: 0.22;
 
   /* Atölye: iki modda aynı */
   --at-bg: #171412;
@@ -68,6 +74,11 @@
     --base-1: #3a3e3c;
     --base-2: #232625;
     --notch: #1a1c1b;
+    --bg-deep: #080a09;
+    --bg-lift: #1b201e;
+    --bg-tint: 14%;
+    --amb-k: 36%;
+    --shadow-k: 0.6;
   }
 }
 
@@ -90,6 +101,18 @@
   --base-1: #3a3e3c;
   --base-2: #232625;
   --notch: #1a1c1b;
+  --bg-deep: #080a09;
+  --bg-lift: #1b201e;
+  --bg-tint: 14%;
+  --amb-k: 36%;
+  --shadow-k: 0.6;
+}
+
+/* Ortam ışığı rengi: seçili işin ekran görüntüsünden (works.ts). Kayıtlı olduğu için renkler arası yumuşak geçer. */
+@property --amb {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
 }
 
 /* Tema değişimi: yeni tema düğmeden büyüyen bir daireyle yayılır (View Transitions). */
@@ -194,13 +217,16 @@ p {
   padding-inline: var(--gx);
 }
 
+/* Ayraçlar el dikişi gibi kesik çizgi: 7 px dikiş, 5 px boşluk (atölyedeki deri işine gönderme).
+   Rengi --stitch-c ile değiştirilir. Aynı ölçü Hero, Atölye ve mobil menüdeki ayraçlarda da kullanılır. */
 .rule {
+  --stitch-c: var(--rule);
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 1px;
-  background: var(--rule);
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg, var(--stitch-c) 0 7px, transparent 7px 12px);
   transform-origin: left;
 }
 .wrap > .rule {
@@ -224,6 +250,22 @@ p {
 .text-link {
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
+}
+
+/* Kod çözme: harf görünmeden önce yerinde vurgu renginde bir kod karakteri durur (motion.ts paint) */
+.decode .ch {
+  position: relative;
+}
+.decode .ch[data-g]::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--acc);
+  opacity: 0.75;
+}
+.motion .decode .ch:not(.is-on) {
+  color: transparent;
 }
 
 /* Satır hover: ad 6 px kayar, vurgu rengini alır */

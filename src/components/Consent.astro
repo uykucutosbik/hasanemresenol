@@ -1,0 +1,98 @@
+---
+import { consent as c, privacyPage } from '../data/home';
+import { url } from '../lib/url';
+
+const details = privacyPage.sections.find((s) => s.id === 'olcum')?.p ?? [];
+---
+
+<!-- Çerez onay bandı: tercih yapılmamışsa ya da altbilgideki "Çerez tercihleri"ne basılınca görünür (consent.ts).
+     JS yoksa hiç görünmez ve Google Analytics hiç yüklenmez. İki düğme eşit ağırlıkta. -->
+<div class="consent" role="dialog" aria-labelledby="consent-t" aria-describedby="consent-d" data-consent hidden>
+  <p id="consent-t" class="t" tabindex="-1">{c.title}</p>
+  <p id="consent-d">{c.text}</p>
+  <details>
+    <summary>{c.more}</summary>
+    {details.map((t) => <p>{t}</p>)}
+    <p><a class="text-link" href={url('gizlilik')}>{c.privacyLink}</a></p>
+  </details>
+  <div class="acts">
+    <button type="button" class="btn" data-consent-set="no">{c.decline}</button>
+    <button type="button" class="btn yes" data-consent-set="yes">{c.accept}</button>
+  </div>
+</div>
+
+<style>
+  .consent {
+    position: fixed;
+    left: max(16px, var(--gx));
+    bottom: 24px;
+    z-index: 60;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1.5px dashed color-mix(in srgb, var(--ink) 26%, transparent);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.18);
+    font-size: 15px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .t {
+    font-family: var(--f-display);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    outline: none;
+  }
+  details {
+    font-size: 14px;
+    color: var(--mut);
+  }
+  details p {
+    margin-top: 8px;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 600;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+  }
+  .acts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  /* Reddet ve Kabul et aynı görünümde: tercih yönlendirilmez */
+  .btn {
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid var(--btn);
+    background: var(--btn);
+    color: var(--btn-ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  /* Kabul et vurgu renginde: açıkta yeşil, koyuda amber (metin iki modda da --btn-ink ile karşıtlıkta) */
+  .btn.yes {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--btn-ink);
+  }
+  @media (max-width: 760px) {
+    .consent {
+      left: 16px;
+      bottom: 16px;
+    }
+  }
+</style>

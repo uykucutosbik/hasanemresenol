@@ -1,34 +1,59 @@
 ---
 import { contact, contactSection } from '../data/home';
 import { url } from '../lib/url';
+
+interface Props {
+  /** /iletisim sayfasında bölüm başlığı sayfanın ana başlığıdır */
+  heading?: 'h1' | 'h2';
+}
+const { heading = 'h2' } = Astro.props;
+const Heading = heading;
 ---
 
 <section id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
-  <div class="wrap inner">
-    <span class="rule" data-line aria-hidden="true"></span>
-    <h2 id="iletisim-baslik" class="title" data-reveal>{contactSection.title}</h2>
-    <p class="text" data-reveal>{contactSection.text}</p>
-    <a class="mail text-link" href={`mailto:${contact.email}`} data-event="contact_click" data-event-channel="email" data-reveal>
+  <!-- Sıralı giriş (motion.ts, initContact): önce başlık kelime kelime maskenin altından yükselir, tam göründükten
+       sonra açıklama gelir, en son iletişim bilgileri tek akışta sırayla belirir. Gerçek başlık sr-only; efektli kopya aria-hidden. -->
+  <div class="wrap inner" data-contact-seq>
+    <Heading id="iletisim-baslik" class="title">
+      <span class="sr-only">{contactSection.title}</span>
+      <span aria-hidden="true">
+        {
+          contactSection.title.split(' ').map((w, i) => (
+            <>
+              {i > 0 && ' '}
+              <span class="mask">
+                <span class="rise" data-seq-word>
+                  {w}
+                </span>
+              </span>
+            </>
+          ))
+        }
+      </span>
+    </Heading>
+    <p class="text" data-seq-text>{contactSection.text}</p>
+    <a class="mail text-link" href={`mailto:${contact.email}`} data-event="contact_click" data-event-channel="email" data-seq-info>
       {contact.email}
     </a>
-    <ul class="links" data-reveal>
-      <li>
+    <ul class="links">
+      <li data-seq-info>
         <a class="text-link" href={contact.linkedin} target="_blank" rel="noopener" data-event="contact_click" data-event-channel="linkedin">
           LinkedIn<span class="sr-only"> (yeni sekmede açılır)</span>
         </a>
       </li>
-      <li>
+      <li data-seq-info>
         <a class="text-link" href={url(contact.cvTr)} download data-event="cv_download" data-event-lang="tr">CV indir (TR)</a>
       </li>
-      <li>
+      <li data-seq-info>
         <a class="text-link" href={url(contact.cvEn)} download data-event="cv_download" data-event-lang="en" hreflang="en">CV indir (EN)</a>
       </li>
     </ul>
+    <slot />
     <footer class="footer">
       <span class="rule" data-line aria-hidden="true"></span>
       <span>© 2026 Hasan Emre Şenol</span>
       <span class="footer-links">
-        <button type="button" class="cookie" data-cookie-prefs>Çerez tercihleri</button>
+        <button type="button" class="cookie" data-cookie-prefs hidden>Çerez tercihleri</button>
         <a href={url('gizlilik')}>Gizlilik</a>
       </span>
     </footer>
@@ -36,9 +61,32 @@ import { url } from '../lib/url';
 </section>
 
 <style>
+  /* Tam ekran, vurgu zeminli kapanış. Renkler yerel tokenlarla ters çevrilir:
+     açıkta koyu yeşil zemin + açık metin, koyuda amber zemin + koyu metin (--btn-ink iki modda da uygun karşıtlık). */
+  .contact {
+    --ink: var(--btn-ink);
+    --mut: color-mix(in srgb, var(--btn-ink) 74%, var(--acc-bg));
+    --rule: color-mix(in srgb, var(--btn-ink) 32%, var(--acc-bg));
+    --acc-bg: var(--acc);
+    position: relative;
+    z-index: 2; /* Nasıl çalışırım'daki büyüyen halkanın üstünde */
+    background: var(--acc-bg);
+    color: var(--ink);
+  }
+  .contact :global(a),
+  .contact :focus-visible {
+    --acc: var(--btn-ink);
+  }
   .inner {
     position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
     padding-block: 128px 48px;
+  }
+  /* İçerik ekranın ortasında, altbilgi en altta: boşluk başlığın üstüyle altbilginin üstüne eşit bölünür */
+  .title {
+    margin-top: auto;
   }
   .title {
     font-family: var(--f-display);
@@ -46,6 +94,17 @@ import { url } from '../lib/url';
     font-size: clamp(42px, 7vw, 148px);
     line-height: 1;
     letter-spacing: -0.035em;
+  }
+  /* Başlık kelimelerinin maskesi: alt payı harf kuyruklarını kesmesin diye */
+  .mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .rise {
+    display: inline-block;
   }
   .text {
     margin: 28px 0 56px;
@@ -75,7 +134,7 @@ import { url } from '../lib/url';
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px 32px;
-    margin-top: 128px;
+    margin-top: auto;
     padding-top: 24px;
     font-size: 14px;
     color: var(--mut);

@@ -1,0 +1,366 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import PageHead from '../../components/PageHead.astro';
+import Contact from '../../components/Contact.astro';
+import { projects, caseStudies, casePage as c } from '../../data/home';
+import { url } from '../../lib/url';
+
+// Vaka sayfası yalnızca hem projects'te (görsel, adres, rol) hem caseStudies'te (metin) olan işler için üretilir
+export function getStaticPaths() {
+  const list = caseStudies
+    .map((cs) => ({ cs, p: projects.find((p) => p.slug === cs.slug) }))
+    .filter((x) => !!x.p);
+  return list.map(({ cs, p }, i) => {
+    const nx = list[(i + 1) % list.length];
+    return { params: { proje: cs.slug }, props: { cs, p: p!, next: { slug: nx.cs.slug, name: nx.p!.name } } };
+  });
+}
+
+const { cs, p, next } = Astro.props;
+const site = `https://${p.url}/`;
+---
+
+<Base title={`${p.name} — Hasan Emre Şenol`} description={cs.summary} path={`isler/${cs.slug}`}>
+  <Header current="isler" />
+  <main id="icerik" tabindex="-1">
+    <PageHead title={p.name} lead={cs.summary} id="vaka-baslik">
+      <a class="back" href={url('isler')} slot="eyebrow">{c.back}</a>
+      <div class="head-row" data-cascade-item>
+        <dl class="facts" aria-label={c.factsLabel}>
+          {
+            cs.facts.map((f) => (
+              <div class="fact">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="visit" href={site} target="_blank" rel="noopener" data-event="project_click" data-event-project={p.name} data-event-placement="case">
+          {c.visit}
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9 9 3M4 3h5v5"></path></svg>
+          <span class="sr-only"> (yeni sekmede açılır)</span>
+        </a>
+      </div>
+    </PageHead>
+
+    <!-- Sahne: solda metin bölümleri akar, sağda tarayıcı ve telefon sabit durur; sitenin tam sayfa görüntüsü
+         kaydırdıkça cihazların içinde aşağı kayar (case.ts). Hareket kapalıyken görüntüler en üstte durur. -->
+    <section class="stage wrap" aria-labelledby="vaka-baslik" data-case-stage>
+      <div class="text">
+        {
+          cs.sections.map((s) => (
+            <section class="block">
+              <span class="rule" data-line aria-hidden="true" />
+              <h2 class="block-t" data-reveal>
+                {s.t}
+              </h2>
+              {s.p.map((t) => (
+                <p data-reveal>{t}</p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+
+      <figure class="visual" aria-label={c.shotsLabel}>
+        <div class="pin">
+          <div class="browser">
+            <div class="bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="address">{p.url}</span>
+            </div>
+            <div class="screen">
+              {p.image && <Image src={p.image} widths={[720, 1080, 1440]} sizes="(min-width: 761px) 52vw, 92vw" alt={`${p.name} sitesinin masaüstü görünümü`} loading="eager" data-case-pan />}
+            </div>
+          </div>
+          {
+            p.mobileImage && (
+              <div class="phone">
+                <span class="island" aria-hidden="true" />
+                <div class="screen">
+                  <Image src={p.mobileImage} widths={[220, 440]} sizes="(min-width: 761px) 12vw, 30vw" alt={`${p.name} sitesinin telefon görünümü`} loading="eager" data-case-pan />
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </figure>
+    </section>
+
+    <nav class="next wrap" aria-label={c.next}>
+      <span class="rule" data-line aria-hidden="true"></span>
+      <a class="next-link" href={url(`isler/${next.slug}`)}>
+        <span class="next-k">{c.next}</span>
+        <span class="next-name nm">
+          {next.name}
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 14h19M16 7l7 7-7 7"></path></svg>
+        </span>
+      </a>
+    </nav>
+
+    <Contact />
+  </main>
+</Base>
+
+<script>
+  import { initCase } from '../../scripts/case';
+  initCase();
+</script>
+
+<style>
+  .back {
+    color: var(--mut);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .back::before {
+    content: '← ';
+  }
+  .back:hover {
+    color: var(--acc);
+  }
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    margin-top: 16px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    margin: 0;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  dt {
+    font-size: 13px;
+    color: var(--mut);
+  }
+  dd {
+    margin: 0;
+  }
+  .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .visit svg {
+    transition: translate 0.4s var(--ease-out);
+  }
+  .visit:hover svg {
+    translate: 2px -2px;
+  }
+
+  /* ---------- Sahne ---------- */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    padding-block: 32px 128px;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 30svh;
+    padding-block: 10svh 30svh;
+  }
+  .block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 28px;
+    max-width: 52ch;
+    font-size: 19px;
+  }
+  .rule {
+    position: absolute;
+  }
+  .block-t {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(28px, 2.4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .visual {
+    margin: 0;
+  }
+  .pin {
+    position: sticky;
+    top: max(100px, calc(50svh - 28vw));
+    padding-bottom: 8%;
+  }
+
+  /* Tarayıcı penceresi */
+  .browser {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.35);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 34px;
+    padding: 0 14px;
+    background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+  .address {
+    flex: 1;
+    max-width: 320px;
+    margin-inline: auto;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: var(--bg);
+    font-size: 12px;
+    color: var(--mut);
+    text-align: center;
+  }
+  .screen {
+    position: relative;
+    overflow: hidden;
+  }
+  .browser .screen {
+    aspect-ratio: 16 / 10;
+  }
+  .screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    will-change: transform;
+  }
+
+  /* Telefon: tarayıcının sağ alt köşesine biner */
+  .phone {
+    position: absolute;
+    right: -3%;
+    bottom: 0;
+    width: 24%;
+    padding: 7px;
+    border-radius: 26px;
+    background: #111;
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+  }
+  .phone .screen {
+    aspect-ratio: 9 / 19.5;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .island {
+    position: absolute;
+    z-index: 1;
+    top: 13px;
+    left: 50%;
+    width: 30%;
+    height: 9px;
+    margin-left: -15%;
+    border-radius: 9px;
+    background: #111;
+  }
+
+  /* ---------- Sıradaki iş ---------- */
+  .next {
+    position: relative;
+    padding-block: 40px 120px;
+  }
+  .next-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .next-k {
+    font-size: 15px;
+    color: var(--mut);
+  }
+  .next-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--f-display);
+    font-size: clamp(40px, 6vw, 112px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .next-name svg {
+    width: 0.45em;
+    height: 0.45em;
+    transition: translate 0.5s var(--ease-out);
+  }
+  .next-link:hover .next-name,
+  .next-link:focus-visible .next-name {
+    color: var(--acc);
+  }
+  .next-link:hover svg {
+    translate: 8px 0;
+  }
+
+  @media (max-width: 760px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding-bottom: 80px;
+    }
+    .visual {
+      order: -1;
+    }
+    .pin {
+      position: relative;
+      top: auto;
+      padding-bottom: 14%;
+    }
+    .phone {
+      right: 2%;
+      width: 24%;
+      border-radius: 20px;
+      padding: 5px;
+    }
+    .phone .screen {
+      border-radius: 16px;
+    }
+    .text {
+      gap: 40px;
+      padding-block: 0;
+    }
+    .block {
+      font-size: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .next-link:hover svg,
+    .visit:hover svg {
+      translate: none;
+    }
+  }
+</style>

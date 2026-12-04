@@ -11,24 +11,29 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
   <h2 id="isler-baslik" class="sr-only">Çalıştığım işler</h2>
   <div class="works-grid wrap">
     <div class="list-wrap">
+      <span class="rule sel-line sel-top" data-line aria-hidden="true"></span>
+      <span class="rule sel-line sel-bottom" data-line aria-hidden="true"></span>
       <ol class="list" data-list>
         {
-          projects.map((p, i) => (
+          projects.map((p, i) => {
+            // Adresi doğrulanmamış işler bağlantı olmaz; satır yine listede ve önizlemede yer alır
+            const Row = p.href ? 'a' : 'div';
+            const linkAttrs = p.href
+              ? {
+                  href: url(p.href),
+                  ...(p.external ? { target: '_blank', rel: 'noopener' } : {}),
+                  'data-event': 'project_click',
+                  'data-event-project': p.slug,
+                }
+              : {};
+            return (
             <li class:list={['row', { 'is-active': i === 0, 'is-near': i === 1 }]} data-row={i} data-url={p.url}>
-              <a
-                class="row-link hover-row"
-                href={url(p.href)}
-                {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}
-                data-event="project_click"
-                data-event-project={p.slug}
-              >
-                <span class="year">{p.year}</span>
+              <Row class:list={['row-link', { 'hover-row': p.href }]} {...linkAttrs}>
                 <span class="info">
                   <span class="nm name">{p.name}</span>
                   <span class="meta">
                     {p.role} · {p.tag}
                   </span>
-                  {p.line && <span class="desc">{p.line}</span>}
                   <span class="thumb" aria-hidden="true">
                     <span class="thumb-bar">
                       <span class="dots">
@@ -46,9 +51,10 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
                   </span>
                 </span>
                 {p.external && <span class="sr-only">(yeni sekmede açılır)</span>}
-              </a>
+              </Row>
             </li>
-          ))
+            );
+          })
         }
       </ol>
     </div>
@@ -90,12 +96,13 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
                     p.image ? (
                       <Image
                         src={p.image}
-                        widths={[440, 880]}
+                        widths={[440, 880, 1320]}
                         sizes="(min-width: 761px) 40vw, 1px"
                         alt=""
                         loading={i === 0 ? 'eager' : 'lazy'}
                         class:list={['shot-layer', { 'is-on': i === 0 }]}
                         data-layer={i}
+                        data-pan
                       />
                     ) : (
                       <span class:list={['shot-layer shot-empty', { 'is-on': i === 0 }]} data-layer={i}>
@@ -127,6 +134,7 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
                       loading="lazy"
                       class:list={['phone-layer pan', { 'is-on': i === 0 }]}
                       data-layer={i}
+                      data-pan
                     />
                   ) : (
                     <span class:list={['phone-layer phone-empty', { 'is-on': i === 0 }]} data-layer={i}>
@@ -144,22 +152,43 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
   </div>
 </section>
 
-<section class="others wrap" aria-labelledby="diger-markalar">
-  <div data-reveal>
-    <h3 id="diger-markalar" class="eyebrow others-title">Diğer markalar</h3>
-    <dl>
-      {
-        otherBrands.map((o) => (
-          <div class="other-row">
-            <span class="rule" data-line aria-hidden="true" />
-            <dt>{o.group}</dt>
-            <dd>{o.names}</dd>
-          </div>
-        ))
-      }
-    </dl>
+<!-- Diğer işler: bütün markalar tek bir şeritte, üstünde ve altında kesik çizgi, aralarında dikiş ayraç.
+     Hareket açıkken şerit eğik durur ve kaydırmaya bağlı sağdan girip soldan çıkar (motion.ts, initRibbon).
+     Hareket kapalıyken ya da JS yokken şerit düz durur ve markalar satırlara sarılır. -->
+<section class="others" aria-labelledby="diger-isler">
+  <div class="ribbon-stage" data-ribbon-stage>
+    <!-- Başlık, şerit ve "Tüm işler" aynı eğik düzlemde (rig) durur -->
+    <div class="rig">
+    <h3 id="diger-isler" class="eyebrow others-title" data-reveal>Diğer işler</h3>
+    <div class="ribbon" data-ribbon>
+      <ul class="brands" data-ribbon-track>
+        {
+          otherBrands
+            .flatMap((o) => o.brands)
+            .map((b) => (
+              <li>
+                {b.href ? (
+                  <a class="brand" href={b.href} target="_blank" rel="noopener" data-event="project_click" data-event-project={b.name}>
+                    {b.name}
+                  </a>
+                ) : (
+                  <span class="brand">{b.name}</span>
+                )}
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+    <p class="all-link" data-reveal>
+      <a class="all-btn" href={url('isler')}>
+        <span>Tüm işler</span>
+        <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M0 6h18M13 1l5 5-5 5"></path>
+        </svg>
+      </a>
+    </p>
+    </div>
   </div>
-  <p class="all-link" data-reveal><a class="text-link" href={url('isler')}>Tüm işler</a></p>
 </section>
 
 <style>
@@ -167,6 +196,22 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
   .works {
     position: relative;
     padding-block: 64px 24px;
+    /* Ortam ışığı rengi seçili işten gelir (works.ts); yoksa vurgu rengi */
+    --amb: var(--acc);
+    transition: --amb 1.2s ease;
+    /* Zemin: koyu–açık–koyu dikey gradyan, seçili işin rengine hafifçe boyanır.
+       Bölüme girerken belirir (--tone 0–1, motion.ts kaydırmaya bağlı yazar); --tone 0 iken düz zemin. */
+    --w-edge: color-mix(in srgb, var(--amb) var(--bg-tint), var(--bg-deep));
+    --w-mid: color-mix(in srgb, var(--amb) calc(var(--bg-tint) / 2), var(--bg-lift));
+    --w-k: calc(var(--tone, 0) * 100%);
+    background-color: var(--bg);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--w-edge) var(--w-k), var(--bg)),
+      color-mix(in srgb, var(--w-mid) var(--w-k), var(--bg)) 50%,
+      color-mix(in srgb, var(--w-edge) var(--w-k), var(--bg))
+    );
+    overflow-x: clip;
   }
   .works-grid {
     display: grid;
@@ -180,10 +225,7 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     padding: 0;
   }
   .row-link {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
+    display: block;
     padding-block: 24px;
     text-decoration: none;
     color: var(--ink);
@@ -191,9 +233,22 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
   .row.is-active .nm {
     color: var(--acc);
   }
-  .year {
-    font-size: 14px;
-    color: var(--mut);
+  /* Seçili satırın üstünde ve altında çizgi (sabitlenen modda çizgiler ortada sabit durur, aşağıda) */
+  @media (min-width: 761px) {
+    .row {
+      border-block: 1px solid transparent;
+      transition: border-color 0.4s;
+    }
+    .row.is-active {
+      border-color: var(--sel-line);
+      border-style: dashed;
+    }
+  }
+  .works {
+    --sel-line: color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  .sel-line {
+    display: none;
   }
   .info {
     display: flex;
@@ -210,9 +265,6 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     font-size: 15px;
     color: var(--mut);
   }
-  .desc {
-    max-width: 52ch;
-  }
   .thumb {
     display: none;
   }
@@ -228,7 +280,8 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
 
   /* ---------- Sabitlenen mod: masaüstü + hareket açık (JS "is-pinned" ekler) ---------- */
   .works.is-pinned {
-    height: var(--screen);
+    /* Ekranın tamamı: 1080 px sınırı olan --screen burada altta sonraki bölümü gösteriyordu */
+    height: 100svh;
     padding: 0;
     overflow: clip;
   }
@@ -237,14 +290,30 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     align-items: center;
   }
   .is-pinned .list-wrap {
+    --row-h: 132px;
     position: relative;
     height: 100%;
     overflow: clip;
     -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
     mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
   }
+  /* Seçim çerçevesi: iki çizgi ortada sabit, satırlar aralarından kayar; seçili satır her zaman çizgilerin arasında */
+  .is-pinned .row {
+    border: 0;
+  }
+  .is-pinned .sel-line {
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+    --stitch-c: var(--sel-line);
+  }
+  .is-pinned .sel-top {
+    top: calc(50% - var(--row-h) / 2);
+  }
+  .is-pinned .sel-bottom {
+    top: calc(50% + var(--row-h) / 2);
+  }
   .is-pinned .list {
-    --row-h: 168px;
     position: absolute;
     left: 0;
     right: 0;
@@ -262,12 +331,50 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
   .is-pinned .row.is-near {
     opacity: 0.32;
   }
+  /* Seçili satır mockup'larla birlikte öne çıkar: --eng (0–1) giriş ve çıkış zaman çizelgelerinde
+     cihazlarla aynı kaydırmaya bağlı yazılır (motion.ts). 0'da diğerleri gibi solda ve soluk, 1'de sağda ve net. */
   .is-pinned .row.is-active {
-    opacity: 1;
+    opacity: calc(0.16 + 0.84 * var(--eng, 1));
   }
   .is-pinned .row-link {
     width: 100%;
     padding: 0;
+  }
+  /* Seçili işin adı ve etiketi sağa, mockup'ın yanına kayar; hangi işe bakıldığı göz hizasında kalır.
+     Her satır kendi genişliğini kap olarak verir (100cqw); ad ve etiket ayrı ayrı sağ kenara hizalanır. */
+  .is-pinned .row {
+    container-type: inline-size;
+  }
+  .is-pinned .info {
+    align-items: flex-start;
+  }
+  .is-pinned .name,
+  .is-pinned .meta {
+    width: fit-content;
+    max-width: 100%;
+    transition:
+      translate 0.9s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      color 0.3s;
+  }
+  /* Seçili satır zaten sağa yaslı: hover'daki 6 px kayma burada olmasın, yalnızca renk değişsin */
+  .is-pinned .row.is-active .hover-row:hover .nm,
+  .is-pinned .row.is-active .hover-row:focus-visible .nm {
+    transform: none;
+  }
+  .is-pinned .row.is-active .name,
+  .is-pinned .row.is-active .meta {
+    translate: calc((100cqw - 100%) * var(--eng, 1)) 0;
+    text-align: right;
+  }
+  /* Giriş ve çıkışta hareket doğrudan kaydırmayı izler; geçiş süreleri yalnızca işler arası geçişte (is-engaged) */
+  .is-pinned:not(.is-engaged) .row,
+  .is-pinned:not(.is-engaged) .name,
+  .is-pinned:not(.is-engaged) .meta {
+    transition: color 0.3s;
+  }
+  .is-engaged .row.is-active .meta {
+    transition-delay: 0.06s;
   }
   .is-pinned .row.is-active .nm {
     color: inherit;
@@ -276,7 +383,24 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     color: var(--acc);
   }
   .is-pinned .preview {
-    position: static;
+    /* Yapışkan moddaki top ofseti burada kaydırma olur ve grubu aşağı iter */
+    position: relative;
+    top: auto;
+  }
+
+  /* ---------- Derinlik: ortam ışığı ---------- */
+  /* Mockup'ların arkasında seçili işin renginde yumuşak hale. Sabitlenen modda bölüme girişle birlikte belirir. */
+  .preview {
+    isolation: isolate;
+  }
+  .preview::before {
+    content: '';
+    position: absolute;
+    inset: -30% -20%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--amb) var(--amb-k), transparent), transparent);
+    opacity: var(--tone, 1);
   }
 
   /* ---------- Cihazlar ---------- */
@@ -284,9 +408,12 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     position: relative;
     padding-right: 12%;
   }
+  /* Paralaks: fare (--px, --py: -1…1) ve kaydırma (--sp: 0–1) ile telefon dizüstünden daha çok hareket eder.
+     CSS translate, GSAP'ın giriş/çıkışta kullandığı transform'dan bağımsızdır. Değerleri motion.ts yazar. */
   .laptop {
     container: lap / inline-size;
     width: 100%;
+    translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 4px - var(--sp, 0) * 10px);
   }
   .lid {
     position: relative;
@@ -437,6 +564,19 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     border-radius: 0.3cqi 0.3cqi 2.6cqi 2.6cqi;
     box-shadow: var(--shadow);
   }
+  /* Zemin gölgesi: dizüstü masaya oturuyormuş gibi yayvan, yumuşak gölge */
+  .base::after {
+    content: '';
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 40%;
+    height: 7cqi;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / var(--shadow-k)), transparent);
+    pointer-events: none;
+  }
   .notch {
     position: absolute;
     top: 0;
@@ -454,6 +594,7 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     width: 23%;
     container: ph / inline-size;
     z-index: 2;
+    translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 10px - var(--sp, 0) * 34px);
   }
   .phone-body {
     position: relative;
@@ -461,9 +602,24 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     background: var(--lid);
     border-radius: 15cqi;
     padding: 3.6cqi;
+    /* Katmanlı gölge: ışık sağ üstten; telefon dizüstünün önünde durur, gölgesi sol alta, dizüstünün üzerine düşer */
     box-shadow:
       inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 30px 60px -20px rgba(0, 0, 0, 0.45);
+      -8px 12px 20px -8px rgb(0 0 0 / calc(var(--shadow-k) * 1.8)),
+      -34px 46px 70px -26px rgb(0 0 0 / calc(var(--shadow-k) * 2));
+  }
+  /* Telefonun zemin gölgesi */
+  .phone::after {
+    content: '';
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: -6cqi;
+    height: 14cqi;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / calc(var(--shadow-k) * 1.4)), transparent);
+    pointer-events: none;
   }
   .btn-l,
   .btn-r {
@@ -525,6 +681,14 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
       animation: pan 18s 1s ease-in-out infinite alternate;
     }
   }
+  /* Sabitlenen modda tasarım, kaydırmaya bağlı olarak mockup içinde yukarıdan aşağı kayar.
+     --pan (0–1) her katmana works.ts'ten yazılır; object-position yüzdesi uzun görselin taşan kısmını kaydırır. */
+  .is-pinned .shot :global(.shot-layer),
+  .is-pinned .phone-screen :global(.phone-layer) {
+    object-position: 50% calc(var(--pan, 0) * 100%);
+    animation: none;
+  }
+
   @keyframes pan {
     from {
       object-position: 50% 0;
@@ -540,33 +704,143 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     color: var(--mut);
   }
 
-  /* ---------- Diğer markalar ---------- */
+  /* ---------- Diğer işler: tek şerit ---------- */
   .others {
+    --tilt: 10deg; /* şeridin eğimi */
+    --stitch: color-mix(in srgb, var(--ink) 35%, transparent);
     padding-block: 24px 140px;
+    overflow-x: clip;
   }
   .others-title {
     margin: 0 0 20px;
   }
-  dl {
-    margin: 0;
+  /* Düz hal (hareket kapalı / JS yok): kenar boşluklu, markalar satırlara sarılır */
+  .ribbon-stage {
+    padding-inline: var(--gx);
   }
-  .other-row {
+  .rig .all-link {
+    margin-top: 32px;
+  }
+  .ribbon {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: 24px;
-    padding: 16px 0;
+    padding-block: 22px;
+    /* Üstte ve altta kesik çizgi: sitedeki dikiş ölçüsü (7 px dikiş, 5 px boşluk) */
+    background:
+      repeating-linear-gradient(90deg, var(--stitch) 0 7px, transparent 7px 12px) top / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--stitch) 0 7px, transparent 7px 12px) bottom / 100% 1.5px no-repeat;
   }
-  dt {
-    color: var(--mut);
-    font-size: 15px;
-  }
-  dd {
+  .brands {
+    list-style: none;
     margin: 0;
-    max-width: 80ch;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 10px;
+    font-family: var(--f-display);
+    font-size: clamp(26px, 2.6vw, 48px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
+  .brands li {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  /* Ayraç: kısa dikey dikiş */
+  .brands li + li::before {
+    content: '';
+    width: 1.5px;
+    height: 0.8em;
+    margin-inline: 0.6em;
+    background: repeating-linear-gradient(180deg, var(--faint) 0 5px, transparent 5px 9px);
+  }
+  a.brand {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  a.brand:hover,
+  a.brand:focus-visible {
+    color: var(--acc);
+  }
+  span.brand {
+    color: var(--mut);
+  }
+
+  /* Hareketli hal: şerit sahnenin ortasında eğik durur, tek satırdır; sahne eğimin kapladığı yüksekliği ayırır */
+  /* Bölüm İşler'in hemen ardından başlar (üst boşluk yok); başlık ve düğme şeridin üstüne/altına payını ayırır */
+  :global(html.motion) .others {
+    padding-block: 0;
+  }
+  /* Sabitlenen İşler'in alt kısmı (seçim kalkınca boşalan alan) şeride ayrılır: bölüm yukarı çekilir, şeridin ortası
+     İşler'in alt kenarından ekranın %15'i yukarıda kalır. Böylece şerit, cihazlar çıkarken aynı ekranda girer. */
+  @media (min-width: 761px) {
+    :global(html.motion) .others {
+      position: relative;
+      margin-top: calc(-0.5 * (100vw * tan(var(--tilt)) + 300px) - 15svh);
+    }
+  }
+  :global(html.motion) .ribbon-stage {
+    position: relative;
+    height: calc(100vw * tan(var(--tilt)) + 300px);
+    padding-inline: 0;
+    overflow: clip;
+  }
+  :global(html.motion) .rig {
+    --rig-w: calc(100vw / cos(var(--tilt)) + 240px);
+    /* Eğik düzlemde ekranın sol/sağ kenarı: rig ortadan döndüğü için kenar boşluğu buradan hesaplanır */
+    --edge: calc((var(--rig-w) - 100vw) / 2 + var(--gx));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--rig-w);
+    translate: -50% -50%;
+    rotate: var(--tilt);
+  }
+  :global(html.motion) .rig .others-title {
+    position: absolute;
+    bottom: calc(100% + 18px);
+    left: var(--edge);
+    margin: 0;
+  }
+  :global(html.motion) .rig .all-link {
+    position: absolute;
+    top: calc(100% + 22px);
+    right: var(--edge);
+    margin: 0;
+  }
+  :global(html.motion) .brands {
+    flex-wrap: nowrap;
+    width: max-content;
+    will-change: transform;
+  }
+
   .all-link {
     margin-top: 48px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .all-btn svg {
+    width: 20px;
+    height: 12px;
+    transition: translate 0.45s var(--ease-out);
+  }
+  .all-btn:hover,
+  .all-btn:focus-visible {
+    color: var(--acc);
+  }
+  .all-btn:hover svg,
+  .all-btn:focus-visible svg {
+    translate: 6px 0;
   }
 
   /* ---------- Telefon ---------- */
@@ -622,10 +896,6 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
       background: var(--pv-bg);
       color: var(--mut);
       font-size: 14px;
-    }
-    .other-row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
     }
   }
 </style>

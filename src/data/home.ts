@@ -2,14 +2,30 @@
 // Köşeli parantezli değerler henüz doğrulanmamış bilgilerdir; yayından önce doldurulacak.
 import type { ImageMetadata } from 'astro';
 
-import atlasedu from '../assets/work/atlasedu.webp';
-import kalafilm from '../assets/work/kalafilm.webp';
-import kinkin from '../assets/work/kinkin.webp';
-import canakkale from '../assets/work/1915canakkale.webp';
-import tiktak from '../assets/work/tiktak.webp';
-import firatpen from '../assets/work/firatpen.webp';
-import sbarro from '../assets/work/sbarro.webp';
-import arbys from '../assets/work/arbys.webp';
+// "-uzun" ve "-mobil": sayfanın tamamı; mockup içinde kaydırmayla aşağı kayar (Works.astro, motion.ts)
+import atlasedu from '../assets/work/atlasedu-uzun.webp';
+import atlaseduMobil from '../assets/work/atlasedu-mobil.webp';
+import kalafilm from '../assets/work/kalafilm-uzun.webp';
+import kalafilmMobil from '../assets/work/kalafilm-mobil.webp';
+// Aşağıdakiler canlı sitelerden çekildi (4 Aralık 2026): masaüstü 1440 px, mobil 390 px @2x
+import kinkin from '../assets/work/kinkin-uzun.webp';
+import kinkinMobil from '../assets/work/kinkin-mobil.webp';
+import o3medya from '../assets/work/o3medya-uzun.webp';
+import o3medyaMobil from '../assets/work/o3medya-mobil.webp';
+import tiktak from '../assets/work/tiktak-uzun.webp';
+import tiktakMobil from '../assets/work/tiktak-mobil.webp';
+import nuh from '../assets/work/nuh-uzun.webp';
+import nuhMobil from '../assets/work/nuh-mobil.webp';
+import nobel from '../assets/work/nobel-uzun.webp';
+import nobelMobil from '../assets/work/nobel-mobil.webp';
+import popeyes from '../assets/work/popeyes-uzun.webp';
+import popeyesMobil from '../assets/work/popeyes-mobil.webp';
+import sbarro from '../assets/work/sbarro-uzun.webp';
+import sbarroMobil from '../assets/work/sbarro-mobil.webp';
+import arbys from '../assets/work/arbys-uzun.webp';
+import arbysMobil from '../assets/work/arbys-mobil.webp';
+import rightpage from '../assets/work/rightpage-uzun.webp';
+import rightpageMobil from '../assets/work/rightpage-mobil.webp';
 import atolyeDikis from '../assets/atolye/atolye-dikis.jpg';
 import portreIgne from '../assets/atolye/portre-igne.jpg';
 
@@ -37,67 +53,80 @@ export interface Project {
   slug: string;
   name: string;
   url: string; // adres çubuğunda görünen alan adı
-  href: string; // satıra tıklanınca gidilen yer
+  href?: string; // satıra tıklanınca gidilen yer; yoksa satır bağlantı olmaz
   external?: boolean;
-  year: string;
   role: string;
-  tag: string; // "Serbest", "Woohoo Digital ile"
-  line?: string;
+  tag: string; // "Serbest", "Woohoo Digital ile", "Domainhizmetleri ile"
   image?: ImageMetadata;
-  mobileImage?: ImageMetadata; // telefon mockup'ı için (henüz yok)
+  mobileImage?: ImageMetadata; // telefon mockup'ı için
 }
 
+// Sıra Emre'nin belirlediği gibi. href'i olmayan satırlar bağlantı olmaz.
 export const projects: Project[] = [
-  {
-    slug: 'atlasedu',
-    name: 'atlasedu.com',
-    url: 'atlasedu.com',
-    href: 'isler/atlasedu',
-    year: '2010 / 2026',
-    role: 'UI/UX tasarım, frontend',
-    tag: 'Serbest · Devam ediyor',
-    line: "2010'da frontend'ini kurduğum platformu 16 yıl sonra baştan tasarlıyorum.",
-    image: atlasedu,
-  },
-  {
-    slug: 'kala-film',
-    name: 'Kala Film',
-    url: 'kalafilm.com',
-    href: 'isler/kala-film',
-    year: '[yıl]',
-    role: 'Tasarım, frontend, yönetim paneli',
-    tag: 'Serbest',
-    line: 'Bir yapım şirketinin işlerini öne çıkaran, kendi panelinden güncellenen site.',
-    image: kalafilm,
-  },
-  {
-    slug: 'kinkin-film',
-    name: 'Kinkin Film',
-    url: 'kinkin.ist',
-    href: 'isler/kinkin-film',
-    year: '[yıl]',
-    role: 'Tasarım, frontend, yönetim paneli',
-    tag: 'Serbest',
-    line: 'Bir yapım şirketi için tasarım, kod ve yönetim paneli.',
-    image: kinkin,
-  },
+  { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', url: 'atlasedu.com', href: 'isler/atlasedu', role: 'UI/UX tasarım, Front-End', tag: 'Serbest · Devam ediyor', image: atlasedu, mobileImage: atlaseduMobil },
+  { slug: 'kinkin-film', name: 'KIN KIN Film', url: 'kinkin.ist', href: 'isler/kinkin-film', role: 'Front-End, Yönetim Paneli', tag: 'Serbest', image: kinkin, mobileImage: kinkinMobil },
+  { slug: 'kala-film', name: 'Kala Film', url: 'kalafilm.com', href: 'isler/kala-film', role: 'Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: kalafilm, mobileImage: kalafilmMobil },
+  { slug: 'o3-medya', name: 'O3 Medya', url: 'o3medya.com', href: 'https://o3medya.com/', external: true, role: 'Tasarım, Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: o3medya, mobileImage: o3medyaMobil },
   // Woohoo Digital dönemi. Canlı sitelerin hâlâ Emre'nin sürümü olup olmadığı kontrol edilecek.
-  { slug: 'tiklagelsin', name: 'TıklaGelsin.com', url: 'tiklagelsin.com', href: 'https://www.tiklagelsin.com', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile' },
-  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'https://www.popeyes.com.tr', external: true, year: '', role: 'Frontend; React Native uygulama prototipi', tag: 'Woohoo Digital ile' },
-  { slug: '1915-canakkale', name: '1915 Çanakkale Köprüsü', url: '1915canakkale.com', href: 'https://1915canakkale.com', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile', image: canakkale },
-  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'https://tiktakkirala.com', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile', image: tiktak },
-  { slug: 'firatpen', name: 'Fıratpen', url: 'firatpen.com.tr', href: 'https://firatpen.com.tr', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile', image: firatpen },
-  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'https://sbarro.com.tr', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile', image: sbarro },
-  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'https://arbys.com.tr', external: true, year: '', role: 'Frontend', tag: 'Woohoo Digital ile', image: arbys },
+  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'https://tiktakkirala.com', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: tiktak, mobileImage: tiktakMobil },
+  { slug: 'nuhun-ankara-makarnasi', name: "Nuh'un Ankara Makarnası", url: 'nuh.com.tr', href: 'https://www.nuh.com.tr/', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: nuh, mobileImage: nuhMobil },
+  { slug: 'nobel', name: 'Nobel', url: 'nobel.com.tr', href: 'https://www.nobel.com.tr/', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: nobel, mobileImage: nobelMobil },
+  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'https://www.popeyes.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
+  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'https://sbarro.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
+  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'https://arbys.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
+  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'https://rightpage.com.tr/', external: true, role: 'Front-End', tag: 'Serbest', image: rightpage, mobileImage: rightpageMobil },
 ];
 
-export const otherBrands = [
-  { group: 'Yemek ve restoran', names: "Usta Dönerci, Usta Pideci, O'Dürüm" },
-  { group: 'Otomotiv ve mobilite', names: 'Hedef Filo, Tanoto 2. El, Tanoto İhale' },
-  { group: 'Sanayi ve gıda', names: "Fırat, Nuh'un Ankara Makarnası" },
-  { group: 'Kurumsal', names: 'Maslak Sigorta, Nobel İlaç, DGR Tasarım, Siltab, Right Page, Airays, Yorjinal' },
-  { group: 'Film ve medya', names: 'Public Film, O3 Medya, Filminn, 3Two1 Production' },
-  { group: 'Eğitim', names: 'Atlas Yelken Kulübü' },
+// Diğer işler: her marka ayrı; href yalnızca adresi doğrulanmış olanlarda (yoksa düz metin)
+export interface OtherBrand {
+  name: string;
+  href?: string;
+}
+export const otherBrands: { group: string; brands: OtherBrand[] }[] = [
+  {
+    group: 'Yemek ve restoran',
+    brands: [
+      { name: 'TıklaGelsin.com' },
+      { name: 'Usta Dönerci', href: 'https://www.ustadonerci.com/' },
+      { name: 'Usta Pideci', href: 'https://www.ustapideci.com.tr/' },
+      { name: "O'Dürüm", href: 'https://www.odurum.com/' },
+    ],
+  },
+  {
+    group: 'Otomotiv ve mobilite',
+    brands: [
+      { name: 'Hedef Filo' },
+      { name: 'Tanoto 2. El', href: 'https://www.tanoto2.com.tr/' },
+      { name: 'Tanoto İhale', href: 'https://www.tanotoihale.com.tr/' },
+    ],
+  },
+  {
+    group: 'Sanayi ve gıda',
+    brands: [
+      { name: 'Fırat', href: 'https://www.firat.com/' },
+      { name: 'Fıratpen', href: 'https://www.firatpen.com.tr/' },
+    ],
+  },
+  {
+    group: 'Kurumsal',
+    brands: [
+      { name: '1915 Çanakkale Köprüsü', href: 'https://www.1915canakkale.com/' },
+      { name: 'Maslak Sigorta', href: 'https://maslaksigorta.com.tr/' },
+      { name: 'DGR Tasarım', href: 'https://dgrtasarim.com/' },
+      { name: 'Siltab', href: 'https://siltab.com.tr/' },
+      { name: 'Airays', href: 'https://www.airays.com/' },
+      { name: 'Yorjinal', href: 'https://www.yorjinal.com/' },
+    ],
+  },
+  {
+    group: 'Film ve medya',
+    brands: [
+      { name: 'Public Film', href: 'https://publicfilm.com.tr/' },
+      { name: 'Filminn', href: 'https://www.filminn.tr/' },
+      { name: '3Two1 Production', href: 'https://3two1.pro/' },
+    ],
+  },
+  { group: 'Eğitim', brands: [{ name: 'Atlas Yelken Kulübü', href: 'https://atlasyelken.com/' }] },
 ];
 
 export const corporate = {
@@ -133,7 +162,7 @@ export const corporate = {
 };
 
 export const process = {
-  motto: 'Görünen her pikselle, görünmeyen her satırla ilgilenirim.',
+  motto: 'Görünen her pikseli de görünmeyen her satırı da bir zanaatkâr özeniyle işlerim.',
   title: 'Nasıl çalışırım',
   steps: [
     { t: 'Dinlerim', d: 'Önce ne istediğinizi dinler, kısa çözüm önerileri sunarım.' },
@@ -149,15 +178,18 @@ export const process = {
   ],
 };
 
+// Kapsam cetveli: her hizmet, cetveldeki bölümlerden hangilerini kapsadığını gösterir.
+// span: [ilk, son] bölüm sırası (0'dan başlar, ikisi de dahil).
 export const services = {
   title: 'Neler yapıyorum',
+  scaleLabel: 'Kapsam',
+  scale: ['Tasarım', 'Frontend', 'Yönetim paneli', 'Ekip ve süreç'],
   items: [
-    { t: 'Frontend geliştirme', d: 'Hazır tasarımı her ekranda piksel hassasiyetinde, hızlı ve erişilebilir koda dökerim.', k: 'Tasarımı hazır markalar ve ekipler' },
-    { t: 'Tasarımla başlayan projeler', d: "Arayüz tasarımından başlayıp frontend'e kadar götürürüm; yapay zeka destekli bir akışla tasarım sürecini kısaltırım.", k: 'Sitesini yenilemek isteyen markalar' },
-    { t: 'Teknik danışmanlık', d: 'Mimari kararlar, ekip süreçleri ve kod kalitesi konusunda destek veririm.', k: 'Büyüyen yazılım ekipleri ve kurumsal projeler' },
-    { t: 'Uçtan uca proje', d: 'Tasarım, kod ve yönetim paneli bir arada; projenin kapsamına ve teknolojisine göre seçerek alırım.', k: 'Tek elden çözüm arayan markalar' },
-    { t: 'Ajanslara frontend desteği', d: 'Takvimim uygunsa ajans projelerinde yalnızca frontend tarafını üstlenirim.', k: 'Tasarım ajansları' },
-  ],
+    { t: 'Frontend geliştirme', span: [1, 1], d: 'Hazır tasarımı her ekranda piksel hassasiyetinde, hızlı ve erişilebilir koda dökerim.', k: 'Tasarımı hazır markalar, ajanslar ve ekipler' },
+    { t: 'Tasarımla başlayan projeler', span: [0, 1], d: "Arayüz tasarımından başlayıp frontend'e kadar götürürüm; yapay zeka destekli bir akışla tasarım sürecini kısaltırım.", k: 'Sitesini yenilemek isteyen markalar' },
+    { t: 'Teknik danışmanlık', span: [3, 3], d: 'Mimari kararlar, ekip süreçleri ve kod kalitesi konusunda destek veririm.', k: 'Büyüyen yazılım ekipleri ve kurumsal projeler' },
+    { t: 'Uçtan uca proje', span: [0, 2], d: 'Tasarım, kod ve yönetim paneli bir arada; projenin kapsamına ve teknolojisine göre seçerek alırım.', k: 'Tek elden çözüm arayan markalar' },
+  ] as { t: string; span: [number, number]; d: string; k: string }[],
 };
 
 export const atelier = {
@@ -182,4 +214,349 @@ export const about = {
 export const contactSection = {
   title: 'Bir projeniz mi var?',
   text: 'Kısaca anlatın; size kısa çözüm önerileriyle döneyim.',
+};
+
+// ---------- Hakkımda sayfası (/hakkimda) ----------
+// Kaynak: CV (cv-src/build.py, main dalı) ve canlı site metinleri. CV'deki yüzdeler kullanılmaz.
+export const aboutPage = {
+  seo: {
+    title: 'Hakkımda — Hasan Emre Şenol',
+    description:
+      "2007'den beri tasarımla kodun buluştuğu yerde çalışıyorum. Frontend, .NET, ekip liderliği ve yapay zeka destekli geliştirme.",
+  },
+  eyebrow: 'Hakkımda',
+  title: 'Tasarımla kodun buluştuğu yerde çalışıyorum.',
+  lead: "Ben Emre. 16 yılı aşkın süredir markalar, ajanslar ve yazılım ekipleri için web arayüzleri tasarlıyor ve kodluyorum. Bir işe bir sanat direktörü gibi bakarım, bir yazılımcı gibi işlerim.",
+  image: portreIgne,
+  imageAlt: 'Emre iğneye ip geçirirken',
+  facts: [
+    { n: '16+', t: 'yıl deneyim' },
+    { n: '50+', t: 'marka sitesi' },
+    { n: '20+', t: 'geliştiriciye mentorluk' },
+  ],
+  storyTitle: 'Yolculuk',
+  story: [
+    "2007'de BilgeAdam'da .NET ve C# eğitimiyle başladım. O dönemde yazmaya başladığım oyun satış scripti ilk büyük projem oldu; 2010'da çıkan ikinci sürümünü 50'den fazla satıcı kullandı.",
+    "Atlas Yurtdışı Eğitim'de atlasedu.com'un frontend mimarisini kurdum. Kendi yönetim panelimin ilk sürümünü burada yazdım; tek panelden 10'dan fazla eğitim sitesi yönetildi.",
+    "Woohoo Digital'de altı yıl boyunca 25'ten fazla marka sitesinin frontend'ini kodladım. TıklaGelsin, Popeyes, Sbarro, Tiktak ve 1915 Çanakkale Köprüsü bunlardan birkaçı. Ajans tasarımlarını her ekranda piksel hassasiyetinde arayüzlere dönüştürdüm.",
+    'Sonra ekip liderliğine geçtim. Gümrük, lojistik ve sağlık platformlarında ekipler yönettim. Code review, mentorluk ve sade iş akışlarıyla ekiplerin daha az hatayla, daha rahat çalışmasına odaklandım.',
+    "Nisan 2026'dan beri kendi şirketimle çalışıyorum. 2010'da frontend'ini kurduğum atlasedu.com'u bugün yapay zeka destekli bir akışla baştan tasarlayıp kodluyorum.",
+  ],
+  ai: 'Tasarım ve prototip kısmını Figma, Figma Make, Codex ve Claude Code ile hızlandırıyorum. Kararları, kod kalitesini ve son kontrolü ben veriyorum.',
+  timelineTitle: 'Deneyim',
+  timeline: [
+    {
+      years: '2026 –',
+      role: 'Design Engineer & Frontend Developer',
+      org: 'Kendi şirketim',
+      note: 'Serbest projeler; atlasedu.com yeniden tasarımı.',
+    },
+    {
+      years: '2025',
+      role: 'Software Development Team Lead & Frontend Developer',
+      org: 'Klinik365',
+      note: "Hasta–doktor iletişim platformunu Angular 8'den Angular 19'a sıfırdan yeniden yazdık.",
+    },
+    {
+      years: '2023 – 2025',
+      role: 'Senior Software Developer Team Lead',
+      org: 'BDH',
+      note: 'Lojistik ve cihaz takip platformlarında 8 kişiye kadar büyüyen ekibe liderlik ettim.',
+    },
+    {
+      years: '2020 – 2022',
+      role: 'Software Team Leader / Senior Frontend Developer',
+      org: 'DScience',
+      note: 'Gümrük platformunda frontend geliştirici olarak başladım, ilk yıl içinde ekip liderliğine geçtim.',
+    },
+    {
+      years: '2014 – 2020',
+      role: 'Frontend Developer',
+      org: 'Woohoo Digital',
+      note: "25'ten fazla marka sitesinin frontend'ini kodladım.",
+    },
+    {
+      years: '2010 – 2014',
+      role: 'Software Developer',
+      org: 'Atlas Yurtdışı Eğitim',
+      note: 'atlasedu.com frontend mimarisi ve çoklu site yönetim paneli.',
+    },
+    {
+      years: '2007',
+      role: 'Yazılım Uzmanlığı Programı',
+      org: 'BilgeAdam',
+      note: '.NET / C# ve web teknolojileri.',
+    },
+  ],
+  toolsTitle: 'Araçlar',
+  tools: [
+    { group: 'Arayüz', items: ['TypeScript', 'JavaScript', 'Angular', 'React', 'HTML', 'CSS / SCSS', 'Tailwind', 'Bootstrap'] },
+    { group: 'Yapay zeka ile üretim', items: ['Figma Make', 'Codex', 'Claude Code', 'Antigravity'] },
+    { group: 'Altyapı', items: ['C#', 'ASP.NET', '.NET Core', 'REST API', 'MSSQL', 'PostgreSQL'] },
+    { group: 'Tasarım', items: ['Figma', 'Photoshop', 'Canva'] },
+    { group: 'Ekip ve süreç', items: ['Code review', 'Mentorluk', 'Agile / Scrum', 'Jira', 'Git'] },
+  ],
+  craftTitle: 'Kodun dışında',
+  craft: [
+    'Kod yazmadığım zamanlarda deri işliyorum. Kesiyor, deliyor, her dikişi elle atıyorum. Levgaard, bu el dikişi çalışmalarımın adı.',
+    "Eşim Pelin'le bebek ürünleri markası Uykucu Tosbağa'yı kurduk; sitesini ve ürün görsellerini ben hazırladım.",
+  ],
+  craftImage: atolyeDikis,
+  craftImageAlt: 'Emre deri bir dosyayı elle dikerken',
+  craftLink: { label: 'Uykucu Tosbağa', href: 'https://uykucutosbaga.com' },
+  languagesTitle: 'Diller',
+  languages: ['Türkçe: Ana dil', 'İngilizce: Orta-ileri', 'İsveççe: Başlangıç'],
+  cvTitle: 'Özgeçmiş',
+};
+
+// ---------- İşler arşivi (/isler) ----------
+// Kaynak: canlı sitedeki arşiv (main dalı, index.html) + v4 ana sayfa listesi.
+// who: kimle yapıldığı (filtre). Bilinmeyenlerde who yok: yalnızca "Tümü"de görünür, etiket gösterilmez.
+// Görsel: src/assets/work/<img ?? slug>.webp (880×550). Görseli olmayan iş yazı kartıyla gösterilir.
+export type WorkWho = 'woohoo' | 'serbest' | 'domainhizmetleri';
+export interface ArchiveItem {
+  slug: string;
+  name: string;
+  sector: string;
+  who?: WorkWho;
+  href?: string;
+  img?: string;
+  case?: string; // vaka sayfası varsa (isler/<slug>): kart siteye değil vakaya gider
+}
+export const workPage = {
+  seo: {
+    title: 'İşler — Hasan Emre Şenol',
+    description:
+      "Woohoo Digital ekibinde ve serbest olarak tasarladığım ya da kodladığım marka sitelerinden bir seçki.",
+  },
+  eyebrow: 'Arşiv',
+  title: 'İşler',
+  lead: "16 yılda 50'den fazla marka sitesinde çalıştım. Burada Woohoo Digital ekibinde ve serbest olarak yaptığım işlerden bir seçki var.",
+  filterLabel: 'İşleri süz',
+  filters: [
+    { id: 'all', label: 'Tümü' },
+    { id: 'woohoo', label: 'Woohoo Digital ile' },
+    { id: 'serbest', label: 'Serbest' },
+    { id: 'domainhizmetleri', label: 'Domainhizmetleri ile' },
+  ] as { id: 'all' | WorkWho; label: string }[],
+  whoLabel: { woohoo: 'Woohoo Digital ile', serbest: 'Serbest', domainhizmetleri: 'Domainhizmetleri ile' } as Record<WorkWho, string>,
+  newTab: '(yeni sekmede açılır)',
+  items: [
+    { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', sector: 'Yurt dışı eğitim', who: 'serbest', href: 'https://atlasedu.com/', case: 'isler/atlasedu' },
+    { slug: 'kinkin', name: 'KIN KIN Film', sector: 'Film prodüksiyon', who: 'serbest', href: 'https://kinkin.ist/', case: 'isler/kinkin-film' },
+    { slug: 'kalafilm', name: 'Kala Film', sector: 'Film prodüksiyon', who: 'domainhizmetleri', href: 'https://kalafilm.com/', case: 'isler/kala-film' },
+    { slug: 'o3medya', name: 'O3 Medya', sector: 'Dizi ve film', who: 'domainhizmetleri', href: 'https://o3medya.com/' },
+    { slug: 'tiktak', name: 'Tiktak', sector: 'Araç kiralama', who: 'woohoo', href: 'https://tiktakkirala.com/' },
+    { slug: 'nuh', name: "Nuh'un Ankara Makarnası", sector: 'Gıda', who: 'woohoo', href: 'https://www.nuh.com.tr/' },
+    { slug: 'nobel', name: 'Nobel İlaç', sector: 'İlaç', who: 'woohoo', href: 'https://www.nobel.com.tr/' },
+    { slug: 'popeyes', name: 'Popeyes Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://www.popeyes.com.tr/', img: 'popeyes-uzun' },
+    { slug: 'sbarro', name: 'Sbarro Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://sbarro.com.tr/' },
+    { slug: 'arbys', name: "Arby's Türkiye", sector: 'Restoran', who: 'woohoo', href: 'https://arbys.com.tr/' },
+    { slug: 'rightpage', name: 'Rightpage', sector: 'Kreatif ajans', who: 'serbest', href: 'https://rightpage.com.tr/' },
+    { slug: '1915canakkale', name: '1915 Çanakkale Köprüsü', sector: 'Ulaşım ve altyapı', who: 'woohoo', href: 'https://www.1915canakkale.com/' },
+    { slug: 'tiklagelsin', name: 'TıklaGelsin.com', sector: 'Yemek siparişi', who: 'woohoo' },
+    { slug: 'ustadonerci', name: 'Usta Dönerci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustadonerci.com/' },
+    { slug: 'ustapideci', name: 'Usta Pideci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustapideci.com.tr/' },
+    { slug: 'odurum', name: "O'Dürüm", sector: 'Restoran', who: 'serbest', href: 'https://www.odurum.com/' },
+    { slug: 'firat', name: 'Fırat', sector: 'Boru ve plastik', who: 'woohoo', href: 'https://www.firat.com/' },
+    { slug: 'firatpen', name: 'Fıratpen', sector: 'PVC pencere', who: 'woohoo', href: 'https://www.firatpen.com.tr/' },
+    { slug: 'tanoto2', name: 'Tanoto 2. El', sector: 'İkinci el otomotiv', who: 'woohoo', href: 'https://www.tanoto2.com.tr/' },
+    { slug: 'tanotoihale', name: 'Tanoto İhale', sector: 'Araç ihale', href: 'https://www.tanotoihale.com.tr/' },
+    { slug: 'hedeffilo', name: 'Hedef Filo', sector: 'Filo kiralama' },
+    { slug: 'maslaksigorta', name: 'Maslak Sigorta', sector: 'Sigorta', href: 'https://maslaksigorta.com.tr/' },
+    { slug: 'dgrtasarim', name: 'DGR Tasarım', sector: 'Mimarlık', who: 'serbest', href: 'https://dgrtasarim.com/' },
+    { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'serbest', href: 'https://siltab.com.tr/' },
+    { slug: 'airays', name: 'Airays', sector: 'Uçak bileti', who: 'serbest', href: 'https://www.airays.com/' },
+    { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'serbest', href: 'https://www.yorjinal.com/' },
+    { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'serbest', href: 'https://publicfilm.com.tr/' },
+    { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'serbest', href: 'https://www.filminn.tr/' },
+    { slug: '3two1', name: '3Two1 Production', sector: 'Drone, fotoğraf, video', who: 'serbest', href: 'https://3two1.pro/' },
+    { slug: 'atlasyelken', name: 'Atlas Yelken Kulübü', sector: 'Yelken kulübü', who: 'serbest', href: 'https://atlasyelken.com/' },
+  ] as ArchiveItem[],
+};
+
+// ---------- İletişim (/iletisim) ----------
+export const contactPage = {
+  seo: {
+    title: 'İletişim — Hasan Emre Şenol',
+    description: 'Projeniz için e-posta ya da LinkedIn üzerinden yazın.',
+  },
+  briefTitle: 'Yazarken şunları eklerseniz daha hızlı ilerleriz',
+  brief: [
+    'Markanız ve projenin amacı',
+    'Varsa mevcut siteniz, tasarım dosyalarınız ya da beğendiğiniz örnekler',
+    'İhtiyacınız olan iş: tasarım, frontend, yönetim paneli ya da danışmanlık',
+    'Yayına çıkmayı düşündüğünüz zaman',
+  ],
+};
+
+// ---------- Çerez onayı (bant) ----------
+// Metinler canlı sitedeki onay penceresinden. GA4 yalnızca onayla yüklenir; Umami çerezsizdir.
+export const consent = {
+  title: 'Çerez tercihi',
+  text: 'Siteyi nasıl kullandığınızı anlamak için Google Analytics çerezlerini kullanmak istiyorum. Reddederseniz hiçbir çerez kaydedilmez.',
+  more: 'Ayrıntılar',
+  decline: 'Reddet',
+  accept: 'Kabul et',
+  privacyLink: 'Gizlilik ve çerezler',
+};
+
+// ---------- Gizlilik ve çerezler (/gizlilik) ----------
+// Canlı sitedeki onay metnine ve v4'ün gerçek kurulumuna dayanır. Hukuki metin değildir; Emre gözden geçirmeli.
+export const privacyPage = {
+  seo: {
+    title: 'Gizlilik ve çerezler — Hasan Emre Şenol',
+    description: 'Bu sitede hangi verilerin, hangi araçlarla ve ne amaçla işlendiği; çerez tercihlerinizi değiştirme.',
+  },
+  eyebrow: 'Gizlilik',
+  title: 'Gizlilik ve çerezler',
+  lead: 'Bu site bir portfolyo. Form yok, üyelik yok. Ölçüm için yalnızca onay verirseniz Google Analytics çerezi kullanılır.',
+  updated: 'Son güncelleme: 4 Aralık 2026',
+  sections: [
+    {
+      id: 'sorumlu',
+      t: 'Veri sorumlusu',
+      p: [
+        'Bu siteyi Hasan Emre Şenol yayınlıyor. Gizlilikle ilgili her soru için emre@hasanemresenol.com adresine yazabilirsiniz.',
+      ],
+    },
+    {
+      id: 'olcum',
+      t: 'Ölçüm',
+      p: [
+        'Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (CV indirme, e-posta, proje bağlantıları), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır.',
+        'Bunun dışında, çerez kullanmayan ve kişisel veri saklamayan Umami ile anonim ziyaret ve tıklama sayıları tutulur.',
+      ],
+    },
+    {
+      id: 'eposta',
+      t: 'E-posta',
+      p: [
+        'Bana e-posta gönderirseniz adınız, adresiniz ve mesajınız yalnızca size yanıt vermek ve görüşmeyi sürdürmek için kullanılır; üçüncü kişilerle paylaşılmaz.',
+      ],
+    },
+    {
+      id: 'sunucu',
+      t: 'Sunucu kayıtları',
+      p: [
+        'Site barındırma sunucusu, güvenlik ve hata takibi için standart erişim kayıtları (IP adresi, tarih, istenen sayfa) tutabilir.',
+      ],
+    },
+    {
+      id: 'haklar',
+      t: 'Haklarınız',
+      p: [
+        'KVKK’nın 11. maddesi kapsamında verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme gibi haklarınızı emre@hasanemresenol.com adresine yazarak kullanabilirsiniz.',
+      ],
+    },
+  ],
+  storageTitle: 'Tarayıcınızda saklananlar',
+  storageHead: ['Ad', 'Tür', 'Ne için', 'Süre'],
+  storage: [
+    ['_ga, _ga_*', 'Çerez (Google Analytics)', 'Ziyaretleri ayırt etmek; yalnızca onay verirseniz', '2 yıla kadar'],
+    ['hes-consent', 'Yerel depolama', 'Çerez tercihinizi hatırlamak', 'Siz silene kadar'],
+    ['theme', 'Yerel depolama', 'Açık/koyu tema seçiminizi hatırlamak; yalnızca temayı değiştirirseniz', 'Siz silene kadar'],
+  ],
+  prefsTitle: 'Çerez tercihleri',
+  prefsText: 'Tercihinizi istediğiniz zaman buradan ya da sayfanın altındaki "Çerez tercihleri" bağlantısından değiştirebilirsiniz.',
+  status: {
+    yes: 'Google Analytics çerezlerine izin verdiniz.',
+    no: 'Google Analytics çerezlerini reddettiniz.',
+    none: 'Henüz bir tercih yapmadınız.',
+  },
+  noScript: 'Tercih düğmeleri JavaScript gerektirir. JavaScript kapalıyken Google Analytics hiç yüklenmez.',
+};
+
+// ---------- Vaka sayfaları (/isler/[proje]) ----------
+// slug, projects listesindeki slug ile aynıdır; ad, adres, rol ve görseller oradan gelir.
+// Metinler yalnızca doğrulanmış bilgiden: Hakkımda (CV) ve canlı sitedeki öne çıkan işler metinleri.
+// Bilinmeyen değerler (ör. Kala ve KIN KIN yılları) eklenmez; Emre verince facts'e girer.
+export interface CaseStudy {
+  slug: string;
+  summary: string;
+  facts: { k: string; v: string }[];
+  sections: { t: string; p: string[] }[];
+}
+export const casePage = {
+  back: 'Bütün işler',
+  visit: 'Siteyi aç',
+  next: 'Sıradaki iş',
+  factsLabel: 'Proje bilgileri',
+  shotsLabel: 'Sitenin masaüstü ve telefon görünümü',
+};
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'atlasedu',
+    summary:
+      "Yurt dışı eğitim danışmanlığı yapan Atlas'ın sitesi. 2010'da frontend mimarisini kurduğum siteyi bugün baştan tasarlayıp kodluyorum.",
+    facts: [
+      { k: 'Rol', v: 'UI/UX tasarım, Front-End' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıllar', v: '2010 – 2014, 2026 –' },
+      { k: 'Durum', v: 'Devam ediyor' },
+    ],
+    sections: [
+      {
+        t: 'İlk sürüm',
+        p: [
+          "2010–2014 yılları arasında Atlas'ta yazılım geliştirici olarak çalıştım ve atlasedu.com'un frontend mimarisini kurdum.",
+          "Kendi yönetim panelimin ilk sürümünü burada yazdım. Tek panelden 10'dan fazla eğitim sitesi yönetildi.",
+        ],
+      },
+      {
+        t: 'Yeniden tasarım',
+        p: [
+          "Nisan 2026'dan beri siteyi yapay zeka destekli bir akışla baştan tasarlayıp kodluyorum. Arayüz tasarımından frontend'e kadar bütün süreç bende.",
+          'Kararları, kod kalitesini ve son kontrolü ben veriyorum.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kinkin-film',
+    summary: 'İstanbul merkezli film prodüksiyon şirketinin iki dilli sitesi.',
+    facts: [
+      { k: 'Rol', v: 'Front-End, Yönetim Paneli' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Diller', v: 'Türkçe, İngilizce' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Sitenin frontend'ini kodladım ve içeriklerin yönetildiği paneli kurdum.",
+          'Site Türkçe ve İngilizce olarak iki dilde yayında.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kala-film',
+    summary:
+      'Reklam, film ve dizi işleri yapan prodüksiyon şirketinin sitesi. Tam ekran görselle açılıyor; yönetmenler ve işler ön planda.',
+    facts: [
+      { k: 'Rol', v: 'Front-End, Yönetim Paneli' },
+      { k: 'Çalışma', v: 'Domainhizmetleri ile' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: ["Sitenin frontend'ini kodladım ve içeriklerin yönetildiği paneli kurdum."],
+      },
+    ],
+  },
+];
+
+// ---------- 404 ----------
+export const notFound = {
+  seo: { title: 'Sayfa bulunamadı — Hasan Emre Şenol', description: 'Aradığınız sayfa bulunamadı.' },
+  code: '404',
+  title: 'Bu sayfanın ipliği kopmuş.',
+  text: 'Aradığınız sayfa taşınmış ya da hiç dikilmemiş olabilir. Buradan devam edebilirsiniz:',
+  links: [
+    { label: 'Ana sayfa', path: '' },
+    { label: 'İşler', path: 'isler' },
+    { label: 'Hakkımda', path: 'hakkimda' },
+    { label: 'İletişim', path: 'iletisim' },
+  ],
 };

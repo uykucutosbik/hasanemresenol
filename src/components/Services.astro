@@ -1,26 +1,70 @@
 ---
 import { services } from '../data/home';
+
+// Cetvel bölümleri: her hizmetin çubuğu kapsadığı bölümleri örter (grid sütunu 1'den başlar)
+const items = services.items.map((s, i) => ({
+  ...s,
+  i,
+  a: s.span[0] + 1,
+  b: s.span[1] + 2,
+  scope: services.scale.slice(s.span[0], s.span[1] + 1).join(', '),
+}));
 ---
 
-<section class="services" aria-labelledby="neler-yapiyorum">
+<section class="services" aria-labelledby="neler-yapiyorum" data-services>
   <div class="wrap inner">
     <span class="rule" data-line aria-hidden="true"></span>
     <h2 id="neler-yapiyorum" class="section-title title" data-reveal>{services.title}</h2>
-    <ul class="items">
-      {
-        services.items.map((s) => (
-          <li class="item hover-row" data-reveal>
-            <span class="rule" data-line aria-hidden="true" />
-            <h3 class="nm name">{s.t}</h3>
-            <p class="d">{s.d}</p>
-            <p class="k">
-              <span class="sr-only">Kime uygun: </span>
-              {s.k}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
+
+    <!-- Kapsam cetveli: üstte terzi mezurası gibi çentikli bir ölçek, her hizmetin altında kapsadığı aralığı gösteren
+         bir ölçü çizgisi. Ekrana girince çizgiler soldan sağa ölçülerek çizilir (yalnızca hareket açıkken).
+         Kaydırırken ekranın ortasına en yakın satır etkin olur (services.ts). Çizgiler aria-hidden;
+         kapsam her satırda metin olarak da yazılıdır. -->
+    <div class="chart" data-chart>
+      <!-- Ölçü kılavuzları: cetvelde etkin hizmetin aralığını gösteren imleç ve oradan satırdaki çizginin uçlarına
+           inen kesikli uzatma çizgileri (teknik çizimdeki ölçü gibi). Konumları services.ts verir. -->
+      <div class="guides" aria-hidden="true">
+        <span class="cursor"></span>
+        <span class="ext ext-a"></span>
+        <span class="ext ext-b"></span>
+      </div>
+      <div class="ruler-row" aria-hidden="true" data-reveal>
+        <span class="ruler-label">{services.scaleLabel}</span>
+        <div class="ruler" data-ruler>
+          {services.scale.map((s, k) => <span class="mark" data-mark={k} style={`--k:${k}`}>{s}</span>)}
+        </div>
+      </div>
+
+      <ul class="items" data-measure>
+        {
+          items.map((s) => (
+            <li class="item" style={`--i:${s.i}`} data-service data-a={s.span[0]} data-b={s.span[1]} data-reveal>
+              <span class="rule" data-line aria-hidden="true" />
+              <div class="who">
+                <h3 class="name">{s.t}</h3>
+                <p class="k">
+                  <span class="sr-only">Kime uygun: </span>
+                  {s.k}
+                </p>
+              </div>
+              <div class="what">
+                <div class="meter" aria-hidden="true">
+                  <span class="track" />
+                  <span class="span" data-span style={`--a:${s.a};--b:${s.b}`}>
+                    <span class="fill" />
+                    <span class="line" />
+                  </span>
+                </div>
+                <p class="scope">
+                  {services.scaleLabel}: {s.scope}
+                </p>
+                <p class="d">{s.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -30,8 +74,49 @@ import { services } from '../data/home';
     padding-block: 96px 140px;
   }
   .title {
-    margin-bottom: 48px;
+    margin-bottom: 56px;
   }
+  .chart {
+    position: relative;
+    --cols: minmax(0, 4fr) minmax(0, 8fr);
+    --gap: clamp(24px, 3vw, 56px);
+  }
+
+  /* ---------- Ölçek (mezura) ---------- */
+  .ruler-row {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
+    align-items: end;
+    padding-bottom: 18px;
+  }
+  .ruler-label {
+    font-size: 14px;
+    color: var(--mut);
+    padding-bottom: 2px;
+  }
+  .ruler {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: 22px;
+    /* Taban çizgisi, her bölüm başında büyük çentik, aralarda küçük çentikler, en sağda kapanış çentiği */
+    background:
+      linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1.5px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right bottom / 1.5px 16px no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 100%) left bottom / 25% 16px repeat-x,
+      repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px 100%) left bottom / 2.5% 7px repeat-x;
+  }
+  .mark {
+    padding-left: 10px;
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .mark.is-lit {
+    color: var(--acc);
+  }
+
+  /* ---------- Satırlar ---------- */
   .items {
     list-style: none;
     margin: 0;
@@ -40,10 +125,14 @@ import { services } from '../data/home';
   .item {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
-    gap: 32px;
-    padding: 28px 0;
-    align-items: baseline;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
+    padding: 28px 0 32px;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
   .name {
     font-family: var(--f-display);
@@ -52,17 +141,231 @@ import { services } from '../data/home';
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
-  .d {
-    max-width: 50ch;
-  }
   .k {
     font-size: 15px;
     color: var(--mut);
   }
+  .what {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  /* Metin cetvel etiketleriyle aynı içerden başlar; uzatma çizgisi harflerin üstüne binmez */
+  .d {
+    max-width: 56ch;
+    padding-left: 10px;
+  }
+  /* Kapsam masaüstünde cetvelden okunur; metni ekran okuyucular için kalır, telefonda görünür */
+  .scope {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------- Ölçü çizgisi ---------- */
+  .meter {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 30px;
+  }
+  .track {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    /* Kesikli kılavuz (sitedeki dikiş ölçüsü) ve bölüm sınırlarında küçük çentikler */
+    background:
+      repeating-linear-gradient(90deg, var(--faint) 0 7px, transparent 7px 12px) left center / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px 100%) left center / 25% 8px repeat-x,
+      linear-gradient(var(--faint), var(--faint)) right center / 1px 8px no-repeat;
+  }
+  .span {
+    grid-column: var(--a) / var(--b);
+    grid-row: 1;
+    position: relative;
+  }
+  /* Etkin satırda vurgu bandı soldan sağa süpürülür, etkinlik bitince geri çekilir */
+  .fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--acc) 18%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: var(--ink);
+    transform-origin: left center;
+    transition:
+      transform 0.9s var(--ease-out),
+      background-color 0.35s,
+      opacity 0.35s;
+  }
+  /* Uç çentikleri: teknik çizimdeki ölçü çizgisi gibi */
+  .line::before,
+  .line::after {
+    content: '';
+    position: absolute;
+    top: -7px;
+    width: 1.5px;
+    height: 15.5px;
+    background: inherit;
+  }
+  .line::before {
+    left: 0;
+  }
+  .line::after {
+    right: 0;
+    transition: opacity 0.2s;
+  }
+
+  /* ---------- Cetvel imleci ve uzatma çizgileri ---------- */
+  .guides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .has-focus .guides.is-on {
+    opacity: 1;
+  }
+  .cursor,
+  .ext {
+    position: absolute;
+    left: var(--gx, 0px);
+    transition:
+      left 0.55s var(--ease-out),
+      width 0.55s var(--ease-out),
+      top 0.55s var(--ease-out),
+      height 0.55s var(--ease-out);
+  }
+  /* Cetvel üzerinde etkin aralık: zemin bandı ve tabanda kalın vurgu */
+  .cursor {
+    top: var(--gc, 0px);
+    height: var(--gch, 0px);
+    width: var(--gw, 0px);
+    border-radius: 3px 3px 0 0;
+    background:
+      linear-gradient(var(--acc), var(--acc)) left bottom / 100% 3px no-repeat,
+      color-mix(in srgb, var(--acc) 12%, transparent);
+  }
+  .guides.is-placing .cursor,
+  .guides.is-placing .ext {
+    transition: none;
+  }
+  .ext {
+    top: var(--gy0, 0px);
+    height: calc(var(--gy1, 0px) - var(--gy0, 0px));
+    width: 1px;
+    background: repeating-linear-gradient(180deg, var(--acc) 0 5px, transparent 5px 10px);
+    opacity: 0.6;
+  }
+  .ext-b {
+    left: calc(var(--gx, 0px) + var(--gw, 0px) - 1px);
+  }
+
+  /* ---------- Etkin satır (services.ts "has-focus" ve "is-active" ekler) ---------- */
+  .item .name,
+  .item .k,
+  .item .d {
+    transition:
+      color 0.35s,
+      opacity 0.35s,
+      translate 0.5s var(--ease-out);
+  }
+  .has-focus .item:not(.is-active) .name {
+    opacity: 0.16;
+  }
+  .has-focus .item:not(.is-active) .k,
+  .has-focus .item:not(.is-active) .d {
+    opacity: 0.1;
+  }
+  .has-focus .item:not(.is-active) .line {
+    opacity: 0.12;
+  }
+  .item.is-active .name {
+    color: var(--acc);
+    translate: 6px 0;
+  }
+  .item.is-active .fill {
+    transform: scaleX(1);
+  }
+  .item.is-active .line {
+    background: var(--acc);
+  }
+
+  /* ---------- Ölçerek çizim (yalnızca hareket açıkken; motion.ts "is-measured" ekler) ---------- */
+  /* Önce cetvel soldan sağa açılır, ardından satırların çizgileri sırayla ölçülür */
+  .ruler {
+    transition: clip-path 0.9s var(--ease-out);
+  }
+  .mark {
+    transition:
+      color 0.3s,
+      opacity 0.5s;
+  }
+  :global(html.motion) .services:not(.is-measured) .ruler {
+    clip-path: inset(0 100% 0 0);
+  }
+  :global(html.motion) .services:not(.is-measured) .mark {
+    opacity: 0;
+  }
+  :global(html.motion) .services.is-measured .mark {
+    transition-delay: 0s, calc(0.25s + var(--k) * 0.12s);
+  }
+  :global(html.motion) .services:not(.is-measured) .line {
+    transform: scaleX(0);
+  }
+  :global(html.motion) .services:not(.is-measured) .line::after {
+    opacity: 0;
+  }
+  :global(html.motion) .services.is-measured .line {
+    transition-delay: calc(0.5s + var(--i) * 0.14s), 0s, 0s;
+  }
+  :global(html.motion) .services.is-measured .line::after {
+    transition-delay: calc(1.25s + var(--i) * 0.14s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .item.is-active .name {
+      translate: none;
+    }
+  }
+
+  /* ---------- Telefon: tek sütun, cetvel her satırda kendi şeridi, kapsam metinle ---------- */
   @media (max-width: 760px) {
+    .ruler-row,
+    .guides {
+      display: none;
+    }
     .item {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: 18px;
+    }
+    .what {
       gap: 8px;
+    }
+    .d {
+      padding-left: 0;
+    }
+    .scope {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      font-size: 14px;
+      color: var(--mut);
+      margin-bottom: 6px;
     }
   }
 </style>

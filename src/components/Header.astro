@@ -1,8 +1,16 @@
 ---
 import { url } from '../lib/url';
+
+interface Props {
+  current?: 'isler' | 'hakkimda' | 'iletisim';
+  /** Sayfa vurgu zeminiyle başlıyorsa (İletişim): header akışta yer tutmaz, tepedeyken açık renkli yazıyla zeminin üstüne biner */
+  overlay?: boolean;
+}
+const { current, overlay = false } = Astro.props;
+const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' as const } : {});
 ---
 
-<header class="site-header" data-header>
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
   <div class="bar">
     <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE<br />ŞENOL</a>
     <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="ana-menu" hidden>
@@ -11,9 +19,9 @@ import { url } from '../lib/url';
     <div class="sheet" data-menu>
       <nav id="ana-menu" aria-label="Ana menü">
         <ul>
-          <li class="nav-item" style="--i: 0"><a href={`${url()}#isler`}>İşler</a></li>
-          <li class="nav-item" style="--i: 1"><a href={url('hakkimda')}>Hakkımda</a></li>
-          <li class="nav-item" style="--i: 2"><a href={`${url()}#iletisim`}>İletişim</a></li>
+          <li class="nav-item" style="--i: 0"><a href={url('isler')} {...here('isler')}>İşler</a></li>
+          <li class="nav-item" style="--i: 1"><a href={url('hakkimda')} {...here('hakkimda')}>Hakkımda</a></li>
+          <li class="nav-item" style="--i: 2"><a href={url('iletisim')} {...here('iletisim')}>İletişim</a></li>
           <li class="sep" role="presentation" aria-hidden="true"></li>
           <li class="lang">
             <span aria-current="true">TR</span>
@@ -105,6 +113,28 @@ import { url } from '../lib/url';
   }
   a {
     text-decoration: none;
+  }
+  /* Bindirme: JS ile sabitlenince akışta yer tutmaz; tepedeyken (daralmadan) vurgu zemini üstünde ters renk.
+     Daralma başladığı anda normal renklere döner; buzlu cam zemin onları taşır. */
+  :global(html.hdr-fixed) .site-header.is-overlay {
+    min-height: 0;
+  }
+  .is-overlay .bar {
+    transition: color 0.35s;
+  }
+  .is-overlay:not(.is-scrolled):not(.is-open) .bar {
+    --ink: var(--btn-ink);
+    --mut: color-mix(in srgb, var(--btn-ink) 74%, var(--acc));
+    --faint: color-mix(in srgb, var(--btn-ink) 45%, var(--acc));
+    --rule: color-mix(in srgb, var(--btn-ink) 32%, var(--acc));
+    --acc: var(--btn-ink);
+    color: var(--ink);
+  }
+  /* Bulunulan sayfa: altında kısa bir kesikli çizgi */
+  .nav-item a[aria-current='page'] {
+    text-decoration: underline dashed;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
   }
   .sep,
   .menu-btn {
@@ -249,9 +279,9 @@ import { url } from '../lib/url';
     }
     :global(html.menu-js) .sep {
       display: block;
-      height: 1px;
+      height: 1.5px;
       margin: 20px 0 14px;
-      background: var(--rule);
+      background: repeating-linear-gradient(90deg, var(--rule) 0 7px, transparent 7px 12px);
     }
     :global(html.menu-js) .theme {
       margin: 0;
