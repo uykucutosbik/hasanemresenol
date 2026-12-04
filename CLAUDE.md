@@ -1,0 +1,100 @@
+# hasanemresenol.com — çalışma notları
+
+Hasan Emre Şenol'un portfolyo sitesi. Bu dosya projede çalışan yapay zeka araçları ve Emre için ortak kurallardır.
+Emre'yle **Türkçe** konuş; commit mesajları da Türkçe.
+
+## Dallar ve yayın
+
+- `main` = canlı site (eski tek sayfalık HTML). **main'e dokunma, push etme.**
+- `v4` = Astro ile baştan yazılan yeni sürüm. Bütün iş bu dalda.
+- Barındırma IIS + FTP. Emre `dist/` içeriğini elle yükler.
+  - Test: `npm run build:v4` → sunucuda `/v4` klasörü (noindex).
+  - Yayın: `npm run build` → kök.
+- `dist/`, `node_modules/`, `.astro/` commit edilmez.
+
+## Komutlar
+
+```bash
+npm run dev       # http://localhost:4321
+npm run build
+npm run build:v4
+npm run preview
+```
+
+## Yapı
+
+- `src/pages/index.astro` — ana sayfa, bölümleri sırayla dizer
+- `src/components/` — Header, Hero, Works, Corporate, Process, Services, Atelier, AboutShort, Contact
+- `src/data/home.ts` — **bütün metinler burada**; bileşenlere metin gömme
+- `src/styles/global.css` — renk/yazı tokenları; açık/koyu mod `prefers-color-scheme` ile otomatik
+- `src/scripts/motion.ts` — Lenis + GSAP ScrollTrigger
+- `src/scripts/works.ts` — işler bölümünde etkin proje (hareket kapalıyken de çalışır)
+- `src/scripts/track.ts` — `data-event` olayları
+- `src/lib/url.ts` — iç bağlantılar her zaman `url()` ile yazılır (site `/v4` altında da çalışmalı)
+- `src/assets/` — görseller `astro:assets` `<Image>` ile kullanılır
+
+## Tasarım (yön A, "Editoryal sakinlik")
+
+- Tam genişlik, içerik en fazla 1920 px, kenar boşluğu `--gx: clamp(20px, 5.5vw, 96px)`. Metin satırları 45–80 karakter.
+- Renkler `global.css` içinde. Vurgu: açıkta #2E4B3C, koyuda #F3C98B. Atölye bölümü iki modda da Levgaard zemini (#171412, bronz #C9A266).
+- Yazı: Bricolage Grotesque (başlıklar), Instrument Sans (metin), Taviraj (atölye mottosu ve Levgaard adı). Fontlar fontsource ile yerelden; Google Fonts bağlantısı ekleme.
+- Telefon kırılımı 760 px.
+- Logo yok (marka logoları kullanılmaz). Levgaard'ın altıgen imzası portfolyonun genel motifi yapılmaz.
+
+## Hareket kuralları
+
+- Her efekt `prefers-reduced-motion: reduce` açıkken kapalı olmalı; sayfa o durumda da eksiksiz çalışmalı.
+- JavaScript yüklenmezse içerik görünür kalmalı.
+- Efekt uygulanan metinlerde gerçek metin `sr-only`, efektli kopya `aria-hidden`.
+- Reveal'larda `visibility`/`autoAlpha` kullanma (klavye odağını bozar); yalnızca opaklık + transform.
+- Sabitlenen alanın atasına `container-type` verme (fixed pin'i bozar).
+
+## İçerik kuralları
+
+- Ziyaretçi: site yaptırmak isteyen markalar ve ajanslar; ikinci sırada işe alımcılar.
+- Ton: sakin, zanaatkâr, profesyonel. Ziyaretçiye "siz", kendinden "ben". Kısa cümleler, satış dili yok.
+- **Sadece doğru bilgi:** 16+ yıl, 50+ marka sitesi, gerçek proje ve marka adları. Uydurma rakam, referans veya yorum yok. CV'deki yüzdeler sitede kullanılmaz.
+- Para/ödeme konuları sitede anılmaz. "Yoğunluk", "kapasite" gibi satış dili yok.
+- Woohoo Digital dönemi işlerinde "Woohoo Digital ile" etiketi.
+- İletişim: emre@hasanemresenol.com ve LinkedIn. Telefon yok.
+- Köşeli parantezli değerler (ör. `[yıl]`) doğrulanmamış bilgilerdir; Emre onaylamadan doldurma.
+
+## Ölçüm
+
+GA4 (yalnızca çerez onayıyla) + Umami (çerezsiz). Olay adları canlı siteyle aynı kalır:
+`cv_download`, `contact_click`, `project_click`, `language_switch`, `work_filter`.
+Canlı sitedeki kurulum `main` dalındaki `index.html` içinde (GA kimliği, Umami website id, çerez bandı metinleri).
+
+## Site haritası (plan)
+
+| Sayfa | TR | EN |
+|---|---|---|
+| Ana sayfa | / | /en/ |
+| İşler (arşiv, filtreli) | /isler | /en/work |
+| Vaka sayfası | /isler/[proje] | /en/work/[project] |
+| Hakkımda | /hakkimda | /en/about |
+| Gizlilik ve çerezler | /gizlilik | /en/privacy |
+
+Eski tek sayfalık sitenin bağlantıları (#isler gibi) yeni adreslere yönlendirilecek.
+
+## Durum (4 Aralık 2026)
+
+Bitti: Astro kurulumu, ana sayfa 8 bölüm, hareket katmanı, 404.
+
+Sıradaki işler:
+- Alt sayfaların ortak düzeni: Hakkımda, İşler (arşiv), vaka şablonu, Gizlilik
+- Çerez bandı + GA4 + Umami (canlı siteden taşınacak)
+- EN sayfalar
+- Paylaşım görseli (og:image), sitemap güncellemesi
+
+Emre'den beklenenler:
+- Mobil ekran görüntüleri (telefon mockup'ı), TıklaGelsin ve Popeyes masaüstü görüntüleri
+- Kala Film ve Kinkin Film yılları
+- Woohoo sitelerinden hangilerinin hâlâ Emre'nin sürümü olduğu (canlı bağlantılar buna göre)
+- Atölye fotoğraflarının orijinal çözünürlükleri (şu an 768×1024)
+- Levgaard logo/imza SVG'leri
+- Hakkımda metnine eklenmek istenen "ilk sistem kuranlardan" cümlesinin netleşmesi
+
+## Kaynaklar
+
+Tasarım tuvali ve içerik taslağı claude.ai'deki "Portfolyo Site" projesinde (tasarim-yonleri.md, site-icerik-sablonu.md, atolye-levgaard.md). Buradan erişilemezse Emre'den ilgili kısmı yapıştırmasını iste.
