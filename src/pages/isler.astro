@@ -24,7 +24,9 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
 
     <section class="archive wrap" aria-labelledby="isler-baslik" data-archive>
       <!-- Filtre: JS ile çalışır; JS yoksa düğmeler gizli kalır, bütün işler görünür.
-           Seçim değişince kartlar yeni yerlerine kayar (hareket açıkken GSAP Flip). -->
+           Seçim değişince Isotope benzeri geçiş: çıkanlar yerinde küçülüp söner, kalanlar yeni yerlerine kayar,
+          gelenler büyüyerek belirir; ızgara yüksekliği yumuşakça değişir (archive.ts). Giriş animasyonu
+          karttadır (data-reveal), geçiş hücrede: ikisi birbirini ezmez. -->
       <div class="filters" role="group" aria-label={w.filterLabel} data-filters hidden>
         {
           filters.map((f, i) => (
@@ -51,10 +53,13 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
             const link = it.case ? url(it.case) : it.href;
             const external = !it.case && !!it.href;
             const Tag = link ? 'a' : 'div';
+            // Tarayıcı çubuğundaki adres: sitenin alan adı (yoksa marka adı)
+            const host = it.href ? new URL(it.href).hostname.replace(/^www\./, '') : it.name;
             return (
-              <li class="cell" data-who={it.who ?? ''} data-reveal>
+              <li class="cell" data-who={it.who ?? ''}>
                 <Tag
                   class:list={['card', { 'is-link': !!link }]}
+                  data-reveal
                   {...(link
                     ? {
                         href: link,
@@ -66,19 +71,31 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
                     : {})}
                 >
                   <span class="shot">
-                    {it.image ? (
-                      <Image
-                        src={it.image}
-                        alt=""
-                        widths={[440, 880]}
-                        sizes="(min-width: 1200px) 30vw, (min-width: 761px) 45vw, 92vw"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="type-shot" aria-hidden="true">
-                        {it.name}
+                    <span class="win">
+                      <span class="bar" aria-hidden="true">
+                        <span class="dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <span class="address">{host}</span>
                       </span>
-                    )}
+                      <span class="screen">
+                        {it.image ? (
+                          <Image
+                            src={it.image}
+                            alt=""
+                            widths={[440, 880]}
+                            sizes="(min-width: 1200px) 28vw, (min-width: 761px) 42vw, 86vw"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span class="type-shot" aria-hidden="true">
+                            {it.name}
+                          </span>
+                        )}
+                      </span>
+                    </span>
                   </span>
                   <span class="meta">
                     <span class="name nm">
@@ -159,7 +176,9 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
   }
 
   /* ---------- Izgara ---------- */
+  /* Filtre geçişinde çıkan kartlar konumlarında mutlak olarak söner (archive.ts) */
   .grid {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -177,25 +196,103 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
     color: inherit;
     text-decoration: none;
   }
+  /* ---------- Paspas + tarayıcı penceresi: bütün görseller aynı çerçevede ---------- */
   .shot {
+    display: block;
+    padding: clamp(14px, 1.8vw, 28px) clamp(14px, 1.8vw, 28px) 0;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    overflow: hidden;
+  }
+  .win {
+    display: block;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35);
+    transition: translate 0.6s var(--ease-out);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 22px;
+    padding: 0 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+  .dots {
+    display: flex;
+    gap: 4px;
+  }
+  .dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .address {
+    flex: 1;
+    max-width: 60%;
+    margin-inline: auto;
+    font-size: 10px;
+    line-height: 14px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    color: var(--mut);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .screen {
     display: block;
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+    background: color-mix(in srgb, var(--ink) 4%, var(--bg));
   }
-  .shot :global(img) {
+  .screen :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: scale 0.8s var(--ease-out);
+    /* Dinlenirken renksiz ve zemine yakın: ızgara sakin okunur */
+    filter: grayscale(1) contrast(0.88) brightness(1.06);
+    opacity: 0.82;
+    transition:
+      filter 0.6s var(--ease-out),
+      opacity 0.6s var(--ease-out),
+      scale 0.8s var(--ease-out);
+  }
+  :global(html[data-theme='dark']) .screen :global(img) {
+    filter: grayscale(1) contrast(0.9) brightness(0.82);
+    opacity: 0.7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme='light'])) .screen :global(img) {
+      filter: grayscale(1) contrast(0.9) brightness(0.82);
+      opacity: 0.7;
+    }
+  }
+  /* İlgi gösterilen kart tam renk: fareyle üzerine gelinen, klavyeyle odaklanılan ya da
+     telefonda ekranın ortasındaki (archive.ts "is-lit") */
+  .card:hover .screen :global(img),
+  .card:focus-visible .screen :global(img),
+  .cell.is-lit .screen :global(img) {
+    filter: none;
+    opacity: 1;
+  }
+  .card.is-link:hover .win,
+  .card.is-link:focus-visible .win,
+  .cell.is-lit .win {
+    translate: 0 -4px;
   }
   /* Görseli olmayan iş: adı kartın içinde büyük yazıyla, kesikli çerçeveyle */
   .type-shot {
     position: absolute;
-    inset: 12px;
+    inset: 10px;
     display: flex;
     align-items: flex-end;
     padding: 18px 20px;
@@ -241,8 +338,8 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
     color: var(--mut);
     white-space: nowrap;
   }
-  .card.is-link:hover .shot :global(img),
-  .card.is-link:focus-visible .shot :global(img) {
+  .card.is-link:hover .screen :global(img),
+  .card.is-link:focus-visible .screen :global(img) {
     scale: 1.04;
   }
   .card.is-link:hover .name,
@@ -273,9 +370,14 @@ const filters = w.filters.filter((f) => count(f.id) > 0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card.is-link:hover .shot :global(img),
-    .card.is-link:focus-visible .shot :global(img) {
+    .card.is-link:hover .screen :global(img),
+    .card.is-link:focus-visible .screen :global(img) {
       scale: none;
+    }
+    .card.is-link:hover .win,
+    .card.is-link:focus-visible .win,
+    .cell.is-lit .win {
+      translate: none;
     }
   }
 </style>

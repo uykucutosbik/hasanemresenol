@@ -28,6 +28,7 @@ import rightpage from '../assets/work/rightpage-uzun.webp';
 import rightpageMobil from '../assets/work/rightpage-mobil.webp';
 import atolyeDikis from '../assets/atolye/atolye-dikis.jpg';
 import portreIgne from '../assets/atolye/portre-igne.jpg';
+import portreTakim from '../assets/portre/emre-takim.png';
 
 export const contact = {
   email: 'emre@hasanemresenol.com',
@@ -74,7 +75,7 @@ export const projects: Project[] = [
   { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'https://www.popeyes.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
   { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'https://sbarro.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
   { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'https://arbys.com.tr', external: true, role: 'Front-End', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
-  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'https://rightpage.com.tr/', external: true, role: 'Front-End', tag: 'Serbest', image: rightpage, mobileImage: rightpageMobil },
+  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'https://rightpage.com.tr/', external: true, role: 'Front-End', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
 ];
 
 // Diğer işler: her marka ayrı; href yalnızca adresi doğrulanmış olanlarda (yoksa düz metin)
@@ -227,8 +228,9 @@ export const aboutPage = {
   eyebrow: 'Hakkımda',
   title: 'Tasarımla kodun buluştuğu yerde çalışıyorum.',
   lead: "Ben Emre. 16 yılı aşkın süredir markalar, ajanslar ve yazılım ekipleri için web arayüzleri tasarlıyor ve kodluyorum. Bir işe bir sanat direktörü gibi bakarım, bir yazılımcı gibi işlerim.",
-  image: portreIgne,
-  imageAlt: 'Emre iğneye ip geçirirken',
+  // Takım elbiseli portre; arka planı kaldırılmış saydam PNG (macOS Vision ile, kaynak: Pictures/Emre Senol.jpg)
+  image: portreTakim,
+  imageAlt: 'Takım elbiseli, gözlüklü ve gülümseyen Emre',
   facts: [
     { n: '16+', t: 'yıl deneyim' },
     { n: '50+', t: 'marka sitesi' },
@@ -313,7 +315,7 @@ export const aboutPage = {
 // Kaynak: canlı sitedeki arşiv (main dalı, index.html) + v4 ana sayfa listesi.
 // who: kimle yapıldığı (filtre). Bilinmeyenlerde who yok: yalnızca "Tümü"de görünür, etiket gösterilmez.
 // Görsel: src/assets/work/<img ?? slug>.webp (880×550). Görseli olmayan iş yazı kartıyla gösterilir.
-export type WorkWho = 'woohoo' | 'serbest' | 'domainhizmetleri';
+export type WorkWho = 'woohoo' | 'serbest' | 'domainhizmetleri' | 'rightpage';
 export interface ArchiveItem {
   slug: string;
   name: string;
@@ -338,8 +340,9 @@ export const workPage = {
     { id: 'woohoo', label: 'Woohoo Digital ile' },
     { id: 'serbest', label: 'Serbest' },
     { id: 'domainhizmetleri', label: 'Domainhizmetleri ile' },
+    { id: 'rightpage', label: 'Rightpage ile' },
   ] as { id: 'all' | WorkWho; label: string }[],
-  whoLabel: { woohoo: 'Woohoo Digital ile', serbest: 'Serbest', domainhizmetleri: 'Domainhizmetleri ile' } as Record<WorkWho, string>,
+  whoLabel: { woohoo: 'Woohoo Digital ile', serbest: 'Serbest', domainhizmetleri: 'Domainhizmetleri ile', rightpage: 'Rightpage ile' } as Record<WorkWho, string>,
   newTab: '(yeni sekmede açılır)',
   items: [
     { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', sector: 'Yurt dışı eğitim', who: 'serbest', href: 'https://atlasedu.com/', case: 'isler/atlasedu' },
@@ -352,7 +355,7 @@ export const workPage = {
     { slug: 'popeyes', name: 'Popeyes Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://www.popeyes.com.tr/', img: 'popeyes-uzun' },
     { slug: 'sbarro', name: 'Sbarro Türkiye', sector: 'Restoran', who: 'woohoo', href: 'https://sbarro.com.tr/' },
     { slug: 'arbys', name: "Arby's Türkiye", sector: 'Restoran', who: 'woohoo', href: 'https://arbys.com.tr/' },
-    { slug: 'rightpage', name: 'Rightpage', sector: 'Kreatif ajans', who: 'serbest', href: 'https://rightpage.com.tr/' },
+    { slug: 'rightpage', name: 'Rightpage', sector: 'Kreatif ajans', who: 'rightpage', href: 'https://rightpage.com.tr/' },
     { slug: '1915canakkale', name: '1915 Çanakkale Köprüsü', sector: 'Ulaşım ve altyapı', who: 'woohoo', href: 'https://www.1915canakkale.com/' },
     { slug: 'tiklagelsin', name: 'TıklaGelsin.com', sector: 'Yemek siparişi', who: 'woohoo' },
     { slug: 'ustadonerci', name: 'Usta Dönerci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustadonerci.com/' },
@@ -365,10 +368,10 @@ export const workPage = {
     { slug: 'hedeffilo', name: 'Hedef Filo', sector: 'Filo kiralama' },
     { slug: 'maslaksigorta', name: 'Maslak Sigorta', sector: 'Sigorta', href: 'https://maslaksigorta.com.tr/' },
     { slug: 'dgrtasarim', name: 'DGR Tasarım', sector: 'Mimarlık', who: 'serbest', href: 'https://dgrtasarim.com/' },
-    { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'serbest', href: 'https://siltab.com.tr/' },
+    { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'rightpage', href: 'https://siltab.com.tr/' },
     { slug: 'airays', name: 'Airays', sector: 'Uçak bileti', who: 'serbest', href: 'https://www.airays.com/' },
-    { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'serbest', href: 'https://www.yorjinal.com/' },
-    { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'serbest', href: 'https://publicfilm.com.tr/' },
+    { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'rightpage', href: 'https://www.yorjinal.com/' },
+    { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'domainhizmetleri', href: 'https://publicfilm.com.tr/' },
     { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'serbest', href: 'https://www.filminn.tr/' },
     { slug: '3two1', name: '3Two1 Production', sector: 'Drone, fotoğraf, video', who: 'serbest', href: 'https://3two1.pro/' },
     { slug: 'atlasyelken', name: 'Atlas Yelken Kulübü', sector: 'Yelken kulübü', who: 'serbest', href: 'https://atlasyelken.com/' },

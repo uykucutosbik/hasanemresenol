@@ -33,8 +33,9 @@ import { url } from '../lib/url';
         </h1>
         <p class="lead" data-cascade-item>{a.lead}</p>
       </div>
+      <!-- Saydam portre: çerçeve yok; alt kenarı aşağıdaki bilgi satırlarının dikiş çizgisine oturur -->
       <div class="portrait" data-curtain>
-        <Image src={a.image} widths={[480, 768, 1024]} sizes="(min-width: 761px) 34vw, 92vw" alt={a.imageAlt} loading="eager" />
+        <Image src={a.image} widths={[400, 600, 790]} sizes="(min-width: 761px) 34vw, 80vw" alt={a.imageAlt} loading="eager" format="webp" />
       </div>
       <ul class="facts" data-cascade>
         {
@@ -198,12 +199,15 @@ import { url } from '../lib/url';
   }
   .portrait {
     overflow: hidden;
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 520px);
+    margin-bottom: -64px; /* satır aralığını (40) ve bilgilerin üst payını (24) geçip dikiş çizgisine oturur */
   }
   .portrait :global(img) {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 35% 30%;
+    height: auto;
   }
   .facts {
     grid-column: 1 / -1;
@@ -402,6 +406,10 @@ import { url } from '../lib/url';
     .intro {
       padding-top: 120px;
       gap: 32px;
+    }
+    .portrait {
+      width: min(100%, 400px);
+      margin-bottom: -56px; /* telefonda satır aralığı 32 + 24 */
     }
     .facts {
       grid-template-columns: minmax(0, 1fr);
