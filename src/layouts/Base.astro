@@ -1,8 +1,6 @@
 ---
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource/taviraj/300.css';
-import '@fontsource/taviraj/400.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { url, page } from '../lib/url';
@@ -15,7 +13,7 @@ interface Props {
   description: string;
   lang?: 'tr' | 'en';
   path?: string; // kök hariç sayfa yolu, ör. '' veya 'isler' (sondaki "/" eklenir)
-  noindex?: boolean; // arama motorlarına kapalı sayfalar (ör. /yedek, 404)
+  noindex?: boolean; // arama motorlarına kapalı sayfalar (ör. 404)
   type?: PageType; // schema.org sayfa türü
   crumbs?: { name: string; path: string }[]; // ana sayfadan sonraki kırıntılar (BreadcrumbList)
   graph?: Record<string, unknown>[]; // sayfaya özel ek yapısal veri düğümleri (ör. vaka: CreativeWork)

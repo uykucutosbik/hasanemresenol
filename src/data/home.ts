@@ -27,14 +27,11 @@ import arbysMobil from '../assets/work/arbys-mobil.webp';
 import rightpage from '../assets/work/rightpage-uzun.webp';
 import rightpageMobil from '../assets/work/rightpage-mobil.webp';
 import atolyeDikis from '../assets/atolye/atolye-dikis.jpg';
-import portreIgne from '../assets/atolye/portre-igne.jpg';
 import portreTakim from '../assets/portre/emre-takim.png';
 
 export const contact = {
   email: 'emre@hasanemresenol.com',
   linkedin: 'https://www.linkedin.com/in/hasan-emre-senol/',
-  cvTr: 'cv.pdf',
-  cvEn: 'cv-en.pdf',
 };
 
 // EN sayfalar Emre onaylayana kadar yok: false iken dil düğmesi ve hreflang bağlantıları basılmaz.
@@ -149,38 +146,6 @@ export const otherBrands: { group: string; brands: OtherBrand[] }[] = [
   { group: 'Eğitim', brands: [{ name: 'Atlas Yelken Kulübü', href: 'https://atlasyelken.com/' }] },
 ];
 
-export const corporate = {
-  title: 'Kurumsal platformlar',
-  intro:
-    'Gümrük, lojistik ve sağlık platformlarında ekiplere liderlik ettim. Doğru teknik kararı savundum, süreçleri düzenledim, ekibi hızlandıracak yapıları kurdum.',
-  items: [
-    {
-      slug: 'klinik365',
-      org: 'Klinik365',
-      platform: 'Hasta–doktor iletişim platformu',
-      role: 'Team Lead & Frontend Developer',
-      years: '2025',
-      line: "Angular 8 ile yazılmış platformu Angular 19'da sıfırdan yeniden yazdık; hazır temayı projeye özel bileşenlere dönüştürdüm.",
-    },
-    {
-      slug: 'bdh',
-      org: 'BDH',
-      platform: 'LTS (lojistik takip) ve CTS (cihaz takip)',
-      role: 'Senior Software Developer Team Lead',
-      years: '2023–2025',
-      line: "Bine yakın birikmiş destek ve hata talebini iki yılda 100'ün altına indirdik.",
-    },
-    {
-      slug: 'dscience',
-      org: 'DScience',
-      platform: 'Gümrük platformu',
-      role: 'Software Team Leader',
-      years: '2020–2022',
-      line: "Otomatik üretilen arayüzü yeniden yazmak yerine API'yi çekirdekte şekillendirdik; hazırladığım şablonlarla ekip 100'den fazla sayfa üretti.",
-    },
-  ],
-};
-
 export const process = {
   motto: 'Görünen her pikseli de görünmeyen her satırı da bir zanaatkâr özeniyle işlerim.',
   title: 'Nasıl çalışırım',
@@ -212,26 +177,6 @@ export const services = {
   ] as { t: string; span: [number, number]; d: string; k: string }[],
 };
 
-export const atelier = {
-  title: 'Atölye çalışmalarım',
-  motto: 'Web arayüzlerini el dikişi gibi işliyorum: sabırla, sağlam ve uzun ömürlü.',
-  intro:
-    'Kod yazmadığım zamanlarda deri işliyorum. Kesiyor, deliyor, her dikişi elle atıyorum. El dikişi makineden yavaştır ama çok daha sağlamdır; aynı sabrı kodda da arıyorum.',
-  image: atolyeDikis,
-  imageAlt: 'Emre deri bir dosyayı elle dikerken',
-  levgaardAlt: 'Levgaard',
-  levgaard: 'Hobi olarak sürdürdüğüm el dikişi deri çalışmalarımın adı.',
-  tosbaga: "Eşim Pelin'le kurduğumuz bebek ürünleri markası; sitesini ve görsellerini ben hazırladım.",
-};
-
-export const about = {
-  text:
-    "Ben Emre. 2007'de .NET eğitimiyle başladım; o günden beri tasarımla kodun buluştuğu yerde çalışıyorum. Oyun satış scriptiyle ilk büyük projemi kodladım. Atlas'ta ilk içerik yönetim panelimi yazdım, Woohoo Digital'de tanınmış markaların sitelerini kodladım, gümrük, lojistik ve sağlık platformlarında ekiplere liderlik ettim. Nisan 2026'dan beri kendi şirketimle çalışıyorum.",
-  quote: 'Bir sanat direktörü gibi bakarım, bir yazılımcı gibi işlerim.',
-  image: portreIgne,
-  imageAlt: 'Emre iğneye ip geçirirken',
-};
-
 export const contactSection = {
   title: 'Bir projeniz mi var?',
   text: 'Projenizi anlatın; nasıl ilerleyebileceğimize dair önerilerimle size döneyim.',
@@ -250,7 +195,7 @@ export const aboutPage = {
   lead: "Ben Emre. 16 yılı aşkın süredir markalar, ajanslar ve yazılım ekipleri için web arayüzleri tasarlıyor ve kodluyorum. Bir işe bir sanat direktörü gibi bakarım, bir yazılımcı gibi işlerim.",
   // Takım elbiseli portre; arka planı kaldırılmış saydam PNG (macOS Vision ile, kaynak: Pictures/Emre Senol.jpg)
   image: portreTakim,
-  imageAlt: 'Takım elbiseli, gözlüklü ve gülümseyen Emre',
+  imageAlt: "Takım elbiseli, gözlüklü ve gülümseyen Emre'nin çizimi",
   facts: [
     { n: '16+', t: 'yıl deneyim' },
     { n: '50+', t: 'marka sitesi' },
@@ -321,15 +266,17 @@ export const aboutPage = {
   craftTitle: 'Kodun dışında',
   craft: [
     'Kod yazmadığım zamanlarda deri işliyorum. Kesiyor, deliyor, her dikişi elle atıyorum. Levgaard, bu el dikişi çalışmalarımın adı.',
-    "Eşim Pelin'le bebek ürünleri markası Uykucu Tosbağa'yı kurduk; sitesini ve ürün görsellerini ben hazırladım.",
   ],
+  tosbaga: {
+    text: 'Uykucu Tosbağa, eşim Pelin ile beraber kurduğumuz bebek ürünleri markası. Sitesini ve ürün görsellerini ben hazırladım.',
+    logoAlt: 'Uykucu Tosbağa',
+    link: { label: 'uykucutosbaga.com', href: 'https://uykucutosbaga.com' },
+  },
   craftImage: atolyeDikis,
   craftImageAlt: 'Emre deri bir dosyayı elle dikerken',
   craftLogoAlt: 'Levgaard',
-  craftLink: { label: 'Uykucu Tosbağa', href: 'https://uykucutosbaga.com' },
   languagesTitle: 'Diller',
   languages: ['Türkçe: Ana dil', 'İngilizce: Orta-ileri'],
-  cvTitle: 'Özgeçmiş',
 };
 
 // ---------- İşler arşivi (/isler) ----------
@@ -450,7 +397,7 @@ export const privacyPage = {
       id: 'olcum',
       t: 'Ölçüm',
       p: [
-        'Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (CV indirme, e-posta, proje bağlantıları), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır.',
+        'Onay verirseniz ziyaret ettiğiniz bölümler, tıkladığınız bağlantılar (e-posta, LinkedIn, proje bağlantıları), cihaz türü ve yaklaşık konum Google Analytics ile ölçülür. Veriler Google LLC tarafından yurt dışındaki sunucularda işlenir ve yalnızca sitenin geliştirilmesi için kullanılır.',
         'Bunun dışında, çerez kullanmayan ve kişisel veri saklamayan Umami ile anonim ziyaret ve tıklama sayıları tutulur.',
       ],
     },

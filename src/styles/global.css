@@ -27,17 +27,8 @@
   --amb-k: 30%;
   --shadow-k: 0.22;
 
-  /* Atölye: iki modda aynı */
-  --at-bg: #171412;
-  --at-bronze: #c9a266;
-  --at-ink: #f1ebe0;
-  --at-mut: #cfc6b8;
-  --at-text: #e9e2d6;
-  --at-rule: #4a3e2e;
-
   --f-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --f-text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
-  --f-serif: 'Taviraj', Georgia, serif;
 
   --max: 1920px;
   --gx: clamp(20px, 5.5vw, 96px);

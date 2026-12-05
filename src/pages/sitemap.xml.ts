@@ -1,5 +1,5 @@
 // Site haritası: derlemede sayfa listesinden üretilir (vaka sayfaları caseStudies'ten).
-// /yedek ve 404 bilerek yok. EN sayfalar langs.en açılınca eklenir.
+// 404 bilerek yok. EN sayfalar langs.en açılınca eklenir.
 import type { APIRoute } from 'astro';
 import { caseStudies, projects } from '../data/home';
 

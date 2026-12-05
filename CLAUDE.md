@@ -24,7 +24,7 @@ npm run preview
 ## Yapı
 
 - `src/pages/index.astro` — ana sayfa, bölümleri sırayla dizer
-- `src/components/` — Header, Hero, Works, Corporate, Process, Services, Atelier, AboutShort, Contact
+- `src/components/` — Header, Hero, Works, Process, Services, Contact
 - `src/data/home.ts` — **bütün metinler burada**; bileşenlere metin gömme
 - `src/styles/global.css` — renk/yazı tokenları; açık/koyu mod `prefers-color-scheme` ile otomatik
 - `src/scripts/motion.ts` — Lenis + GSAP ScrollTrigger
@@ -37,10 +37,10 @@ npm run preview
 ## Tasarım (yön A, "Editoryal sakinlik")
 
 - Tam genişlik, içerik en fazla 1920 px, kenar boşluğu `--gx: clamp(20px, 5.5vw, 96px)`. Metin satırları 45–80 karakter.
-- Renkler `global.css` içinde. Vurgu: açıkta #2E4B3C, koyuda #F3C98B. Atölye bölümü iki modda da Levgaard zemini (#171412, bronz #C9A266).
-- Yazı: Bricolage Grotesque (başlıklar), Instrument Sans (metin), Taviraj (atölye mottosu ve Levgaard adı). Fontlar fontsource ile yerelden; Google Fonts bağlantısı ekleme.
+- Renkler `global.css` içinde. Vurgu: açıkta #2E4B3C, koyuda #F3C98B. Logo (isim) vurgu renginde.
+- Yazı: Bricolage Grotesque (başlıklar), Instrument Sans (metin). Fontlar fontsource ile yerelden; Google Fonts bağlantısı ekleme.
 - Telefon kırılımı 760 px.
-- Logo yok (marka logoları kullanılmaz). Levgaard'ın altıgen imzası portfolyonun genel motifi yapılmaz.
+- Logo yok (müşteri marka logoları kullanılmaz). İstisna: Emre'nin kendi markaları Levgaard ve Uykucu Tosbağa, yalnızca Hakkımda'daki "Kodun dışında" bölümünde. Levgaard'ın altıgen imzası portfolyonun genel motifi yapılmaz.
 
 ## Hareket kuralları
 
@@ -62,8 +62,8 @@ npm run preview
 
 ## Ölçüm
 
-GA4 (yalnızca çerez onayıyla) + Umami (çerezsiz). Olay adları canlı siteyle aynı kalır:
-`cv_download`, `contact_click`, `project_click`, `language_switch`, `work_filter`.
+GA4 (yalnızca çerez onayıyla) + Umami (çerezsiz). Olay adları canlı siteyle aynı kalır (v4'te CV indirme yok; `cv_download` kullanılmıyor):
+`contact_click`, `project_click`, `language_switch`, `work_filter`.
 Canlı sitedeki kurulum `main` dalındaki `index.html` içinde (GA kimliği, Umami website id, çerez bandı metinleri).
 
 ## Site haritası (plan)
@@ -87,6 +87,7 @@ SEO (sondaki "/" ile tek adres, JSON-LD, og.png, otomatik sitemap), eski #çapa 
 
 Sıradaki işler:
 - EN sayfalar (Emre onaylayınca; `home.ts` → `langs.en = true` dil düğmesini ve hreflang'i açar)
+- İleride: GitHub'da portfolyo hazırlanınca İletişim'e GitHub bağlantısı. Instagram kişisel hesap, sitede yer almaz.
 
 Emre'den beklenenler:
 - Mobil ekran görüntüleri (telefon mockup'ı); Popeyes masaüstü görüntüsü
