@@ -401,8 +401,12 @@ function pinWorks(): () => void {
   // aynı değişkeni yazınca geri kaydırmada değer takılı kalıyordu; bu yüzden doğrudan kaydırma konumundan
   // hesaplanır. Dizüstünün eğrisini izler (girişte payın ilk %75'i, çıkışta son %75'i) ve aynı 0.6 sn'lik
   // gecikmeyle yumuşatılır.
-  gsap.set(root, { '--eng': 0 });
+  gsap.set(root, { '--eng': 0, '--tone': 0 });
   const engTo = gsap.quickTo(root, '--eng', { duration: 0.6, ease: 'power3.out' });
+  // --tone (0–1): zemin tonu, ortam ışığı ve arkadaki yapılan iş yazısı (Works.astro). Eskiden giriş/çıkış
+  // zaman çizelgeleri yazıyordu; sayfa bölümün ortasında yenilenince çizelgeler çizilmediği için değer boş
+  // kalıyor ve hepsi kayboluyordu. --eng gibi kaydırma konumundan hesaplanır: giriş payında 0→1, çıkışta 1→0.
+  const toneTo = gsap.quickTo(root, '--tone', { duration: 0.6, ease: 'power3.out' });
   const easeIn = gsap.parseEase('power3.in');
   const easeOut = gsap.parseEase('power3.out');
   const engage = (self: ScrollTrigger) => {
@@ -411,6 +415,9 @@ function pinWorks(): () => void {
     const inP = gsap.utils.clamp(0, 1, (y - self.start) / headPx() / 0.75);
     const outP = gsap.utils.clamp(0, 1, ((y - (self.end - tailPx())) / tailPx() - 0.25) / 0.75);
     engTo(Math.min(easeOut(inP), 1 - easeIn(outP)));
+    const toneIn = gsap.utils.clamp(0, 1, (y - self.start) / headPx());
+    const toneOut = gsap.utils.clamp(0, 1, (y - (self.end - tailPx())) / tailPx());
+    toneTo(Math.min(toneIn, 1 - toneOut));
   };
   const st = ScrollTrigger.create({
     trigger: root,
@@ -457,8 +464,7 @@ function pinWorks(): () => void {
   });
   if (laptop) enter.fromTo(laptop, { x: away, opacity: 0 }, { x: 0, opacity: 1, ease: 'power3.out', duration: 0.75 }, 0);
   if (phone) enter.fromTo(phone, { x: away, opacity: 0 }, { x: 0, opacity: 1, ease: 'power3.out', duration: 0.75 }, 0.25);
-  // Zemin tonu ve ortam ışığı girişle birlikte belirir (Works.astro, --tone)
-  enter.fromTo(root, { '--tone': 0 }, { '--tone': 1, ease: 'none', duration: 1 }, 0);
+  // Zemin tonu ve ortam ışığı (--tone) yukarıdaki engage içinde kaydırma konumundan yazılır
 
   // Fare paralaksı: imleç bölümde dolaşırken cihazlar hafifçe izler (yalnızca hassas işaretçide)
   const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -491,7 +497,6 @@ function pinWorks(): () => void {
   const out = { x: away, opacity: 0, ease: 'power3.in', duration: 0.75, immediateRender: false };
   if (phone) exit.fromTo(phone, { x: 0, opacity: 1 }, { ...out }, 0);
   if (laptop) exit.fromTo(laptop, { x: 0, opacity: 1 }, { ...out }, 0.25);
-  exit.fromTo(root, { '--tone': 1 }, { '--tone': 0, ease: 'none', duration: 1, immediateRender: false }, 0);
 
   // Seçim çizgileri: bölüm girerken dikilir, pin bitip bölüm ekrandan çıkınca sökülür.
   // Bitiş, pinin süresini içersin diye pinin sonuna göre hesaplanır.
@@ -516,8 +521,8 @@ function pinWorks(): () => void {
     root.removeEventListener('pointermove', onPointer);
     root.removeEventListener('pointerleave', onPointerLeave);
     if (devices) ['--px', '--py', '--sp'].forEach((v) => devices.style.removeProperty(v));
+    gsap.killTweensOf(root, '--eng,--tone');
     root.style.removeProperty('--tone');
-    gsap.killTweensOf(root, '--eng');
     root.style.removeProperty('--eng');
     exit.scrollTrigger?.kill();
     exit.kill();

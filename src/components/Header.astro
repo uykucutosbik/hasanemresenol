@@ -13,7 +13,7 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
 
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
   <div class="bar">
-    <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE<br />ŞENOL</a>
+    <a class="logo" href={url()} aria-label="Hasan Emre Şenol, ana sayfa">H. EMRE ŞENOL</a>
     <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="ana-menu" hidden>
       Menü
     </button>
@@ -54,6 +54,7 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
   .site-header {
     --p: 0;
     --pad-y: 28px;
+    --logo-size: 17px; /* telefon; tablet ve masaüstünde aşağıda büyür */
     --pill: min(100% - 32px, 640px);
     --pill-top: 14px;
     --pill-x: 26px;
@@ -61,8 +62,8 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
     --open: 0.55s;
     position: relative;
     z-index: 50;
-    /* çubuğun tam genişlikteki yüksekliği: iki satır logo + dikey boşluk */
-    min-height: calc(2 * var(--pad-y) + 2 * 1.25 * 13px);
+    /* çubuğun tam genişlikteki yüksekliği: tek satır logo + dikey boşluk */
+    min-height: calc(2 * var(--pad-y) + 1.25 * var(--logo-size));
   }
   /* Menü açıkken çubuk her konumda kart biçimini alır (header.ts'in yazdığı değeri ezer) */
   .site-header.is-open {
@@ -102,12 +103,17 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
     backdrop-filter: blur(calc(var(--p) * 22px)) saturate(calc(1 + var(--p) * 0.8));
   }
 
+  @media (min-width: 761px) {
+    .site-header {
+      --logo-size: 20px;
+    }
+  }
   .logo {
     text-decoration: none;
     font-family: var(--f-display);
     font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 0.24em;
+    font-size: var(--logo-size);
+    letter-spacing: 0.2em;
     line-height: 1.25;
     white-space: nowrap;
   }

@@ -73,6 +73,7 @@ const fullTitle = hero.lines.join(' ');
   .skill {
     display: flex;
     align-items: center;
+    white-space: nowrap; /* çok kelimeli beceriler (ör. "Yapay zeka otomasyon") tek satırda kalır */
     transition: color 0.5s;
   }
   .skill + .skill::before {

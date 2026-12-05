@@ -55,7 +55,7 @@ export const seo = {
 };
 
 export const hero = {
-  skills: ['Tasarım', 'Frontend', '.NET backend', 'Ekip liderliği', 'El işçiliği'],
+  skills: ['Tasarım', 'Frontend', 'Backend', 'Yapay zeka otomasyon', 'Ekip liderliği', 'El işçiliği'],
   // Satır kırılımı tasarımdaki gibi iki parça
   lines: ['16 yıldır markalar ve ajanslar için', 'web arayüzleri tasarlıyor ve kodluyorum.'],
   cue: 'İşlerimi görün',

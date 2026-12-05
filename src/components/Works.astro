@@ -5,6 +5,7 @@ import { url } from '../lib/url';
 
 const first = projects[0];
 const imgSizes = '(min-width: 761px) 40vw, 92vw';
+const two = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="isler" class="works" data-works aria-labelledby="isler-baslik" style={`--n:${projects.length}`}>
@@ -13,6 +14,12 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     <div class="list-wrap">
       <span class="rule sel-line sel-top" data-line aria-hidden="true"></span>
       <span class="rule sel-line sel-bottom" data-line aria-hidden="true"></span>
+      <!-- Seçili satırın solunda, dikişlerin arasında numara. Rakamlar alt alta dizili bir şerittir;
+           --idx (works.ts) değişince şerit kayar, sayaç gibi döner. Yalnızca sabitlenen modda görünür. -->
+      <span class="sel-num" aria-hidden="true">
+        <span class="sel-num-win"><span class="sel-num-reel">{projects.map((_, i) => <span>{two(i + 1)}</span>)}</span></span>
+        <span class="sel-num-of">/ {two(projects.length)}</span>
+      </span>
       <ol class="list" data-list>
         {
           projects.map((p, i) => {
@@ -32,7 +39,8 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
                 <span class="info">
                   <span class="nm name">{p.name}</span>
                   <span class="meta">
-                    {p.role} · {p.tag}
+                    <span class="meta-role">{p.role} · </span>
+                    {p.tag}
                   </span>
                   <span class="thumb" aria-hidden="true">
                     <span class="thumb-bar">
@@ -60,6 +68,22 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     </div>
 
     <figure class="preview" aria-hidden="true" data-preview>
+      <!-- Yapılan iş, jenerik satırları gibi: mockup'ların arkasında büyük ve soluk, her rol bir satır.
+           Her iş bir katman (data-layer): works.ts etkin olana is-on, sonrakilere is-after verir; satırlar sırayla
+           yer değiştirir. Böylece satırdaki etikette yalnızca firma kalır, iş ile firma yan yana karışmaz. -->
+      <span class="role-bg">
+        {
+          projects.map((p, i) => (
+            <span class:list={['role-layer', { 'is-on': i === 0, 'is-after': i > 0 }]} data-layer={i}>
+              {p.role.split(/,\s*/).map((r, l) => (
+                <span class="role-line" style={`--l:${l}`}>
+                  {r}
+                </span>
+              ))}
+            </span>
+          ))
+        }
+      </span>
       <div class="devices">
         <div class="laptop">
           <div class="lid">
@@ -402,6 +426,14 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     background: radial-gradient(closest-side, color-mix(in srgb, var(--amb) var(--amb-k), transparent), transparent);
     opacity: var(--tone, 1);
   }
+  /* Sabitlenen modda hale ve zemin tonu girişte 0'dan başlar. --tone'u motion.ts ancak sabitleme başlayınca yazar;
+     varsayılan burada verilmezse sayfa ilk açıldığında hale tam görünür gelir, giriş başlayınca söner ve yeniden belirir.
+     JS gelmezse html.motion kalkar ve hale görünür kalır. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    :global(html.motion) .works {
+      --tone: 0;
+    }
+  }
 
   /* ---------- Cihazlar ---------- */
   .devices {
@@ -703,6 +735,113 @@ const imgSizes = '(min-width: 761px) 40vw, 92vw';
     font-size: 14px;
     color: var(--mut);
   }
+  /* Sabitlenen modda sayaç, seçili satırdaki numarayla gösterilir */
+  .is-pinned .counter {
+    display: none;
+  }
+
+  /* ---------- Arkada yapılan iş ---------- */
+  /* Yalnızca sabitlenen modda; diğer modlarda rol satırdaki etikette yazar */
+  .role-bg {
+    display: none;
+  }
+  .is-pinned .role-bg {
+    position: absolute;
+    z-index: -1;
+    /* Satırlar dizüstünün üstüne yaslanır ve yukarı doğru dizilir; son satırın alt ucu cihazın arkasına girer */
+    left: -2%;
+    bottom: calc(100% - 0.24em);
+    display: grid;
+    pointer-events: none;
+    font-family: var(--f-display);
+    font-size: clamp(48px, 5.4vw, 108px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--amb) 22%, var(--ink));
+    /* Hale gibi bölüme girişle belirir (--tone) */
+    opacity: calc(var(--tone, 1) * 0.1);
+  }
+  .role-layer {
+    grid-area: 1 / 1;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+  }
+  .role-line {
+    opacity: 0;
+    transform: translateY(40%);
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: calc(var(--l) * 0.07s);
+  }
+  .role-layer:not(.is-after):not(.is-on) .role-line {
+    transform: translateY(-40%);
+    transition-delay: 0s;
+  }
+  .role-layer.is-on .role-line {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.12s + var(--l) * 0.07s);
+  }
+  /* Rol arkada yazdığı için satır etiketinde yalnızca firma görünür; ekran okuyucu rolü yine okur */
+  .is-pinned .meta-role {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------- Seçili satırda numara ---------- */
+  .sel-num {
+    display: none;
+  }
+  .is-pinned .sel-num {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+    font-family: var(--f-display);
+    font-variant-numeric: tabular-nums;
+    /* Girişte satırla birlikte belirir; giriş başında satır adı soldayken üst üste binmesin */
+    opacity: calc(var(--eng, 1) * var(--eng, 1));
+  }
+  .sel-num-win {
+    display: block;
+    height: 1em;
+    overflow: clip;
+    font-size: clamp(44px, 4.6vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    /* Editoryal sayfa numarası gibi geri planda: adın önüne geçmez */
+    color: color-mix(in srgb, var(--ink) 24%, transparent);
+  }
+  .sel-num-reel {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--idx, 0) * -1em));
+    transition: transform 0.9s var(--ease-out);
+  }
+  .sel-num-reel > span {
+    height: 1em;
+  }
+  .sel-num-of {
+    padding-top: 0.5em;
+    font-size: 14px;
+    color: color-mix(in srgb, var(--ink) 38%, transparent);
+    letter-spacing: 0.02em;
+  }
+
 
   /* ---------- Diğer işler: tek şerit ---------- */
   .others {
