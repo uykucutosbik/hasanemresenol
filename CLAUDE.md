@@ -78,20 +78,30 @@ Canlı sitedeki kurulum `main` dalındaki `index.html` içinde (GA kimliği, Uma
 
 Eski tek sayfalık sitenin bağlantıları (#isler gibi) yeni adreslere yönlendirilecek.
 
-## Durum (4 Aralık 2026)
+## Durum (5 Aralık 2026)
 
 Bitti: Astro kurulumu, ana sayfa 8 bölüm, hareket katmanı, 404.
 
-Bitti (ek): Hakkımda, İşler (filtreli arşiv), İletişim, Gizlilik, 11 vaka sayfası, çerez bandı + GA4 + Umami,
+Bitti (ek): Hakkımda, İşler (filtreli arşiv), İletişim, Gizlilik, 20 vaka sayfası, çerez bandı + GA4 + Umami,
 SEO (sondaki "/" ile tek adres, JSON-LD, og.png, otomatik sitemap), eski #çapa bağlantılarının yönlendirmesi.
+
+Vaka sayfaları:
+- `projects` (ana sayfadaki 11 iş) + `archiveProjects` (yalnızca arşivden açılan 9 serbest/ortaklık işi) = `caseProjects`;
+  vaka sayfası ve site haritası `caseProjects`'ten üretilir. Metin `caseStudies`'te, arşiv kartındaki `case:` sayfaya bağlar.
+- Woohoo işlerinden ana sayfadaki 6'sı dışında vaka sayfası yapılmaz; doğrudan kendi sitelerine bağlanır (Emre'nin kararı).
+- Görüntüler: `<slug>-uzun.webp` (1440 genişlik, tam sayfa) ve `<slug>-mobil.webp` (780 genişlik), kart `<slug>.webp` (880×550).
+  WebP en fazla 16000 px yükseklik; daha uzunu kırpılır ya da küçültülür. Tam sayfa çekimde pencere büyütülmez
+  (100vh açılış alanları bozulur), sayfa parça parça çekilip birleştirilir. Çerez bandı varsa "Reddet".
+- Hakkımda portresi: Emre'nin kalem çiziminden (potrace) üretilen `src/assets/portre/emre-cizim.svg`; koyu modda
+  figür siluetine krem kâğıt (`.paper`) girer.
 
 Sıradaki işler:
 - EN sayfalar (Emre onaylayınca; `home.ts` → `langs.en = true` dil düğmesini ve hreflang'i açar)
 - İleride: GitHub'da portfolyo hazırlanınca İletişim'e GitHub bağlantısı. Instagram kişisel hesap, sitede yer almaz.
 
 Emre'den beklenenler:
-- Mobil ekran görüntüleri (telefon mockup'ı); Popeyes masaüstü görüntüsü
-- Kala Film ve Kinkin Film yılları
+- Popeyes masaüstü görüntüsü
+- Kala Film ve Kinkin Film yılları; Kala Film görselleri hâlâ küçük yer tutucu (yeniden çekilecek)
 - Hakkımda metnine eklenmek istenen "ilk sistem kuranlardan" cümlesinin netleşmesi
 
 Netleşenler (5 Aralık 2026):
@@ -100,6 +110,8 @@ Netleşenler (5 Aralık 2026):
 - Filminn: Domainhizmetleri ile. Hedef Filo, Tanoto İhale, Maslak Sigorta: Woohoo Digital ile. O'Dürüm: serbest.
 - "20+ geliştiriciye mentorluk" doğru (DScience ve öncesi). İsveççe dil listesinden çıktı.
 - Yapay zeka otomasyon: Uykucu Tosbağa'da ve kendi işlerinde kuruyor, n8n gibi araçları deniyor.
+- Atlas'ın yeni sitesi şimdilik atlasedu.hasanemresenol.com'da (görüntüler oradan); "Siteyi aç" yayına geçene kadar atlasedu.com.
+- Bulunamayan adresler sitenin 404 sayfasını gösteriyor ama yanıt kodu 200 (`src/pages/web.config.ts`, `responseMode="ExecuteURL"`); ana yayından önce düzeltilmeli.
 - Levgaard imzası: src/assets/levgaard-acik.svg (özgün renk) ve levgaard-koyu.svg (bronz); yalnızca Levgaard'ın anıldığı yerde.
 
 ## Kaynaklar
