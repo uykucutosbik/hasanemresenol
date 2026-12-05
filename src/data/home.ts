@@ -26,6 +26,24 @@ import arbys from '../assets/work/arbys-uzun.webp';
 import arbysMobil from '../assets/work/arbys-mobil.webp';
 import rightpage from '../assets/work/rightpage-uzun.webp';
 import rightpageMobil from '../assets/work/rightpage-mobil.webp';
+import dgrtasarim from '../assets/work/dgrtasarim-uzun.webp';
+import dgrtasarimMobil from '../assets/work/dgrtasarim-mobil.webp';
+import airays from '../assets/work/airays-uzun.webp';
+import airaysMobil from '../assets/work/airays-mobil.webp';
+import threeTwoOne from '../assets/work/3two1-uzun.webp';
+import threeTwoOneMobil from '../assets/work/3two1-mobil.webp';
+import atlasyelken from '../assets/work/atlasyelken-uzun.webp';
+import atlasyelkenMobil from '../assets/work/atlasyelken-mobil.webp';
+import odurum from '../assets/work/odurum-uzun.webp';
+import odurumMobil from '../assets/work/odurum-mobil.webp';
+import publicfilm from '../assets/work/publicfilm-uzun.webp';
+import publicfilmMobil from '../assets/work/publicfilm-mobil.webp';
+import filminn from '../assets/work/filminn-uzun.webp';
+import filminnMobil from '../assets/work/filminn-mobil.webp';
+import siltab from '../assets/work/siltab-uzun.webp';
+import siltabMobil from '../assets/work/siltab-mobil.webp';
+import yorjinal from '../assets/work/yorjinal-uzun.webp';
+import yorjinalMobil from '../assets/work/yorjinal-mobil.webp';
 import atolyeDikis from '../assets/atolye/atolye-dikis.jpg';
 import portreTakim from '../assets/portre/emre-takim.png';
 
@@ -86,6 +104,22 @@ export const projects: Project[] = [
   { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'isler/arbys', role: 'Frontend', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
   { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'isler/rightpage', role: 'Frontend', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
 ];
+
+// Ana sayfada yer almayan, yalnızca İşler arşivinden açılan vaka sayfaları (serbest ve iş ortaklığı işleri).
+// Woohoo Digital işlerinin geri kalanı vaka sayfası olmadan doğrudan kendi sitelerine bağlanır.
+export const archiveProjects: Project[] = [
+  { slug: 'dgr-tasarim', name: 'DGR Tasarım', url: 'dgrtasarim.com', role: 'Tema uyarlama, Frontend', tag: 'Serbest', image: dgrtasarim, mobileImage: dgrtasarimMobil },
+  { slug: 'airays', name: 'Airays', url: 'airays.com', role: 'Frontend', tag: 'Serbest', image: airays, mobileImage: airaysMobil },
+  { slug: '3two1-production', name: '3Two1 Production', url: '3two1.pro', role: 'Tema uyarlama, Frontend, Backend, Yönetim paneli', tag: 'Serbest', image: threeTwoOne, mobileImage: threeTwoOneMobil },
+  { slug: 'odurum', name: "O'Dürüm", url: 'odurum.com', role: 'Frontend', tag: 'Serbest', image: odurum, mobileImage: odurumMobil },
+  { slug: 'public-film', name: 'Public Film', url: 'publicfilm.com.tr', role: 'Tema uyarlama, Frontend, Backend, Yönetim paneli', tag: 'Domainhizmetleri ile', image: publicfilm, mobileImage: publicfilmMobil },
+  { slug: 'filminn', name: 'Filminn', url: 'filminn.tr', role: 'Tasarım, Frontend, Backend, Yönetim paneli', tag: 'Domainhizmetleri ile', image: filminn, mobileImage: filminnMobil },
+  { slug: 'siltab', name: 'Siltab', url: 'siltab.com.tr', role: 'Frontend, Backend, Yönetim paneli', tag: 'Rightpage ile', image: siltab, mobileImage: siltabMobil },
+  { slug: 'yorjinal', name: 'Yorjinal', url: 'yorjinal.com', role: 'Frontend, Backend, Yönetim paneli', tag: 'Rightpage ile', image: yorjinal, mobileImage: yorjinalMobil },
+  { slug: 'atlas-yelken', name: 'Atlas Yelken Kulübü', url: 'atlasyelken.com', role: 'Tasarım, Frontend, Backend, Yönetim paneli', tag: 'Serbest', image: atlasyelken, mobileImage: atlasyelkenMobil },
+];
+// Vaka sayfası üretilen bütün işler: ana sayfadakiler + arşivdekiler
+export const caseProjects: Project[] = [...projects, ...archiveProjects];
 
 // Diğer işler: her marka ayrı; href yalnızca adresi doğrulanmış olanlarda (yoksa düz metin)
 export interface OtherBrand {
@@ -328,21 +362,21 @@ export const workPage = {
     { slug: 'tiklagelsin', name: 'TıklaGelsin.com', sector: 'Yemek siparişi', who: 'woohoo' },
     { slug: 'ustadonerci', name: 'Usta Dönerci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustadonerci.com/' },
     { slug: 'ustapideci', name: 'Usta Pideci', sector: 'Restoran', who: 'woohoo', href: 'https://www.ustapideci.com.tr/' },
-    { slug: 'odurum', name: "O'Dürüm", sector: 'Restoran', who: 'serbest', href: 'https://www.odurum.com/' },
+    { slug: 'odurum', name: "O'Dürüm", sector: 'Restoran', who: 'serbest', href: 'https://www.odurum.com/', case: 'isler/odurum' },
     { slug: 'firat', name: 'Fırat', sector: 'Boru ve plastik', who: 'woohoo', href: 'https://www.firat.com/' },
     { slug: 'firatpen', name: 'Fıratpen', sector: 'PVC pencere', who: 'woohoo', href: 'https://www.firatpen.com.tr/' },
     { slug: 'tanoto2', name: 'Tanoto 2. El', sector: 'İkinci el otomotiv', who: 'woohoo', href: 'https://www.tanoto2.com.tr/' },
     { slug: 'tanotoihale', name: 'Tanoto İhale', sector: 'Araç ihale', who: 'woohoo', href: 'https://www.tanotoihale.com.tr/' },
     { slug: 'hedeffilo', name: 'Hedef Filo', sector: 'Filo kiralama', who: 'woohoo' },
     { slug: 'maslaksigorta', name: 'Maslak Sigorta', sector: 'Sigorta', who: 'woohoo', href: 'https://maslaksigorta.com.tr/' },
-    { slug: 'dgrtasarim', name: 'DGR Tasarım', sector: 'Mimarlık', who: 'serbest', href: 'https://dgrtasarim.com/' },
-    { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'rightpage', href: 'https://siltab.com.tr/' },
-    { slug: 'airays', name: 'Airays', sector: 'Uçak bileti', who: 'serbest', href: 'https://www.airays.com/' },
-    { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'rightpage', href: 'https://www.yorjinal.com/' },
-    { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'domainhizmetleri', href: 'https://publicfilm.com.tr/' },
-    { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'domainhizmetleri', href: 'https://www.filminn.tr/' },
-    { slug: '3two1', name: '3Two1 Production', sector: 'Drone, fotoğraf, video', who: 'serbest', href: 'https://3two1.pro/' },
-    { slug: 'atlasyelken', name: 'Atlas Yelken Kulübü', sector: 'Yelken kulübü', who: 'serbest', href: 'https://atlasyelken.com/' },
+    { slug: 'dgrtasarim', name: 'DGR Tasarım', sector: 'Mimarlık', who: 'serbest', href: 'https://dgrtasarim.com/', case: 'isler/dgr-tasarim' },
+    { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'rightpage', href: 'https://siltab.com.tr/', case: 'isler/siltab' },
+    { slug: 'airays', name: 'Airays', sector: 'Uçak bileti', who: 'serbest', href: 'https://www.airays.com/', case: 'isler/airays' },
+    { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'rightpage', href: 'https://www.yorjinal.com/', case: 'isler/yorjinal' },
+    { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'domainhizmetleri', href: 'https://publicfilm.com.tr/', case: 'isler/public-film' },
+    { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'domainhizmetleri', href: 'https://www.filminn.tr/', case: 'isler/filminn' },
+    { slug: '3two1', name: '3Two1 Production', sector: 'Drone, fotoğraf, video', who: 'serbest', href: 'https://3two1.pro/', case: 'isler/3two1-production' },
+    { slug: 'atlasyelken', name: 'Atlas Yelken Kulübü', sector: 'Yelken kulübü', who: 'serbest', href: 'https://atlasyelken.com/', case: 'isler/atlas-yelken' },
   ] as ArchiveItem[],
 };
 
@@ -654,6 +688,171 @@ export const caseStudies: CaseStudy[] = [
       {
         t: 'Ne yaptım',
         p: ["Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm ve sitenin frontend'ini kodladım."],
+      },
+    ],
+  },
+  // Arşiv vakaları (archiveProjects)
+  {
+    slug: 'odurum',
+    summary: "Dürüm restoranı O'Dürüm'ün sitesi. Sitenin frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Frontend' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıl', v: '2020' },
+      { k: 'Sektör', v: 'Restoran' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Bu projede yalnızca frontend kodlamasını üstlendim.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'public-film',
+    summary: "Reklam filmi prodüksiyon şirketi Public Film'in sitesi. Temel bir temadan yola çıkıp siteyi sıfırdan uyarladım, yönetim paneline kadar kurdum.",
+    facts: [
+      { k: 'Rol', v: 'Tema uyarlama, Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Domainhizmetleri ile' },
+      { k: 'Yıl', v: '2022' },
+      { k: 'Sektör', v: 'Reklam filmi' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Basic bir temayı temel alıp siteyi markaya göre sıfırdan uyarladım; frontend'ini ve backend'ini kodladım.",
+          "İçeriklerin güncellenmesi için yönetim panelini kurdum.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'filminn',
+    summary: "Film prodüksiyon şirketi Filminn'in sitesi. Tasarımından yönetim paneline kadar bütün süreç bendeydi.",
+    facts: [
+      { k: 'Rol', v: 'Tasarım, Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Domainhizmetleri ile' },
+      { k: 'Yıl', v: '2024' },
+      { k: 'Sektör', v: 'Film prodüksiyon' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Sitenin arayüzünü tasarladım, frontend'ini ve backend'ini kodladım.",
+          "İçeriklerin güncellenmesi için yönetim panelini kurdum.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'siltab',
+    summary: "Ayakkabı markası Siltab'ın sitesi. Frontend'ini, backend'ini ve yönetim panelini kurdum.",
+    facts: [
+      { k: 'Rol', v: 'Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Rightpage ile' },
+      { k: 'Yıl', v: '2017' },
+      { k: 'Sektör', v: 'Ayakkabı' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Gelen tasarımı arayüze dönüştürdüm, frontend'ini ve backend'ini kodladım.",
+          "İçeriklerin güncellenmesi için yönetim panelini kurdum.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'yorjinal',
+    summary: "Organizasyon ve gezi şirketi Yorjinal'in sitesi. Frontend'ini, backend'ini ve yönetim panelini kurdum.",
+    facts: [
+      { k: 'Rol', v: 'Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Rightpage ile' },
+      { k: 'Yıl', v: '2017' },
+      { k: 'Sektör', v: 'Organizasyon ve gezi' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Gelen tasarımı arayüze dönüştürdüm, frontend'ini ve backend'ini kodladım.",
+          "İçeriklerin güncellenmesi için yönetim panelini kurdum.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dgr-tasarim',
+    summary: "Mimarlık ve dekorasyon ofisi DGR Tasarım'ın sitesi. Hazır bir temayı markanın kimliğine göre yeniden düzenledim.",
+    facts: [
+      { k: 'Rol', v: 'Tema uyarlama, Frontend' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıl', v: '2026' },
+      { k: 'Sektör', v: 'Mimarlık' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: ["Hazır bir temayı DGR Tasarım'ın kimliğine göre görsel olarak yeniden düzenledim ve sitenin frontend'ini kodladım."],
+      },
+    ],
+  },
+  {
+    slug: 'airays',
+    summary: "Uçak bileti satış sitesi Airays. Sitenin frontend'ini kodladım.",
+    facts: [
+      { k: 'Rol', v: 'Frontend' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıl', v: '2019' },
+      { k: 'Sektör', v: 'Uçak bileti' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: ["Bu projede yalnızca frontend kodlamasını üstlendim."],
+      },
+    ],
+  },
+  {
+    slug: '3two1-production',
+    summary: "Drone, fotoğraf ve video prodüksiyonu yapan 3Two1 Production'ın sitesi. Temadan yönetim paneline kadar kurulumun tamamını üstlendim.",
+    facts: [
+      { k: 'Rol', v: 'Tema uyarlama, Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıl', v: '2025' },
+      { k: 'Sektör', v: 'Drone, fotoğraf, video' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Hazır bir temayı markanın kimliğine göre yeniden düzenledim, frontend'ini ve backend'ini kodladım.",
+          'İçeriklerin güncellenmesi için yönetim panelini kurdum.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'atlas-yelken',
+    summary: "Atlas Yelken Kulübü'nün sitesi. Tasarımından yönetim paneline kadar bütün süreç bendeydi.",
+    facts: [
+      { k: 'Rol', v: 'Tasarım, Frontend, Backend, Yönetim paneli' },
+      { k: 'Çalışma', v: 'Serbest' },
+      { k: 'Yıl', v: '2014' },
+      { k: 'Sektör', v: 'Yelken kulübü' },
+    ],
+    sections: [
+      {
+        t: 'Ne yaptım',
+        p: [
+          "Sitenin arayüzünü tasarladım, frontend'ini ve backend'ini kodladım.",
+          'Kulübün içeriklerini yönetmesi için yönetim panelini kurdum.',
+        ],
       },
     ],
   },

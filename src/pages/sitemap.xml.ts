@@ -1,7 +1,7 @@
 // Site haritası: derlemede sayfa listesinden üretilir (vaka sayfaları caseStudies'ten).
 // 404 bilerek yok. EN sayfalar langs.en açılınca eklenir.
 import type { APIRoute } from 'astro';
-import { caseStudies, projects } from '../data/home';
+import { caseStudies, caseProjects as projects } from '../data/home';
 
 export const GET: APIRoute = ({ site }) => {
   const root = (site?.toString() ?? 'https://hasanemresenol.com/').replace(/\/?$/, '/');
