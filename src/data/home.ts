@@ -76,18 +76,18 @@ export interface Project {
 // Sıra Emre'nin belirlediği gibi. href'i olmayan satırlar bağlantı olmaz.
 // href 'isler/<slug>' olanların vaka sayfası var (caseStudies); canlı siteye vaka sayfasındaki "Siteyi aç" götürür.
 export const projects: Project[] = [
-  { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', url: 'atlasedu.com', href: 'isler/atlasedu', role: 'UI/UX tasarım, Front-End', tag: 'Serbest · Devam ediyor', image: atlasedu, mobileImage: atlaseduMobil },
-  { slug: 'kinkin-film', name: 'KIN KIN Film', url: 'kinkin.ist', href: 'isler/kinkin-film', role: 'Front-End, Yönetim Paneli', tag: 'Serbest', image: kinkin, mobileImage: kinkinMobil },
-  { slug: 'kala-film', name: 'Kala Film', url: 'kalafilm.com', href: 'isler/kala-film', role: 'Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: kalafilm, mobileImage: kalafilmMobil },
-  { slug: 'o3-medya', name: 'O3 Medya', url: 'o3medya.com', href: 'isler/o3-medya', role: 'Tasarım, Front-End, Yönetim Paneli', tag: 'Domainhizmetleri ile', image: o3medya, mobileImage: o3medyaMobil },
+  { slug: 'atlasedu', name: 'Atlas Yurtdışı Eğitim', url: 'atlasedu.com', href: 'isler/atlasedu', role: 'Tasarım, Frontend', tag: 'Serbest · Devam ediyor', image: atlasedu, mobileImage: atlaseduMobil },
+  { slug: 'kinkin-film', name: 'KIN KIN Film', url: 'kinkin.ist', href: 'isler/kinkin-film', role: 'Frontend, Yönetim paneli', tag: 'Serbest', image: kinkin, mobileImage: kinkinMobil },
+  { slug: 'kala-film', name: 'Kala Film', url: 'kalafilm.com', href: 'isler/kala-film', role: 'Frontend, Yönetim paneli', tag: 'Domainhizmetleri ile', image: kalafilm, mobileImage: kalafilmMobil },
+  { slug: 'o3-medya', name: 'O3 Medya', url: 'o3medya.com', href: 'isler/o3-medya', role: 'Tasarım, Frontend, Yönetim paneli', tag: 'Domainhizmetleri ile', image: o3medya, mobileImage: o3medyaMobil },
   // Woohoo Digital dönemi. Canlı sitelerin hâlâ Emre'nin sürümü olup olmadığı kontrol edilecek.
-  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'isler/tiktak', role: 'Front-End', tag: 'Woohoo Digital ile', image: tiktak, mobileImage: tiktakMobil },
-  { slug: 'nuhun-ankara-makarnasi', name: "Nuh'un Ankara Makarnası", url: 'nuh.com.tr', href: 'isler/nuhun-ankara-makarnasi', role: 'Front-End', tag: 'Woohoo Digital ile', image: nuh, mobileImage: nuhMobil },
-  { slug: 'nobel', name: 'Nobel İlaç', url: 'nobel.com.tr', href: 'isler/nobel', role: 'Front-End', tag: 'Woohoo Digital ile', image: nobel, mobileImage: nobelMobil },
-  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'isler/popeyes', role: 'Front-End', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
-  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'isler/sbarro', role: 'Front-End', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
-  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'isler/arbys', role: 'Front-End', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
-  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'isler/rightpage', role: 'Front-End', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
+  { slug: 'tiktak', name: 'Tiktak', url: 'tiktakkirala.com', href: 'isler/tiktak', role: 'Frontend', tag: 'Woohoo Digital ile', image: tiktak, mobileImage: tiktakMobil },
+  { slug: 'nuhun-ankara-makarnasi', name: "Nuh'un Ankara Makarnası", url: 'nuh.com.tr', href: 'isler/nuhun-ankara-makarnasi', role: 'Frontend', tag: 'Woohoo Digital ile', image: nuh, mobileImage: nuhMobil },
+  { slug: 'nobel', name: 'Nobel İlaç', url: 'nobel.com.tr', href: 'isler/nobel', role: 'Frontend', tag: 'Woohoo Digital ile', image: nobel, mobileImage: nobelMobil },
+  { slug: 'popeyes', name: 'Popeyes Türkiye', url: 'popeyes.com.tr', href: 'isler/popeyes', role: 'Frontend', tag: 'Woohoo Digital ile', image: popeyes, mobileImage: popeyesMobil },
+  { slug: 'sbarro', name: 'Sbarro Türkiye', url: 'sbarro.com.tr', href: 'isler/sbarro', role: 'Frontend', tag: 'Woohoo Digital ile', image: sbarro, mobileImage: sbarroMobil },
+  { slug: 'arbys', name: "Arby's Türkiye", url: 'arbys.com.tr', href: 'isler/arbys', role: 'Frontend', tag: 'Woohoo Digital ile', image: arbys, mobileImage: arbysMobil },
+  { slug: 'rightpage', name: 'Rightpage', url: 'rightpage.com.tr', href: 'isler/rightpage', role: 'Frontend', tag: 'Rightpage ile', image: rightpage, mobileImage: rightpageMobil },
 ];
 
 // Diğer işler: her marka ayrı; href yalnızca adresi doğrulanmış olanlarda (yoksa düz metin)
@@ -95,6 +95,13 @@ export interface OtherBrand {
   name: string;
   href?: string;
 }
+// İşler bölümünün başlıkları (ana sayfa)
+export const worksSection = {
+  title: 'Çalıştığım işler',
+  others: 'Diğer işler',
+  all: 'Tüm işler',
+};
+
 export const otherBrands: { group: string; brands: OtherBrand[] }[] = [
   {
     group: 'Yemek ve restoran',
@@ -187,7 +194,7 @@ export const process = {
   principles: [
     { t: 'Görünmeyen detay', d: 'Güvenlik, hız, renk uyumu, her ekran boyutunda doğru hizalama. Yayına yalnızca gerçekten kullanılan kodu çıkarırım.' },
     { t: 'Sabır', d: 'Kalite sabırla işlenir. Yılların deneyimiyle her projeyi aceleye getirmeden, ayrıntısına özen göstererek ilerletirim.' },
-    { t: 'Sınırlı iş yükü', d: 'Aynı anda az sayıda projeye odaklanırım. Böylece her işe hak ettiği zamanı ve özeni ayırabilirim.' },
+    { t: 'Odak', d: 'Her projeye hak ettiği zamanı ve özeni ayırırım; işin her aşamasında ayrıntıyla ilgilenirim.' },
   ],
 };
 
@@ -201,7 +208,7 @@ export const services = {
     { t: 'Frontend geliştirme', span: [1, 1], d: 'Hazır tasarımı her ekranda piksel hassasiyetinde, hızlı ve erişilebilir koda dökerim.', k: 'Tasarımı hazır markalar, ajanslar ve ekipler' },
     { t: 'Tasarımla başlayan projeler', span: [0, 1], d: "Arayüz tasarımından başlayıp frontend'e kadar götürürüm; yapay zeka destekli bir akışla tasarım sürecini kısaltırım.", k: 'Sitesini yenilemek isteyen markalar' },
     { t: 'Teknik danışmanlık', span: [3, 3], d: 'Mimari kararlar, ekip süreçleri ve kod kalitesi konusunda destek veririm.', k: 'Büyüyen yazılım ekipleri ve kurumsal projeler' },
-    { t: 'Uçtan uca proje', span: [0, 2], d: 'Tasarım, kod ve yönetim paneli bir arada; projenin kapsamına ve teknolojisine göre seçerek alırım.', k: 'Tek elden çözüm arayan markalar' },
+    { t: 'Uçtan uca proje', span: [0, 2], d: 'Tasarım, kod ve yönetim paneli tek elden; teknolojiyi projenin kapsamına göre birlikte seçeriz.', k: 'Tek elden çözüm arayan markalar' },
   ] as { t: string; span: [number, number]; d: string; k: string }[],
 };
 
@@ -212,6 +219,7 @@ export const atelier = {
     'Kod yazmadığım zamanlarda deri işliyorum. Kesiyor, deliyor, her dikişi elle atıyorum. El dikişi makineden yavaştır ama çok daha sağlamdır; aynı sabrı kodda da arıyorum.',
   image: atolyeDikis,
   imageAlt: 'Emre deri bir dosyayı elle dikerken',
+  levgaardAlt: 'Levgaard',
   levgaard: 'Hobi olarak sürdürdüğüm el dikişi deri çalışmalarımın adı.',
   tosbaga: "Eşim Pelin'le kurduğumuz bebek ürünleri markası; sitesini ve görsellerini ben hazırladım.",
 };
@@ -226,7 +234,7 @@ export const about = {
 
 export const contactSection = {
   title: 'Bir projeniz mi var?',
-  text: 'Kısaca anlatın; size kısa çözüm önerileriyle döneyim.',
+  text: 'Projenizi anlatın; nasıl ilerleyebileceğimize dair önerilerimle size döneyim.',
 };
 
 // ---------- Hakkımda sayfası (/hakkimda) ----------
@@ -256,32 +264,32 @@ export const aboutPage = {
     'Sonra ekip liderliğine geçtim. Gümrük, lojistik ve sağlık platformlarında ekipler yönettim. Code review, mentorluk ve sade iş akışlarıyla ekiplerin daha az hatayla, daha rahat çalışmasına odaklandım.',
     "Nisan 2026'dan beri kendi şirketimle çalışıyorum. 2010'da frontend'ini kurduğum atlasedu.com'u bugün yapay zeka destekli bir akışla baştan tasarlayıp kodluyorum.",
   ],
-  ai: 'Tasarım ve prototip kısmını Figma, Figma Make, Codex ve Claude Code ile hızlandırıyorum. Kararları, kod kalitesini ve son kontrolü ben veriyorum.',
+  ai: "Tasarım ve prototip kısmını Figma, Figma Make, Codex ve Claude Code ile hızlandırıyorum. Uykucu Tosbağa'da ve kendi işlerimde tekrar eden işler için yapay zeka otomasyonları kuruyor, n8n gibi araçları deniyorum. Kararları, kod kalitesini ve son kontrolü ben veriyorum.",
   timelineTitle: 'Deneyim',
   timeline: [
     {
       years: '2026 –',
       role: 'Design Engineer & Frontend Developer',
       org: 'Kendi şirketim',
-      note: 'Serbest projeler; atlasedu.com yeniden tasarımı.',
+      note: 'Serbest projeler, atlasedu.com yeniden tasarımı ve yapay zeka otomasyonları.',
     },
     {
       years: '2025',
       role: 'Software Development Team Lead & Frontend Developer',
       org: 'Klinik365',
-      note: "Hasta–doktor iletişim platformunu Angular 8'den Angular 19'a sıfırdan yeniden yazdık.",
+      note: "Hasta–doktor iletişim platformunu Angular 8'den Angular 19'a sıfırdan yeniden yazdık; hazır temayı projeye özel bileşenlere dönüştürdüm.",
     },
     {
       years: '2023 – 2025',
       role: 'Senior Software Developer Team Lead',
       org: 'BDH',
-      note: 'Lojistik ve cihaz takip platformlarında 8 kişiye kadar büyüyen ekibe liderlik ettim.',
+      note: "Lojistik ve cihaz takip platformlarında 8 kişiye kadar büyüyen ekibe liderlik ettim. Bine yakın birikmiş destek ve hata talebini iki yılda 100'ün altına indirdik.",
     },
     {
       years: '2020 – 2022',
       role: 'Software Team Leader / Senior Frontend Developer',
       org: 'DScience',
-      note: 'Gümrük platformunda frontend geliştirici olarak başladım, ilk yıl içinde ekip liderliğine geçtim.',
+      note: "Gümrük platformunda frontend geliştirici olarak başladım, ilk yıl içinde ekip liderliğine geçtim. Otomatik üretilen arayüzü yeniden yazmak yerine API'yi çekirdekte şekillendirdik; hazırladığım şablonlarla ekip 100'den fazla sayfa üretti.",
     },
     {
       years: '2014 – 2020',
@@ -317,9 +325,10 @@ export const aboutPage = {
   ],
   craftImage: atolyeDikis,
   craftImageAlt: 'Emre deri bir dosyayı elle dikerken',
+  craftLogoAlt: 'Levgaard',
   craftLink: { label: 'Uykucu Tosbağa', href: 'https://uykucutosbaga.com' },
   languagesTitle: 'Diller',
-  languages: ['Türkçe: Ana dil', 'İngilizce: Orta-ileri', 'İsveççe: Başlangıç'],
+  languages: ['Türkçe: Ana dil', 'İngilizce: Orta-ileri'],
   cvTitle: 'Özgeçmiş',
 };
 
@@ -341,11 +350,11 @@ export const workPage = {
   seo: {
     title: 'İşler — Hasan Emre Şenol',
     description:
-      "Woohoo Digital ekibinde ve serbest olarak tasarladığım ya da kodladığım marka sitelerinden bir seçki.",
+      "Serbest olarak, Woohoo Digital ekibinde ve iş ortaklarımla tasarladığım ya da kodladığım marka sitelerinden bir seçki.",
   },
   eyebrow: 'Arşiv',
   title: 'İşler',
-  lead: "16 yılda 50'den fazla marka sitesinde çalıştım. Burada Woohoo Digital ekibinde ve serbest olarak yaptığım işlerden bir seçki var.",
+  lead: "16 yılda 50'den fazla marka sitesinde çalıştım. Burada serbest olarak, Woohoo Digital ekibinde ve Domainhizmetleri, Rightpage gibi iş ortaklarımla yaptığım işlerden bir seçki var.",
   filterLabel: 'İşleri süz',
   filters: [
     { id: 'all', label: 'Tümü' },
@@ -376,15 +385,15 @@ export const workPage = {
     { slug: 'firat', name: 'Fırat', sector: 'Boru ve plastik', who: 'woohoo', href: 'https://www.firat.com/' },
     { slug: 'firatpen', name: 'Fıratpen', sector: 'PVC pencere', who: 'woohoo', href: 'https://www.firatpen.com.tr/' },
     { slug: 'tanoto2', name: 'Tanoto 2. El', sector: 'İkinci el otomotiv', who: 'woohoo', href: 'https://www.tanoto2.com.tr/' },
-    { slug: 'tanotoihale', name: 'Tanoto İhale', sector: 'Araç ihale', href: 'https://www.tanotoihale.com.tr/' },
-    { slug: 'hedeffilo', name: 'Hedef Filo', sector: 'Filo kiralama' },
-    { slug: 'maslaksigorta', name: 'Maslak Sigorta', sector: 'Sigorta', href: 'https://maslaksigorta.com.tr/' },
+    { slug: 'tanotoihale', name: 'Tanoto İhale', sector: 'Araç ihale', who: 'woohoo', href: 'https://www.tanotoihale.com.tr/' },
+    { slug: 'hedeffilo', name: 'Hedef Filo', sector: 'Filo kiralama', who: 'woohoo' },
+    { slug: 'maslaksigorta', name: 'Maslak Sigorta', sector: 'Sigorta', who: 'woohoo', href: 'https://maslaksigorta.com.tr/' },
     { slug: 'dgrtasarim', name: 'DGR Tasarım', sector: 'Mimarlık', who: 'serbest', href: 'https://dgrtasarim.com/' },
     { slug: 'siltab', name: 'Siltab', sector: 'Ayakkabı', who: 'rightpage', href: 'https://siltab.com.tr/' },
     { slug: 'airays', name: 'Airays', sector: 'Uçak bileti', who: 'serbest', href: 'https://www.airays.com/' },
     { slug: 'yorjinal', name: 'Yorjinal', sector: 'Organizasyon ve gezi', who: 'rightpage', href: 'https://www.yorjinal.com/' },
     { slug: 'publicfilm', name: 'Public Film', sector: 'Reklam filmi', who: 'domainhizmetleri', href: 'https://publicfilm.com.tr/' },
-    { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'serbest', href: 'https://www.filminn.tr/' },
+    { slug: 'filminn', name: 'Filminn', sector: 'Film prodüksiyon', who: 'domainhizmetleri', href: 'https://www.filminn.tr/' },
     { slug: '3two1', name: '3Two1 Production', sector: 'Drone, fotoğraf, video', who: 'serbest', href: 'https://3two1.pro/' },
     { slug: 'atlasyelken', name: 'Atlas Yelken Kulübü', sector: 'Yelken kulübü', who: 'serbest', href: 'https://atlasyelken.com/' },
   ] as ArchiveItem[],
@@ -496,7 +505,7 @@ export interface CaseStudy {
   sections: { t: string; p: string[] }[];
 }
 export const casePage = {
-  back: 'Bütün işler',
+  back: 'Tüm işler',
   titleSuffix: 'web sitesi', // <title>: "<Proje> web sitesi — Hasan Emre Şenol"
   visit: 'Siteyi aç',
   next: 'Sıradaki iş',
@@ -509,7 +518,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Yurt dışı eğitim danışmanlığı yapan Atlas'ın sitesi. 2010'da frontend mimarisini kurduğum siteyi bugün baştan tasarlayıp kodluyorum.",
     facts: [
-      { k: 'Rol', v: 'UI/UX tasarım, Front-End' },
+      { k: 'Rol', v: 'Tasarım, Frontend' },
       { k: 'Çalışma', v: 'Serbest' },
       { k: 'Yıllar', v: '2010 – 2014, 2026 –' },
       { k: 'Durum', v: 'Devam ediyor' },
@@ -526,7 +535,6 @@ export const caseStudies: CaseStudy[] = [
         t: 'Yeniden tasarım',
         p: [
           "Nisan 2026'dan beri siteyi yapay zeka destekli bir akışla baştan tasarlayıp kodluyorum. Arayüz tasarımından frontend'e kadar bütün süreç bende.",
-          'Kararları, kod kalitesini ve son kontrolü ben veriyorum.',
         ],
       },
     ],
@@ -535,7 +543,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'kinkin-film',
     summary: "İstanbul merkezli film prodüksiyon şirketi KIN KIN Film'in iki dilli sitesi. Frontend'ini kodladım, yönetim panelini kurdum.",
     facts: [
-      { k: 'Rol', v: 'Front-End, Yönetim Paneli' },
+      { k: 'Rol', v: 'Frontend, Yönetim paneli' },
       { k: 'Çalışma', v: 'Serbest' },
       { k: 'Diller', v: 'Türkçe, İngilizce' },
     ],
@@ -554,7 +562,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Reklam, film ve dizi işleri yapan prodüksiyon şirketinin sitesi. Tam ekran görselle açılıyor; yönetmenler ve işler ön planda.',
     facts: [
-      { k: 'Rol', v: 'Front-End, Yönetim Paneli' },
+      { k: 'Rol', v: 'Frontend, Yönetim paneli' },
       { k: 'Çalışma', v: 'Domainhizmetleri ile' },
     ],
     sections: [
@@ -568,7 +576,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'o3-medya',
     summary: "Dizi ve film alanında çalışan O3 Medya'nın sitesi. Domainhizmetleri ile birlikte tasarladım ve kodladım.",
     facts: [
-      { k: 'Rol', v: 'Tasarım, Front-End, Yönetim Paneli' },
+      { k: 'Rol', v: 'Tasarım, Frontend, Yönetim paneli' },
       { k: 'Çalışma', v: 'Domainhizmetleri ile' },
       { k: 'Sektör', v: 'Dizi ve film' },
     ],
@@ -581,9 +589,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'tiktak',
-    summary: "Araç kiralama markası Tiktak'ın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "Dakikalık, günlük ve aylık araç kiralama hizmeti veren Tiktak'ın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'Araç kiralama' },
     ],
@@ -592,16 +600,16 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Sitede kiralama seçenekleri ve hizmetin nasıl kullanıldığını adım adım anlatan bölümler var. Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm; site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
   },
   {
     slug: 'nuhun-ankara-makarnasi',
-    summary: "Nuh'un Ankara Makarnası'nın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "Nuh'un Ankara Makarnası'nın sitesi: ürün serileri, tarifler ve makarnayla sağlık üzerine içerikler. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'Gıda' },
     ],
@@ -610,16 +618,16 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Site Türkçe, İngilizce ve Çince yayında; ürünler, tarifler ve ihracat sayfalarını kapsıyor. Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm; site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
   },
   {
     slug: 'nobel',
-    summary: "Nobel İlaç'ın sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "Uluslararası ilaç şirketi Nobel İlaç'ın kurumsal sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'İlaç' },
     ],
@@ -628,16 +636,16 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Kurumsal bilgiler, haberler, üretim tesisleri, Ar-Ge merkezleri ve insan kaynakları sayfalarından oluşan geniş bir yapı. Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm; site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
   },
   {
     slug: 'popeyes',
-    summary: "Popeyes Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "Popeyes Türkiye'nin sitesi: menüler, kampanyalar ve restoranlar. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'Restoran' },
     ],
@@ -646,16 +654,16 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Popeyes, Sbarro ve Arby's aynı grubun markaları; üç site ürün kategorileri, kampanyalar ve restoran sayfalarıyla ortak bir yapıyı her markanın kendi kimliğiyle taşıyor. Site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
   },
   {
     slug: 'sbarro',
-    summary: "Sbarro Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "İtalyan mutfağı zinciri Sbarro'nun Türkiye sitesi: pizzalar, makarnalar, kampanyalar ve restoranlar. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'Restoran' },
     ],
@@ -664,16 +672,16 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Popeyes ve Arby's siteleriyle aynı yapıyı paylaşıyor; ürün kategorileri, kampanyalar ve restoran sayfaları Sbarro'nun kendi renkleri ve diliyle işlendi. Site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
   },
   {
     slug: 'arbys',
-    summary: "Arby's Türkiye'nin sitesi. Woohoo Digital ekibindeyken frontend'ini kodladım.",
+    summary: "Sandviç zinciri Arby's'in Türkiye sitesi: en çok satanlar, kampanyalar ve restoranlar. Woohoo Digital ekibindeyken frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Woohoo Digital ile' },
       { k: 'Sektör', v: 'Restoran' },
     ],
@@ -682,7 +690,7 @@ export const caseStudies: CaseStudy[] = [
         t: 'Ne yaptım',
         p: [
           "Woohoo Digital'de çalıştığım 2014–2020 döneminde sitenin frontend'ini kodladım.",
-          'Ajansın tasarımını her ekranda piksel hassasiyetinde arayüze dönüştürdüm.',
+          "Popeyes ve Sbarro siteleriyle aynı yapıyı paylaşıyor; ürün kategorileri, kampanyalar ve restoran sayfaları Arby's'in kendi kimliğiyle işlendi. Site bugün de bu sürümüyle yayında.",
         ],
       },
     ],
@@ -691,7 +699,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'rightpage',
     summary: "Kreatif ajans Rightpage'in kendi sitesi. Rightpage ile birlikte çalışarak frontend'ini kodladım.",
     facts: [
-      { k: 'Rol', v: 'Front-End' },
+      { k: 'Rol', v: 'Frontend' },
       { k: 'Çalışma', v: 'Rightpage ile' },
       { k: 'Sektör', v: 'Kreatif ajans' },
     ],

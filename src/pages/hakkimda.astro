@@ -5,6 +5,9 @@ import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
 import { aboutPage as a, contact } from '../data/home';
 import { url } from '../lib/url';
+// Levgaard imzası iki renkte: açık zeminde özgün kahve, koyu zeminde atölye bronzu
+import levgaardAcik from '../assets/levgaard-acik.svg?url';
+import levgaardKoyu from '../assets/levgaard-koyu.svg?url';
 ---
 
 <Base title={a.seo.title} description={a.seo.description} path="hakkimda" type="ProfilePage" crumbs={[{ name: a.eyebrow, path: 'hakkimda' }]}>
@@ -60,11 +63,8 @@ import { url } from '../lib/url';
       <h2 id="yolculuk" class="eyebrow side" data-reveal>{a.storyTitle}</h2>
       <div class="story-body">
         {a.story.map((p) => <p data-reveal>{p}</p>)}
+        <p data-reveal>{a.ai}</p>
       </div>
-    </section>
-
-    <section class="ai wrap" aria-label="Yapay zeka ile çalışma biçimim">
-      <p class="ai-text" data-reveal>{a.ai}</p>
     </section>
 
     <!-- Deneyim: satırlar sırayla dikilir (initCascades) -->
@@ -118,6 +118,10 @@ import { url } from '../lib/url';
       </div>
       <div class="craft-body">
         <h2 id="kodun-disinda" class="eyebrow" data-reveal>{a.craftTitle}</h2>
+        <div class="levgaard" data-reveal>
+          <img class="lv-light" src={levgaardAcik} alt={a.craftLogoAlt} width="247" height="173" loading="lazy" decoding="async" />
+          <img class="lv-dark" src={levgaardKoyu} alt={a.craftLogoAlt} width="247" height="173" loading="lazy" decoding="async" />
+        </div>
         {a.craft.map((p) => <p data-reveal>{p}</p>)}
         <p data-reveal>
           <a class="text-link" href={a.craftLink.href} target="_blank" rel="noopener">
@@ -260,16 +264,6 @@ import { url } from '../lib/url';
     font-size: 19px;
   }
 
-  .ai {
-    padding-block: 64px 96px;
-  }
-  .ai-text {
-    font-family: var(--f-display);
-    font-size: clamp(30px, 3.4vw, 64px);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    max-width: 24ch;
-  }
 
   /* ---------- Deneyim ---------- */
   .jobs {
@@ -371,6 +365,29 @@ import { url } from '../lib/url';
     font-size: 19px;
   }
 
+  .levgaard img {
+    display: block;
+    width: 120px;
+    height: auto;
+  }
+  .lv-dark {
+    display: none !important;
+  }
+  :global(:root[data-theme='dark']) .lv-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .lv-dark {
+    display: block !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .lv-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .lv-dark {
+      display: block !important;
+    }
+  }
+
   /* ---------- Diller ve özgeçmiş ---------- */
   .extra {
     position: relative;
@@ -404,12 +421,16 @@ import { url } from '../lib/url';
       grid-template-columns: minmax(0, 1fr);
     }
     .intro {
-      padding-top: 120px;
-      gap: 32px;
+      padding-top: 96px;
+      gap: 28px;
     }
+    /* Telefonda portre başlığın üstünde, ilk ekranda görünür; altı dikiş çizgisine oturur */
     .portrait {
-      width: min(100%, 400px);
-      margin-bottom: -56px; /* telefonda satır aralığı 32 + 24 */
+      order: -1;
+      justify-self: start;
+      width: min(64%, 280px);
+      margin-bottom: 0;
+      background: repeating-linear-gradient(90deg, var(--rule) 0 7px, transparent 7px 12px) bottom / 100% 1.5px no-repeat;
     }
     .facts {
       grid-template-columns: minmax(0, 1fr);

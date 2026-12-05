@@ -1,4 +1,4 @@
-// Açık/koyu tema düğmesi (header'daki yarım ay).
+// Açık/koyu tema düğmesi (header'da). Simge geçilecek temayı gösterir: açıkta hilal, koyuda güneş.
 // Varsayılan sistem tercihi; seçim localStorage'da "theme" anahtarıyla saklanır.
 // Kayıtlı seçim Base.astro'daki satır içi betikle ilk boyamadan önce uygulanır.
 // Değişimde yeni tema düğmeden büyüyen bir daireyle yayılır; "hareketi azalt" açıksa ya da
@@ -27,13 +27,11 @@ function syncMeta(): void {
 }
 
 const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
-let turns = 0; // yarım ay her tıklamada aynı yöne 180° döner
-
 function syncButtons(): void {
   const t = current();
   buttons.forEach((b) => {
     b.setAttribute('aria-label', t === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç');
-    b.style.setProperty('--turn', `${(t === 'dark' ? 180 : 0) + turns * 360}deg`);
+    b.dataset.show = t === 'dark' ? 'sun' : 'moon';
   });
 }
 
@@ -51,7 +49,6 @@ function apply(next: Theme): void {
 function toggle(btn: HTMLButtonElement): void {
   const prev = current();
   const next: Theme = prev === 'dark' ? 'light' : 'dark';
-  if (next === 'light') turns += 1; // koyudan açığa geçerken tam turu tamamla, hep aynı yöne dönsün
 
   const vt = (document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } })
     .startViewTransition;

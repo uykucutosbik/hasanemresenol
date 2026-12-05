@@ -128,6 +128,32 @@ const jsonld = {
             if (!window.__motionReady) d.classList.remove('motion');
           }, 3000);
         }
+        // İletişim'e giderken ya da oradan dönerken header ayrı geçiş katmanı olmaz: çubuk sayfayla birlikte
+        // solar ve gelir. Yoksa çubuğun zemini ve yazı rengi sayfanın vurgu zemininden ayrı bir geçişle değişiyordu.
+        // Olaylar ilk boyamadan önce gelir; bu yüzden burada, sayfanın başındaki satır içi betikte dinlenir.
+        var contact = function (u) {
+          try {
+            return /\/iletisim\/?$/.test(new URL(u, location.href).pathname);
+          } catch (e) {
+            return false;
+          }
+        };
+        var flat = function (vt) {
+          d.classList.add('vt-flat');
+          var off = function () {
+            d.classList.remove('vt-flat');
+          };
+          vt.finished.then(off, off);
+        };
+        addEventListener('pageswap', function (e) {
+          var to = e.activation && e.activation.entry && e.activation.entry.url;
+          if (e.viewTransition && (contact(location.href) || (to && contact(to)))) flat(e.viewTransition);
+        });
+        addEventListener('pagereveal', function (e) {
+          var act = window.navigation && navigation.activation;
+          var from = act && act.from && act.from.url;
+          if (e.viewTransition && (contact(location.href) || (from && contact(from)))) flat(e.viewTransition);
+        });
       })();
     </script>
   </head>

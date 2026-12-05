@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { projects, otherBrands } from '../data/home';
+import { projects, otherBrands, worksSection } from '../data/home';
 import { url } from '../lib/url';
 
 const first = projects[0];
@@ -9,7 +9,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="isler" class="works" data-works aria-labelledby="isler-baslik" style={`--n:${projects.length}`}>
-  <h2 id="isler-baslik" class="sr-only">Çalıştığım işler</h2>
+  <h2 id="isler-baslik" class="sr-only">{worksSection.title}</h2>
   <div class="works-grid wrap">
     <div class="list-wrap">
       <span class="rule sel-line sel-top" data-line aria-hidden="true"></span>
@@ -183,7 +183,7 @@ const two = (n: number) => String(n).padStart(2, '0');
   <div class="ribbon-stage" data-ribbon-stage>
     <!-- Başlık, şerit ve "Tüm işler" aynı eğik düzlemde (rig) durur -->
     <div class="rig">
-    <h3 id="diger-isler" class="eyebrow others-title" data-reveal>Diğer işler</h3>
+    <h3 id="diger-isler" class="eyebrow others-title" data-reveal>{worksSection.others}</h3>
     <div class="ribbon" data-ribbon>
       <ul class="brands" data-ribbon-track>
         {
@@ -205,7 +205,7 @@ const two = (n: number) => String(n).padStart(2, '0');
     </div>
     <p class="all-link" data-reveal>
       <a class="all-btn" href={url('isler')}>
-        <span>Tüm işler</span>
+        <span>{worksSection.all}</span>
         <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
           <path d="M0 6h18M13 1l5 5-5 5"></path>
         </svg>
@@ -990,16 +990,41 @@ const two = (n: number) => String(n).padStart(2, '0');
     .preview {
       display: none;
     }
+    /* İşler yan yana kartlar: 11 iş alt alta çok uzun sürüyordu. Yatay kaydırılır, sonraki kart kenardan görünür.
+       Yerel kaydırma; JS ve hareket gerekmez. */
+    .list {
+      display: flex;
+      gap: 16px;
+      margin-inline: calc(-1 * var(--gx));
+      padding-inline: var(--gx);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gx);
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .list::-webkit-scrollbar {
+      display: none;
+    }
+    .row {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
     .row-link {
       grid-template-columns: minmax(0, 1fr);
       gap: 6px;
+      padding-block: 8px 16px;
     }
     .row.is-active .nm {
       color: inherit;
     }
+    .name {
+      font-size: 26px;
+    }
     .thumb {
+      order: -1;
       display: block;
-      margin-top: 12px;
+      margin-bottom: 8px;
       border: 1px solid var(--rule);
       border-radius: 8px;
       overflow: hidden;

@@ -37,8 +37,29 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
             )
           }
           <li class="theme">
-            <button type="button" class="theme-btn" data-theme-toggle hidden aria-label="Temayı değiştir">
-              <span class="moon" aria-hidden="true"></span>
+            <!-- Simge geçilecek temayı gösterir: açıkta hilal, koyuda güneş (data-show, theme.ts yazar).
+                 İkisi aynı çemberi paylaşır; güneşte çevresinde ışınlar, ayda çemberin bir yarısında hilal. -->
+            <button type="button" class="theme-btn" data-theme-toggle data-show="moon" hidden aria-label="Temayı değiştir">
+              <svg class="ti" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <defs>
+                  <mask id="tema-hilal" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                    <rect width="24" height="24" fill="#fff"></rect>
+                    <circle class="ti-cut" cx="12" cy="12" r="5.25" fill="#000"></circle>
+                  </mask>
+                </defs>
+                <circle class="ti-fill" cx="12" cy="12" r="6" fill="currentColor" stroke="none" mask="url(#tema-hilal)"></circle>
+                <circle cx="12" cy="12" r="6" mask="url(#tema-hilal)"></circle>
+                <g class="ti-rays">
+                  <line x1="20.70" y1="12.00" x2="22.90" y2="12.00"></line>
+                  <line x1="18.15" y1="18.15" x2="19.71" y2="19.71"></line>
+                  <line x1="12.00" y1="20.70" x2="12.00" y2="22.90"></line>
+                  <line x1="5.85" y1="18.15" x2="4.29" y2="19.71"></line>
+                  <line x1="3.30" y1="12.00" x2="1.10" y2="12.00"></line>
+                  <line x1="5.85" y1="5.85" x2="4.29" y2="4.29"></line>
+                  <line x1="12.00" y1="3.30" x2="12.00" y2="1.10"></line>
+                  <line x1="18.15" y1="5.85" x2="19.71" y2="4.29"></line>
+                </g>
+              </svg>
             </button>
           </li>
         </ul>
@@ -108,7 +129,11 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
       --logo-size: 20px;
     }
   }
+  /* İsim vurgu renginde (açıkta koyu yeşil, koyuda kum sarısı): gezinirken göz ilk ona takılır.
+     İletişim'in vurgu zemininde bindirme modu --acc'yi ters renge çevirdiği için orada da okunur. */
   .logo {
+    color: var(--acc);
+    transition: color 0.35s;
     text-decoration: none;
     font-family: var(--f-display);
     font-weight: 600;
@@ -173,7 +198,8 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
     color: var(--faint);
   }
 
-  /* Tema düğmesi: yarım ay. Dolu yarı her tıklamada 180° döner (--turn, theme.ts yazar). */
+  /* Tema düğmesi: geçilecek temanın simgesi. Güneş = çember + ışınlar; ay = aynı çemberin bir yarısında hilal.
+     Hilal, dolu dairenin üstünden kayan bir kesik daireyle (maske) oluşur; güneşte kesik daire tam ortada, dolguyu örter. */
   .theme {
     display: flex;
     align-items: center;
@@ -205,20 +231,33 @@ const here = (k: Props['current']) => (k === current ? { 'aria-current': 'page' 
   .theme-btn:hover {
     color: var(--acc);
   }
-  .moon {
-    width: 14px;
-    height: 14px;
-    border: 1.25px solid currentColor;
-    border-radius: 50%;
-    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-    transform: rotate(var(--turn, 0deg));
-    transition: color 0.3s;
+  .ti {
+    display: block;
+    overflow: visible;
+  }
+  .ti-rays,
+  .ti-cut {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+  }
+  /* Güneşte kesik daire çizginin iç kenarında durur: dolguyu örter, çemberi bırakır.
+     Ay: ışınlar içeri çekilip söner, kesik daire büyüyerek sağ üste kayar; çember de maskelendiği için
+     geriye yalnızca sağ üste açılan dolu hilal kalır. */
+  [data-show='moon'] .ti-rays {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.55);
+  }
+  [data-show='moon'] .ti-cut {
+    transform: translate(4.6px, -3.8px) scale(1.2);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .moon {
+    .ti-rays {
       transition:
-        transform 0.7s var(--ease-out),
-        color 0.3s;
+        transform 0.6s var(--ease-out),
+        opacity 0.35s;
+    }
+    .ti-cut {
+      transition: transform 0.6s var(--ease-out);
     }
   }
 

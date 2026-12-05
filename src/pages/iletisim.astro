@@ -31,15 +31,18 @@ import { contactPage as c } from '../data/home';
     background: var(--acc);
   }
   .brief {
-    margin-top: 72px;
-    padding-top: 28px;
-    border-top: 1.5px dashed color-mix(in srgb, var(--btn-ink) 32%, transparent);
-    max-width: 880px;
+    margin-top: 80px;
+    max-width: 960px;
   }
+  /* Liste daha görünür: başlık iri, her madde kendi dikiş çizgisinin altında, numara başlık yazısıyla */
   .brief-t {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 18px;
+    font-family: var(--f-display);
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    max-width: 24ch;
+    margin-bottom: 28px;
   }
   .brief-list {
     list-style: none;
@@ -47,16 +50,26 @@ import { contactPage as c } from '../data/home';
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 40px;
+    gap: 0 40px;
+    font-size: 18px;
+    line-height: 1.45;
   }
   .brief-list li {
     display: flex;
-    gap: 14px;
+    gap: 16px;
+    padding-block: 16px 20px;
+    background: repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--btn-ink) 32%, transparent) 0 7px,
+        transparent 7px 12px
+      )
+      top left / 100% 1.5px no-repeat;
   }
   .n {
-    font-size: 13px;
-    opacity: 0.7;
-    padding-top: 3px;
+    font-family: var(--f-display);
+    font-size: 15px;
+    opacity: 0.75;
+    padding-top: 4px;
     font-variant-numeric: tabular-nums;
   }
   @media (max-width: 760px) {

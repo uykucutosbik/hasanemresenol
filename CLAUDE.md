@@ -89,12 +89,17 @@ Sıradaki işler:
 - EN sayfalar (Emre onaylayınca; `home.ts` → `langs.en = true` dil düğmesini ve hreflang'i açar)
 
 Emre'den beklenenler:
-- Mobil ekran görüntüleri (telefon mockup'ı), TıklaGelsin ve Popeyes masaüstü görüntüleri
+- Mobil ekran görüntüleri (telefon mockup'ı); Popeyes masaüstü görüntüsü
 - Kala Film ve Kinkin Film yılları
-- Woohoo sitelerinden hangilerinin hâlâ Emre'nin sürümü olduğu (canlı bağlantılar buna göre)
-- Atölye fotoğraflarının orijinal çözünürlükleri (şu an 768×1024)
-- Levgaard logo/imza SVG'leri
 - Hakkımda metnine eklenmek istenen "ilk sistem kuranlardan" cümlesinin netleşmesi
+
+Netleşenler (5 Aralık 2026):
+- Woohoo sitelerinden TıklaGelsin ve Hedef Filo güncel değil (canlı bağlantı yok); diğerleri hâlâ Emre'nin sürümü.
+  TıklaGelsin görseli web arşivinin 2017 kaydından (src/assets/work/tiklagelsin.webp).
+- Filminn: Domainhizmetleri ile. Hedef Filo, Tanoto İhale, Maslak Sigorta: Woohoo Digital ile. O'Dürüm: serbest.
+- "20+ geliştiriciye mentorluk" doğru (DScience ve öncesi). İsveççe dil listesinden çıktı.
+- Yapay zeka otomasyon: Uykucu Tosbağa'da ve kendi işlerinde kuruyor, n8n gibi araçları deniyor.
+- Levgaard imzası: src/assets/levgaard-acik.svg (özgün renk) ve levgaard-koyu.svg (bronz); yalnızca Levgaard'ın anıldığı yerde.
 
 ## Kaynaklar
 

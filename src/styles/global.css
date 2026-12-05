@@ -122,7 +122,8 @@
   animation: none;
   mix-blend-mode: normal;
 }
-:root.vt-theme .site-header .bar {
+:root.vt-theme .site-header .bar,
+:root.vt-flat .site-header .bar {
   view-transition-name: none;
 }
 

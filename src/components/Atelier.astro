@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { atelier } from '../data/home';
+// Levgaard imzası: Emre'nin SVG'si, renkleri atölye bronzuna çevrildi (yalnızca bu bölümde kullanılır)
+import levgaardLogo from '../assets/levgaard-koyu.svg?url';
 
 const words = atelier.motto.split(' ');
 ---
@@ -30,7 +32,7 @@ const words = atelier.motto.split(' ');
       <p class="intro" data-reveal>{atelier.intro}</p>
       <div class="duo" data-reveal>
         <div class="col">
-          <span class="levgaard">Levgaard</span>
+          <img class="levgaard" src={levgaardLogo} alt={atelier.levgaardAlt} width="247" height="173" loading="lazy" decoding="async" />
           <p>{atelier.levgaard}</p>
         </div>
         <div class="col">
@@ -99,20 +101,25 @@ const words = atelier.motto.split(' ');
       )
       top left / 100% 1.5px no-repeat;
   }
+  /* İki sütunun adları (Levgaard imzası ve Uykucu Tosbağa) aynı alt çizgiye oturur */
   .col {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 6px;
+  }
+  .col > :first-child {
+    align-self: end;
   }
   .col p {
     font-size: 15px;
     color: var(--at-mut);
   }
   .levgaard {
-    font-family: var(--f-serif);
-    font-size: 22px;
-    color: var(--at-bronze);
-    letter-spacing: 0.04em;
+    display: block;
+    width: 108px;
+    height: auto;
+    margin-block: -4px 2px;
   }
   .tosbaga {
     font-family: var(--f-display);
